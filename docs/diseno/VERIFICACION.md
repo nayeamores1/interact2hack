@@ -44,13 +44,13 @@ Los destinos relativos del HTML y los enlaces locales de los documentos se revis
 
 ## Git y revisión final
 
-Se inició Git porque la carpeta no contenía un repositorio. No había cambios versionados que conservar ni remoto que identificar. Se revisaron los archivos del historial y el diff, sin errores de espacio en blanco. Commits locales: respuestas → PRD → corroboración documental de fechas. La propuesta visual 02 y el ajuste final de categorías recibieron el visto bueno en esta conversación antes de registrar el sistema visual, referencias, originales y README.
+Se inició Git porque la carpeta no contenía un repositorio. No había cambios versionados que conservar ni remoto que identificar al iniciar. Posteriormente el equipo autorizó usar el repositorio existente `https://github.com/nayeamores1/interact2hack`, conectado como `origin` con la rama `main`. Se revisaron los archivos del historial y el diff, sin errores de espacio en blanco. Commits locales: respuestas → PRD → corroboración documental de fechas. La propuesta visual 02 y el ajuste final de categorías recibieron el visto bueno en esta conversación antes de registrar el sistema visual, referencias, originales y README.
 
 El commit final incluye `DESIGN.md`, `README.md`, `docs/diseno/` y el cierre del punto A11 del PRD. No incluye `insumos/` ni `tmp/`. El visto bueno corresponde al sistema presentado con colores, tipografía, escalas, componentes, navegación y reglas de marca. No se ha creado un remoto ni alterado su visibilidad.
 
 ## Límites y pendientes
 
-Las confirmaciones operativas del cliente listadas en el PRD siguen abiertas; la revisión visual de esta entrega quedó cerrada. Falta definir destino remoto y realizar la entrega del enlace. La revisión en dispositivos físicos, ampliación de texto y lector de pantalla se realizará con la implementación del Avance 3; no se afirma que esos ensayos se hayan ejecutado aquí.
+Las confirmaciones operativas del cliente listadas en el PRD siguen abiertas; la revisión visual de esta entrega quedó cerrada. El destino remoto ya fue autorizado; falta realizar la entrega del enlace en D2L y asegurar acceso al docente si el repositorio es privado. La revisión en dispositivos físicos, ampliación de texto y lector de pantalla se realizará con la implementación del Avance 3; no se afirma que esos ensayos se hayan ejecutado aquí.
 
 ## Comprobación final de la entrega
 
@@ -71,8 +71,8 @@ Las confirmaciones operativas del cliente listadas en el PRD siguen abiertas; la
 | Recursos locales, enlaces y adaptación móvil | Cumple: 83 enlaces locales sin errores, fuentes cargadas y cinco anchos sin desbordamientos |
 | Solo documentación y HTML estático; sin app del Avance 3 | Cumple |
 | Revisión del sistema antes de su commit y orden del historial | Visto bueno recibido; cierre del sistema después de respuestas y PRD |
-| Repositorio GitHub del equipo | Pendiente: no hay remoto; confirmar destino y visibilidad antes de crearlo |
-| Acceso del docente si el repositorio es privado | Pendiente de definir repositorio y docente |
-| Enlace entregado en D2L | Pendiente de publicación y envío del enlace |
+| Repositorio GitHub del equipo | Destino autorizado: [nayeamores1/interact2hack](https://github.com/nayeamores1/interact2hack); se conserva su visibilidad |
+| Acceso del docente si el repositorio es privado | Verificar con el equipo; no se modificaron colaboradores |
+| Enlace entregado en D2L | Pendiente de envío del enlace por el equipo |
 
-**Resultado:** el contenido local del Avance 2 está completo. La entrega institucional se completa al publicar en el repositorio acordado, habilitar acceso al docente si corresponde y enviar el enlace en D2L. Los puntos abiertos con el cliente están documentados y no requieren inventar información para cerrar este avance.
+**Resultado:** el contenido local del Avance 2 está completo. El repositorio de destino fue autorizado por el equipo. La entrega institucional requiere habilitar acceso al docente si corresponde y enviar el enlace en D2L. Los puntos abiertos con el cliente están documentados y no requieren inventar información para cerrar este avance.
