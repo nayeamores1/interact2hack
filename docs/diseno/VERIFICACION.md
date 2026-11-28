@@ -1,6 +1,6 @@
 # Verificación · Interact2Hack · Modo Crear
 
-Sistema visual Modo Crear aprobado expresamente por el equipo en esta conversación antes del commit. Reemplaza la bitácora descartada por una identidad de medios interactivos. El alcance sigue siendo documentación y brand board local; la app corresponde al Avance 3.
+Sistema visual Modo Crear aprobado expresamente por el equipo el 27 de noviembre de 2026 antes del commit. Reemplaza la bitácora descartada por una identidad de medios interactivos. El alcance sigue siendo documentación y brand board local; la app corresponde al Avance 3.
 
 ## Diseño y esencia
 
@@ -42,7 +42,7 @@ Se comprobó una iteración de 1,25 segundos. «Repetir entrada» reinicia la an
 - Cuatro maquetas capturadas e inspeccionadas: splash, agenda, retos y Mi ruta. Sin superposición de textos ni recortes de información. Se corrigió el destino activo de Retos y se comprobó que su etiqueta actual es Retos.
 - Anchos de ventana: 320, 360, 390, 768 y 1440. Documento y maquetas sin desbordamiento horizontal.
 - Todos los controles visibles medidos alcanzan 44 × 44 o más; principal 48 de alto, casillas nativas 44 × 44. Foco sólido de 3 con separación 4.
-- 47 pares de color calculados: mínimo 4,92:1. Bordes de control ≥3,01:1. Colores computados de 364 elementos con texto renderizado: mínimo observado 4,928:1, cero fallos de 4,5:1. Originales y referencias no se tratan como texto de interfaz.
+- 47 pares de color calculados: mínimo 4,92:1. Bordes de control ≥3,01:1. Colores computados de 390 elementos con texto renderizado: mínimo observado 4,928:1, cero fallos de 4,5:1. Originales y referencias no se tratan como texto de interfaz.
 - Los 18 tokens de color coinciden en HTML y DESIGN.md. Tipografía, espacio, radios, componentes y movimiento se documentan con los valores actuales.
 - Etiquetas asociadas, teléfono opcional, errores explicados y estados textuales. No se depende solo del color para distinguir disciplinas, selección o cruce.
 
@@ -85,3 +85,21 @@ Repositorio existente: [nayeamores1/interact2hack](https://github.com/nayeamores
 ## Límites
 
 No se implementó la app del Avance 3 ni se probaron autenticación, servidor, persistencia, dispositivos físicos o lector de pantalla de la app. La revisión de animación y teclado corresponde al HTML local. Calendario, sedes, duración, aforo, conectividad, contenido final y privacidad siguen pendientes con organización. El envío a D2L y acceso del docente en un repositorio privado corresponden al equipo.
+
+## Correcciones de componentes y reglas de marca
+
+Se aplicaron las correcciones recibidas para completar el catálogo, manteniendo la identidad y los tokens aprobados de Modo Crear. El equipo aprobó estos añadidos el 27 de noviembre de 2026 antes de sus commits.
+
+| Corrección | Resultado comprobado |
+| --- | --- |
+| TarjetaAnuncio | Dos variantes visibles: Aviso y ! Urgente, ambas con título, hora y texto de muestra. Banda coral en urgente; nota D11/D12 |
+| TarjetaAliado | Auspiciante de muestra con recuadro para logo y descripción; Mentora de muestra con especialidad. Sin niveles ni contactos personales |
+| Nooby en Marca | Mínimo 96 en reposo, splash 240/220, imagen completa, fondos lisos permitidos y restricciones de uso visibles |
+| Redacción de aprobación | Fecha del 27 de noviembre de 2026 en README, DESIGN, PRD, brief y verificación; sin referencias al chat |
+| Coherencia documental | Contratos de TarjetaAnuncio y TarjetaAliado ajustados en DESIGN; README actualizado con componentes y uso de IA en las correcciones |
+
+Se abrió el archivo local en Microsoft Edge y Google Chrome. En ambos cargaron la fuente Space Grotesk, marca y referencias sin errores. Se comprobaron anchos 320, 375, 390 y 1440: sin desbordamiento de página ni de los bloques nuevos, y sin controles menores a 44 × 44. Se inspeccionaron las capturas de las dos tarjetas a 375 en ambos navegadores. La comprobación de 21 elementos de texto nuevos dio mínimo 4,928:1 y cero fallos por debajo de 4,5:1. El resultado global de contraste también se actualizó tras los añadidos.
+
+No se agregaron colores ni tokens nuevos. Los cinco PNG originales se compararon nuevamente byte a byte; no tienen cambios. Todas las fichas nuevas identifican sus datos como muestra. No se añadieron empresas, personas reales, niveles de auspicio ni datos de contacto. Se revisaron los enlaces locales y el diff sin errores. Insumos y capturas permanecen locales y excluidos del repositorio.
+
+Las correcciones fueron revisadas y aprobadas por el equipo el 27 de noviembre de 2026, de acuerdo con el archivo de correcciones y la consigna. Se registran por separado la incorporación de componentes y el cierre de reglas/redacción. El envío del enlace del repositorio en D2L sigue a cargo del equipo.

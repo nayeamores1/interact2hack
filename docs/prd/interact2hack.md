@@ -142,7 +142,7 @@ No se presentan 300 registros ni porcentajes de adopción como metas aprobadas. 
 | A8 | Mentores y jueces: fichas, especialidades, fotos y autorización de contacto; reservas opcionales | Organización y personas involucradas; P10, P15, P16 |
 | A9 | Responsable nominal de mapa y auspiciantes; mecanismo de administración | Cliente / logística / alianzas; P16 |
 | A10 | Plataformas, dispositivos de prueba, idiomas y metas de éxito | Cliente y docente; P20, P21 |
-| A11 · Cerrado | El equipo aprobó «Modo Crear», sus valores visuales, Mi ruta como aporte propuesto y la aparición de Nooby en esta conversación antes del commit. La validación funcional con cliente/docente permanece en A12 | Aprobación expresa del equipo; consigna del Avance 2 |
+| A11 · Cerrado | El equipo aprobó «Modo Crear», sus valores visuales, Mi ruta como aporte propuesto y la aparición de Nooby el 27 de noviembre de 2026 antes del commit. La validación funcional con cliente/docente permanece en A12 | Aprobación expresa del equipo; consigna del Avance 2 |
 | A12 | Validar Mi ruta E1–E6, horas de fin oficiales, selección privada, cambios y retiradas; alcance para Avance 3 | Cliente y docente; propuesta del equipo |
 
 No hay épicas ni historias en este avance.

@@ -2,7 +2,7 @@
 
 **Integrantes:** Nayeli Amores y Nahim Escudero.
 
-**Propuesta actual: Modo Crear.** Una identidad de medios interactivos basada en composición gráfica, clips, tiempo, código y juego. Se replanteó porque la propuesta de bitácora todavía se percibía como una app genérica de evento. El equipo aprobó esta dirección, sus valores, Mi ruta como aporte propuesto y la apertura de Nooby en esta conversación antes del commit.
+**Propuesta actual: Modo Crear.** Una identidad de medios interactivos basada en composición gráfica, clips, tiempo, código y juego. Se replanteó porque la propuesta de bitácora todavía se percibía como una app genérica de evento. El equipo aprobó esta dirección, sus valores, Mi ruta como aporte propuesto y la apertura de Nooby el 27 de noviembre de 2026 antes del commit.
 
 ## Contenido
 
@@ -31,7 +31,7 @@ Abre `docs/diseno/brand-board.html` con doble clic o con «Abrir archivo» del n
 Start-Process .\docs\diseno\brand-board.html
 ```
 
-Incluye marca, paleta y contrastes, tipografía, espacios, componentes, estados, referencias y voz, más cuatro maquetas móviles: splash, agenda, retos y Mi ruta. La identidad combina lienzo neutro, tinta azul profunda, cobalto, menta, coral, lila y amarillo. Usa Space Grotesk local en títulos y acciones, y texto de lectura del sistema. La agenda representa clips; cada disciplina tiene forma y tratamiento propios. Se evita tanto el neón de referencia como la composición editorial de la propuesta descartada.
+Incluye marca, paleta y contrastes, tipografía, espacios, componentes —incluidos anuncio normal/urgente y fichas de auspiciante/mentor—, estados, referencias y voz, más cuatro maquetas móviles: splash, agenda, retos y Mi ruta. La identidad combina lienzo neutro, tinta azul profunda, cobalto, menta, coral, lila y amarillo. Usa Space Grotesk local en títulos y acciones, y texto de lectura del sistema. La agenda representa clips; cada disciplina tiene forma y tratamiento propios. Se evita tanto el neón de referencia como la composición editorial de la propuesta descartada.
 
 ## Aporte nuevo: Mi ruta
 
@@ -53,6 +53,8 @@ El PDF del Avance 1 declara uso de Claude para encontrar huecos y ordenar pregun
 
 Stitch no está disponible entre las herramientas de esta sesión: se aplica el plan B de la consigna, documentado en el brief. Para la propuesta actual se guardaron referencias de composición gráfica de Cooper Hewitt, timeline de Blender y programación creativa de p5.js. La primera es una publicación física. Las referencias de la bitácora descartada permanecen como antecedentes. Procedencia y qué se toma de cada una en [BRIEF.md](docs/diseno/BRIEF.md). No se generó ni editó la imagen de Nooby con IA; su movimiento se describe con CSS.
 
+También se utilizó un agente de IA para aplicar las correcciones del Avance 2: completar TarjetaAnuncio y TarjetaAliado con datos de muestra, detallar reglas de Nooby, ajustar la redacción de aprobación y verificar el HTML y los documentos. El equipo aprobó estas correcciones el 27 de noviembre de 2026 antes de sus commits.
+
 ## Verificación y pendientes
 
 [VERIFICACION.md](docs/diseno/VERIFICACION.md) registra los resultados actuales, con su alcance y límites. Agenda, retos y mapa conservan prioridad. Google solicitado, teléfono opcional, registro abierto y consulta con cuenta por preferencia del cliente permanecen. Equipos y entregas se gestionan fuera de la app.
@@ -60,3 +62,5 @@ Stitch no está disponible entre las herramientas de esta sesión: se aplica el 
 Diseño, Programación y Videojuegos son categorías provisionales de la edición anterior; los posibles retos de patrocinadores no se dibujan sin confirmar. Organización debe ratificar fechas anunciadas, horarios, sedes, duración, aforo y conectividad. También deben validarse Mi ruta, tratamiento de preferencias personales y privacidad. Esos pendientes figuran con responsables en el PRD.
 
 Repositorio autorizado: [nayeamores1/interact2hack](https://github.com/nayeamores1/interact2hack), `origin`, rama `main`. Historial anterior: respuestas → PRD → corroboración de fechas → sistema de diseño con README. Esta actualización se registra y publica después de la aprobación expresa del equipo, como exige la consigna. No se cambia la visibilidad del repositorio. Envío del enlace a D2L y acceso del docente, si es privado, a cargo del equipo.
+
+Entrega indicada en las correcciones: domingo 29 de noviembre de 2026, 23:59, mediante enlace al repositorio en D2L.

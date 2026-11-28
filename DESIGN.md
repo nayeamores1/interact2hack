@@ -2,7 +2,7 @@
 
 Nayeli Amores y Nahim Escudero · Avance 2.
 
-**Modo Crear: sistema visual aprobado por el equipo en esta conversación.** Reemplaza la bitácora descartada por una identidad de medios interactivos: composición, tiempo, código y juego. La aprobación incluye los valores visuales, las variantes de componentes, Mi ruta como propuesta del equipo y la apertura de Nooby, antes de su commit. [Brand board](docs/diseno/brand-board.html) · [Brief](docs/diseno/BRIEF.md) · [PRD](docs/prd/interact2hack.md).
+**Modo Crear: sistema visual aprobado por el equipo el 27 de noviembre de 2026.** Reemplaza la bitácora descartada por una identidad de medios interactivos: composición, tiempo, código y juego. La aprobación incluye los valores visuales, las variantes de componentes, Mi ruta como propuesta del equipo y la apertura de Nooby, antes de su commit. [Brand board](docs/diseno/brand-board.html) · [Brief](docs/diseno/BRIEF.md) · [PRD](docs/prd/interact2hack.md).
 
 ## 1. Principios
 
@@ -141,6 +141,8 @@ Mi ruta es una subvista de Agenda, no una novena sección principal: titular, ma
 ## 5. Logo y Nooby
 
 Usar los [originales](docs/diseno/marca/ORIGINALES.md) sin editar sus archivos. No recolor, filtros, deformación, recorte, redibujo ni nuevas poses. Logo de al menos 144 de ancho sobre placa oscura, protección 16. Nooby mínimo 96 en reposo; portal 240 y 220 en maqueta estrecha, siempre completo. La escala pequeña solo es una fase transitoria de entrada solicitada, no el tamaño de lectura final.
+
+Fondos de Nooby permitidos: `fondo`, `superficie` o `placaMarca`, siempre lisos. En la apertura, el disco opaco `placaMarca` sostiene la imagen y los acentos del portal quedan alrededor. No usar fotos, tramas o ilustraciones como fondo del personaje ni superponer texto sobre él.
 
 La nueva instrucción autoriza su aparición y crecimiento: escala uniforme de la imagen completa, origen central y reposo final. No se rota ni altera la proporción del personaje. La geometría del portal se dibuja detrás, como recurso independiente. Mantener movimiento reducido y no condicionar la consulta a la animación.
 

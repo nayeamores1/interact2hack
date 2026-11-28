@@ -2,7 +2,7 @@
 
 Nayeli Amores y Nahim Escudero · Avance 2.
 
-**Estado:** Modo Crear aprobado por el equipo en esta conversación, antes del commit. La aprobación cubre valores visuales, componentes, referencias, Mi ruta como propuesta y aparición de Nooby. Esta dirección responde a la solicitud de una identidad de medios interactivos más expresiva.
+**Estado:** Modo Crear aprobado por el equipo el 27 de noviembre de 2026, antes del commit. La aprobación cubre valores visuales, componentes, referencias, Mi ruta como propuesta y aparición de Nooby. Esta dirección responde a la solicitud de una identidad de medios interactivos más expresiva.
 
 ## Personalidad y uso
 
