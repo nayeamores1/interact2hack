@@ -114,8 +114,8 @@ Los botones de consulta son estáticos en el HTML. Los controles de repetición 
 | Navegacion | activo, destinos | Agenda, Retos, Mapa, Más; texto+icono, activo amarillo/tinta y subrayado; estado actual accesible |
 | ClipAgenda | id, fecha, inicio, fin, título, lugar, estado, guardada | Marca temporal fuera del clip, indicador Ahora/Después/Finalizada, nombre de actividad y acciones Guardar/Ver mapa separadas |
 | PiezaReto | categoría, título, resumen, estadoContenido, variante | Diseño orgánica/cobalto/trazo; Programación menta/margen/código; Videojuegos amarillo/píxel/mando. Folio decorativo y nombre textual; mismos datos y acciones; sin entregas |
-| TarjetaAnuncio | título, texto, hora, imagenOpcional, urgencia | Banda coral con Aviso/Urgente textual; hasta una imagen con alternativa, sin interrupción publicitaria |
-| TarjetaAliado | tipo, nombre, especialidad/descripción, logoOpcional | Tipo textual y ficha de lectura; sin niveles ni contacto personal no autorizados |
+| TarjetaAnuncio | título, texto, horaPublicacion, imagenOpcional, urgencia (normal/urgente) | Normal: etiqueta Aviso, título, hora y texto sobre superficie. Urgente: etiqueta ! Urgente y banda lateral coral. Horas de muestra identificadas; hasta una imagen con alternativa, sin video. Mismos anuncios para todas las cuentas (D11, D12) |
+| TarjetaAliado | tipo (auspiciante/mentor), nombre, descripcion, especialidad, logoOpcional | Auspiciante: tipo, logo o recuadro de muestra, nombre y descripción. Mentor: tipo, nombre y especialidad. Datos rotulados como muestra hasta recibir los oficiales; sin niveles ni contacto personal no autorizados (D9, D10, A7, A8) |
 | PuntoMapa | número, nombre, descripción, seleccionado | Leyenda textual, control 44 × 44 y sin rastreo |
 | EstadoPantalla | tipo, mensaje, acción | Carga, vacío o error con texto y siguiente paso; no prometer modo sin conexión |
 | SelectorRuta | actividad, inicio, fin, guardada | Clip seleccionable y casilla nativa de 44, estado Añadir/Guardado, Tab y Espacio; selección privada al implementar |
