@@ -114,7 +114,7 @@ Fuentes locales conservadas fuera del historial: PDF del Avance 1, `respuestas.m
 
 ¿Dónde se realiza y cómo es la conexión a internet allí (wifi, datos móviles, zonas sin señal)?
 
-**Confirmado:** Evento en el campus de la USFQ; sedes indicadas en P07, todavía pendientes de corroboración oficial. El modo sin conexión es deseable, no imprescindible. El PDF de recursos no confirma fechas, duración, aforo ni conectividad. La cifra aproximada de 300 de la sesión no constituye aforo final. **Pendiente con organización/logística y TI de la universidad:** calendario, duración, aforo, wifi, datos móviles y zonas sin señal. La etiqueta 2027 de los recursos no confirma fechas concretas.
+**Confirmado:** Evento en el campus de la USFQ; sedes indicadas en P07, todavía pendientes de corroboración oficial. El modo sin conexión es deseable, no imprescindible. El PDF de recursos no confirma fechas, duración, aforo ni conectividad. Al revisar las láminas incrustadas del brand board entregado, la portada de la presentación para auspiciantes anuncia **19, 20 y 21 de febrero de 2027, campus Cumbayá, USFQ**. Se registra como fecha anunciada en el recurso oficial; organización debe ratificar vigencia y horarios. La cifra aproximada de 300 de la sesión no constituye aforo final. **Pendiente con organización/logística y TI de la universidad:** calendario, duración, aforo, wifi, datos móviles y zonas sin señal. La duración exacta no se deduce de los tres días anunciados. La lámina de referencia está guardada en `docs/diseno/referencias/01-portada.jpg`.
 
 ## P19
 

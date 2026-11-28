@@ -13,12 +13,13 @@ Interact2Hack es una guía móvil del evento para asistentes y personas interesa
 | Dato | Evidencia disponible | Estado / fuente |
 | --- | --- | --- |
 | Edición | Los recursos llevan la etiqueta Interact2Hack 2027 | Referencia de edición, no de calendario; [P18](../cliente/respuestas.md#p18) |
-| Fechas y duración | No constan en el PDF de recursos ni quedaron fijadas en la sesión | Pendiente con organización; P18 |
-| Lugar | Campus USFQ. Sedes indicadas: Casa Blanca, Salón Azul y Calderón de la Barca, en el Edificio Da Vinci | Nomenclatura y ubicación por corroborar con plano oficial; [P07](../cliente/respuestas.md#p07) |
+| Fechas anunciadas | 19, 20 y 21 de febrero de 2027, en la portada de la presentación incrustada en el brand board entregado | Evidencia visual: `docs/diseno/referencias/01-portada.jpg`; ratificar vigencia con organización; P18 |
+| Duración y horario | No confirmados; tres días anunciados no equivalen a una duración en horas | Pendiente con organización; P18 |
+| Lugar | Campus Cumbayá, USFQ (portada de presentación). Sedes indicadas: Casa Blanca, Salón Azul y Calderón de la Barca, en el Edificio Da Vinci | Nomenclatura y ubicación por corroborar con plano oficial; [P07](../cliente/respuestas.md#p07) |
 | Aforo | Se mencionaron aproximadamente 300 participantes | No confirmado como aforo; P18 |
 | Conectividad | No hay diagnóstico de wifi, señal o capacidad | Pendiente con TI/logística; P18 |
 
-El índice oficial de recursos no contiene plano ni confirma estos datos operativos. La presentación enlazada no pudo consultarse en esta revisión. Ninguna hora de las maquetas constituye cronograma oficial.
+El índice oficial de recursos no contiene plano. La presentación enlazada no pudo consultarse en línea, pero se revisaron sus láminas incrustadas en el HTML entregado: la portada aporta las fechas anunciadas y el campus. No aporta nomenclatura de sedes, aforo ni conectividad. Ninguna hora de las maquetas constituye cronograma oficial.
 
 ## 3. Usuarios y roles
 
@@ -57,7 +58,7 @@ Cada fila describe una conducta comprobable. La columna de evidencia distingue l
 | D3 | El acceso ofrece inicio de sesión con Google | Solicitud confirmada, sin afirmar exclusividad; [P02](../cliente/respuestas.md#p02) |
 | D4 | La cuenta recoge nombre y correo y permite continuar sin teléfono | Aclaración confirmada; [P03](../cliente/respuestas.md#p03) |
 | D5 | El administrador puede precargar y modificar la agenda sin editar código; la consulta refleja el contenido publicado al actualizar con conexión | Confirmado; [P04](../cliente/respuestas.md#p04), [P16](../cliente/respuestas.md#p16). Latencia por acordar |
-| D6 | Las páginas de retos muestran información general; las novedades del día se publican en esa sección o en anuncios | Confirmado; [P06](../cliente/respuestas.md#p06), [P23](../cliente/respuestas.md#p23) |
+| D6 | Las páginas de retos muestran información general; las novedades del día se publican en esa sección o en anuncios | Confirmado; [P06](../cliente/respuestas.md#p06), [P23](../cliente/respuestas.md#p23--visibilidad-previa-de-los-retos-pregunta-de-la-sesión) |
 | D7 | La app no crea equipos ni recibe soluciones finales | Confirmado: ambas tareas ocurren fuera; [P05](../cliente/respuestas.md#p05), [P06](../cliente/respuestas.md#p06) |
 | D8 | El mapa permite identificar las sedes principales del evento sin solicitar rastreo de ubicación | Confirmado; nombres sujetos a validación; [P07](../cliente/respuestas.md#p07), [P22](../cliente/respuestas.md#p22--privacidad-y-ubicación-pregunta-de-la-sesión) |
 | D9 | La consulta permite ver las fichas de mentores y su especialidad | Obligatorio; [P10](../cliente/respuestas.md#p10) |
