@@ -121,6 +121,6 @@ No se presentan 300 registros ni porcentajes de adopción como metas aprobadas. 
 | A8 | Mentores y jueces: fichas, especialidades, fotos y autorización de contacto; reservas opcionales | Organización y personas involucradas; P10, P15, P16 |
 | A9 | Responsable nominal de mapa y auspiciantes; mecanismo de administración | Cliente / logística / alianzas; P16 |
 | A10 | Plataformas, dispositivos de prueba, idiomas y metas de éxito | Cliente y docente; P20, P21 |
-| A11 | Aprobar valores visuales y uso de las referencias antes del commit del sistema | Nayeli Amores y Nahim Escudero; consigna del Avance 2 |
+| A11 · Cerrado | Propuesta visual 02 y ajuste de categorías provisionales revisados y aceptados en esta conversación antes del commit del sistema | Visto bueno comunicado por el equipo; consigna del Avance 2 |
 
 No hay épicas ni historias en este avance.
