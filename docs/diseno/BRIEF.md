@@ -1,53 +1,68 @@
-# Brief · Interact2Hack
+# Brief · Interact2Hack · Modo Crear
 
-Avance 2 · Nayeli Amores y Nahim Escudero · 27 de noviembre de 2026.
+Nayeli Amores y Nahim Escudero · Avance 2.
 
-**Estado:** versión 02 revisada y aceptada en esta conversación, con el ajuste final de categorías provisionales, antes del commit del sistema. La revisión incluye los valores visuales presentados; las confirmaciones operativas de organización permanecen abiertas.
+**Estado:** Modo Crear aprobado por el equipo en esta conversación, antes del commit. La aprobación cubre valores visuales, componentes, referencias, Mi ruta como propuesta y aparición de Nooby. Esta dirección responde a la solicitud de una identidad de medios interactivos más expresiva.
 
 ## Personalidad y uso
 
-**Enérgica, orientadora y cercana.** Una guía de bolsillo que ayuda a decidir qué consultar y dónde ir en un campus que parte del público no conoce. Se usa entre actividades, con poco tiempo, en teléfonos diversos y con conectividad todavía desconocida. No se presupone un evento nocturno ni funcionamiento sin conexión. [Respuestas P07, P17 y P18](../cliente/respuestas.md).
+**Expresiva, experimental e intencional.** La app representa una carrera de Diseño de Medios Interactivos: composición visual, programación creativa, animación, sonido y juego. Debe sentirse como entrar a un espacio para crear, además de resolver las consultas prácticas del evento.
 
-Al abrirla, la persona debe reconocer el evento y sentir que puede orientarse rápidamente. El centro es agenda, retos y mapa. Nooby recibe en el splash; las pantallas de consulta reservan el espacio para información. El registro abierto exige cuenta por preferencia del cliente e incorpora Google; no valida inscripción al hackatón. La propuesta no convierte el sitio para auspiciantes en una app de ventas.
+Asistentes y público interesado la consultan entre actividades, desde teléfonos diversos y con poco tiempo. Parte del público no conoce el campus; la conectividad sigue pendiente ([P07, P17 y P18](../cliente/respuestas.md)). Agenda, retos y mapa mantienen prioridad. Registro abierto, Google, teléfono opcional y consulta con cuenta por preferencia del cliente permanecen.
 
-## Marca y materiales recibidos
+Al abrirla, Nooby aparece desde el centro y crece hasta su tamaño final. El gesto introduce la idea de activar algo propio. El usuario debe sentir curiosidad, energía y libertad para elegir, sin que el movimiento bloquee la consulta. Textos y controles siguen siendo claros.
 
-El PDF de recursos remite a «Señal Neón». El HTML `Interact2Hack-Brandboard.html` presenta negro `#050307`, tinta `#0B0612`, violeta `#A46CFB` y lima `#5CF000`. Los originales PNG recibidos tienen violeta, verde y blanco compatibles con esa dirección; se selecciona el logo plano `logo-i2h-v2.png` para lectura móvil. Se conservan también la variante volumétrica, el ícono de Nooby y las marcas institucionales, sin alteración. [Inventario y huellas](marca/ORIGINALES.md).
+## Concepto: una mesa de edición creativa
 
-La propuesta adopta fondo oscuro y superficies sólidas; lima para acción principal y violeta para enlaces y navegación activa. Se descartan fotos y resplandores detrás del texto operativo. La propuesta 02 añade profundidad mediante capas sólidas, una línea de tiempo para agenda, cabeceras gráficas para retos y órbitas decorativas detrás de Nooby; los adornos quedan separados de los textos. El contraste se verifica con colores opacos, sin transparencias. Esta es una adaptación móvil del material recibido, no una nueva guía oficial del evento.
+«Modo Crear» combina clips, marcas de tiempo, trazos de dibujo, geometría y guiños al código y al juego. La variación tiene una función: la agenda representa una secuencia; los retos representan disciplinas distintas; Mi ruta reúne una selección personal.
 
-## Referencias visuales guardadas
-
-Las tres son **láminas de presentación, no apps**. Se eligieron por identidad, secuencia y jerarquía; no se incorporan sus afirmaciones comerciales al alcance del producto.
-
-| Archivo | Procedencia verificable | Qué se toma / qué se adapta |
+| Decisión | Propuesta concreta | Intención |
 | --- | --- | --- |
-| [01-portada.jpg](referencias/01-portada.jpg) | Imagen incrustada en «Referencias» del HTML entregado, caption «Portada · foto, brillo y tarjeta señal», lámina 02/24 de la presentación para auspiciantes | Fondo negro, contraste lima/violeta y bloque de información reconocible. En móvil se elimina foto detrás de textos y se usa logo original plano |
-| [02-fases.jpg](referencias/02-fases.jpg) | Mismo HTML, caption «Línea de fases», lámina 14/24 | Secuencia temporal y señal de etapa actual. Se adapta a tarjetas verticales con hora y estado textual; no se copian fechas de campaña como agenda |
-| [03-lista.jpg](referencias/03-lista.jpg) | Mismo HTML, caption «Lista numerada y cita sobre foto», lámina 18/24 | Jerarquía por número, títulos y líneas de separación. Se adapta a exploración de retos con resumen breve, sin citas comerciales ni foto de fondo |
+| Base | Lienzo neutro y tinta azul profunda | Orden y sobriedad sin una atmósfera corporativa |
+| Acentos | Cobalto, coral, menta, amarillo y lila | Ritmo, selección y diferenciación de disciplinas |
+| Tipografía | Space Grotesk local para titulares y acciones; cuerpo de sistema; datos monoespaciados | Identidad de estudio creativo y lectura útil |
+| Apertura | Portal geométrico; Nooby aparece del centro, escala de forma uniforme y se asienta | Dar presencia a la mascota sin redibujarla |
+| Agenda | Actividades como clips con perforaciones, regla temporal y onda gráfica | Relacionar la consulta con el lenguaje audiovisual |
+| Diseño | Pieza azul de borde orgánico y trazo libre | Composición y exploración visual |
+| Programación | Bloque menta con margen técnico y signo de código | Estructura y construcción |
+| Videojuegos | Pieza amarilla con borde píxel y mando dibujado | Juego, interacción y carácter |
+| Mi ruta | Selecciones como clips, con superposición advertida | Función propia vinculada al lenguaje de edición |
 
-Origen atribuido por el HTML: presentación para auspiciantes Interact2Hack 2027 · USFQ Medios Interactivos y NESTLab · noviembre de 2026. El [índice oficial en línea](https://aparrauio.github.io/i2h-sponsors-2027/) está referenciado por el PDF, pero no fue accesible durante esta revisión. Las imágenes se extrajeron de los datos JPEG locales sin editar sus bytes. Se guardan para la entrega académica y la trazabilidad visual; no se afirma una licencia abierta ni autorización para reutilizar fotos en la app. No descargar ni publicar las fotos de participantes como recursos de producto sin verificar permisos.
+No se usa una tarjeta idéntica para todo. La jerarquía común permanece en títulos, metadatos y acciones; las superficies cambian según su función. Las ondas, trazos y mandos son decorativos, no gráficos de datos ni controles falsos. No se sustituye la navegación clara por metáforas difíciles de entender.
 
-La portada anuncia 19–21 de febrero de 2027 en campus Cumbayá. Es evidencia del anuncio; vigencia, horarios y duración exacta se validan con organización. Ninguna referencia permite comprobar Casa Blanca, Salón Azul o Calderón de la Barca: falta plano oficial.
+## Marca y Nooby
+
+Los cinco [originales](marca/ORIGINALES.md) permanecen intactos. El logo plano se coloca sobre placa azul oscura para conservar su legibilidad. Nooby mantiene imagen, rasgos, color y proporción. La animación transforma el tamaño de visualización de la imagen completa, con escala uniforme en ambos ejes; no altera sus píxeles ni genera nuevas poses.
+
+Apertura de 1250 ms, una sola vez: escala 0,12 → 1,06 → 1, opacidad de entrada y traslación vertical de 16 a 0. El origen es el centro. El leve sobrepaso da una sensación de aparición; al terminar queda quieto y completo. Hay botón «Repetir entrada» en el board. Con movimiento reducido se muestra directamente la imagen final, sin escala ni destellos. El splash real no debe esperar la animación para permitir continuar.
+
+## Referencias activas guardadas
+
+| Imagen | Procedencia | Qué se toma / qué se evita |
+| --- | --- | --- |
+| [07-composicion-cooperhewitt.png](referencias/07-composicion-cooperhewitt.png) | Cooper Hewitt, Smithsonian Design Museum, portada de [Design at Home Activity Book](https://www.cooperhewitt.org/wp-content/uploads/2020/06/CooperHewitt_DesignAtHome_ActivityBook.pdf), página 1 renderizada localmente; publicación física, no app | Contraste de escala, superposición y geometría para una identidad de diseño. No se copian composición, marcas ni colores exactos |
+| [08-timeline-blender.png](referencias/08-timeline-blender.png) | Imagen «Timeline interface» del [manual oficial de Blender 3.6](https://docs.blender.org/manual/en/3.6/editors/timeline.html), descargada desde la documentación | Marcas de tiempo, fotogramas y secuencia para agenda y Mi ruta. No se replica un editor ni se añade edición de video |
+| [09-color-p5js.png](referencias/09-color-p5js.png) | Captura de la [página Color de p5.js](https://p5js.org/examples/Shapes-And-Color-Color/), Processing Foundation y colaboradores; autoría del ejemplo indicada en la página | Combinación de lectura clara con controles expresivos y actitud de experimentación. No se copian interfaz ni código del ejemplo ni se añade p5.js a la app |
+
+Son referencias académicas atribuidas, no fondos ni recursos de pantalla de la app. No se afirma una licencia abierta común para todas. Las referencias 01–03 del evento se conservan como antecedentes. Las referencias 04–06 de la bitácora descartada se archivan localmente en `insumos/referencias-bitacora-descartada/`, fuera de la entrega. Ninguna de ellas guía la identidad actual. La portada 01 sigue aportando la evidencia de fechas anunciadas citada por el PRD.
 
 ## Exploración y alternativa a Stitch
 
-Stitch no aparece entre las herramientas disponibles. Se aplica el plan B autorizado: el agente propone la identidad a partir del brief y los recursos locales, usando HTML y CSS estáticos.
+Stitch no figura entre las herramientas disponibles. Se usa la alternativa permitida: el agente explora y construye la propuesta desde el brief y referencias, en HTML/CSS.
 
-1. Se inspeccionaron el PDF, los originales y las láminas incrustadas; se comparó el logo plano con el volumétrico. Se eligió el plano por legibilidad a 144 de ancho.
-2. Se comparó la guía ficticia clara de HackaRío (solo formato) con «Señal Neón». Se descartó copiar su azul/amarillo: no representa los originales recibidos.
-3. Se exploró el fondo negro con lima para la acción y violeta para orientación, propuesto en el encargo. Se conservaron los cuatro colores base del recurso y se añadieron superficie, texto secundario y estados opacos para lectura.
-4. La primera propuesta usaba fuente del sistema en toda la interfaz. Tras el comentario del equipo de que se veía plana, se adoptó Big Shoulders Display, presente en el recurso entregado, para títulos y navegación. Los archivos originales 700 y 900 se guardan localmente con la licencia OFL en [fuentes/](fuentes/PROCEDENCIA.md). Párrafos, campos, horas y ayudas mantienen fuente del sistema; el board sigue funcionando sin conexión.
-5. Se refinaron splash, agenda y retos con las mismas piezas: splash con órbitas y titular, agenda con línea de tiempo y acción destacada, retos con ilustraciones geométricas CSS y navegación con icono y etiqueta. Se revisan contraste, dimensiones táctiles y adaptación del documento al ancho de teléfono. [Verificación](VERIFICACION.md).
+1. Se revisó el comentario del equipo: cambiar colores y añadir fichas no bastaba; faltaban lenguaje propio y una apertura con protagonismo de Nooby.
+2. Se investigaron composición gráfica, edición audiovisual y programación creativa, y se guardaron las tres imágenes activas anteriores.
+3. Se diseñaron variantes funcionales distintas: clips de agenda, pieza orgánica de Diseño, bloque de Programación y borde píxel de Videojuegos.
+4. Se incorporó Space Grotesk desde Google Fonts como fuente local, sin modificaciones y con su [licencia y procedencia](fuentes/PROCEDENCIA.md). Se deja de usar la tipografía editorial de la bitácora y la condensada de la referencia del evento.
+5. Se construyó la apertura central con escala uniforme y un control de repetición. El único script del HTML reinicia esa animación; no implementa una app ni guarda datos.
+6. Se mantuvo la función propia Mi ruta y su demostración nativa; se revisaron contraste, toque, estados, fases de la apertura y movimiento reducido. [Resultados](VERIFICACION.md).
 
-## Valores de la propuesta aceptada
+## Funcionalidad propia y contenido
 
-Colores: fondo `#050307`, superficie `#17111F`, superficie elevada `#241A30`, texto `#FFFFFF`, secundario `#C8BED4`, lima `#5CF000`, lima presionada `#4BC400`, violeta `#A46CFB`, violeta presionado `#B98DFF`, borde `#82758E`, éxito `#85E0AE`, error `#FFAAA5`, aviso `#FFD083`. Sobre colores de acción: tinta `#0B0612`.
+Mi ruta permite seleccionar actividades, ordenarlas por horario y advertir superposiciones; es propuesta del equipo y no una exigencia confirmada del cliente. [E1–E6 del PRD](../prd/interact2hack.md#mi-ruta--propuesta-del-equipo) separan su contrato del alcance confirmado. Guardar no reserva cupo ni acredita asistencia. La demo usa dos intervalos ficticios; no sincroniza con Agenda y se restablece al recargar. Persistencia y lógica general corresponden al Avance 3 si se valida su alcance.
 
-Big Shoulders Display: display 40/44 (900), título de pantalla 32/36 (900), título de reto 24/28 (700) y navegación 18/24 (700). Fuente del sistema: horas 22/28 (700), subtítulos 18/24 (700), cuerpo 16/24 (400), notas 14/20 (400) y etiquetas 12/18 (700). Espacios 4, 8, 12, 16, 24, 32 y 48. Radios 8, 16 y 999. Toque mínimo 44 × 44; botón principal 48 de alto. Márgenes móviles 16, tarjetas 16 y separación 12. Cabecera gráfica de reto 88 de alto; navegación con icono y texto 68 de alto; Nooby en splash 240 de alto. Capas sólidas de 4 y 8 de desplazamiento. Reglas completas en [DESIGN.md](../../DESIGN.md), visualización en [brand board](brand-board.html).
+Diseño, Programación y Videojuegos siguen como categorías provisionales de la edición anterior. No se muestran retos de patrocinadores sin confirmar. Horarios y actividades son muestra. Las confirmaciones de calendario, plano, sedes, aforo, conectividad y privacidad permanecen pendientes.
 
-La aceptación comunicada corresponde a esta propuesta concreta: valores anteriores, pareja tipográfica, capas y gráficos decorativos, navegación Agenda/Retos/Mapa/Más, roles del lima y violeta y reglas de tamaño mínimo de marca. Los contenidos oficiales del evento siguen sujetos a organización.
+## Valores aprobados
 
-## Contenido provisional de retos
-
-Por indicación del equipo en esta revisión, la maqueta usa **Diseño, Programación y Videojuegos**, categorías de la edición anterior que podrían mantenerse. Son placeholders y no se presentan como confirmadas para la edición actual. El equipo también indica que suele haber uno o dos retos de patrocinadores; su cantidad, marcas y continuidad deben confirmarse con organización. No se incluyen en la maqueta de referencia. Los títulos y enunciados concretos quedan por definir.
+Los valores exactos, pares de contraste, tamaños, formas, componentes y movimiento están en [DESIGN.md](../../DESIGN.md) y se muestran en el [brand board](brand-board.html). El equipo aprobó esta propuesta concreta antes del commit, conforme a la consigna. Las confirmaciones operativas y la validación de Mi ruta con cliente/docente siguen abiertas.

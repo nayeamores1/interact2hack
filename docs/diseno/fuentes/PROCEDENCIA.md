@@ -1,12 +1,9 @@
-# Fuentes locales
+# Fuente local · Space Grotesk
 
-Big Shoulders Display, pesos 700 y 900. Archivos WOFF2 extraídos sin modificar de los bloques `@font-face` del HTML `Interact2Hack-Brandboard.html` entregado en `insumos/`. El PDF de recursos identifica esta familia y su licencia SIL Open Font License 1.1.
+Archivo variable sin modificar de [Google Fonts / Space Grotesk](https://github.com/google/fonts/tree/main/ofl/spacegrotesk). [Licencia OFL 1.1 incluida](OFL-SpaceGrotesk.txt); se conservan los créditos y avisos del archivo original.
 
-Copyright 2019 The Big Shoulders Project Authors (https://github.com/xotypeco/big_shoulders). [Licencia incluida](OFL.txt). [Fuente de la licencia](https://raw.githubusercontent.com/google/fonts/main/ofl/bigshouldersdisplay/OFL.txt).
-
-| Archivo | Peso | SHA-256 |
+| Archivo | Uso | SHA-256 |
 | --- | --- | --- |
-| [big-shoulders-display-900.woff2](big-shoulders-display-900.woff2) | 900 | `65f2c368034258382e77672f083d9f42e805d23d557432517a1b5a4f75c21f1a` |
-| [big-shoulders-display-700.woff2](big-shoulders-display-700.woff2) | 700 | `d2d55115d0d7047ce956d4eb8f2fbfe7915552cf4fabb294a5979705ec9687ac` |
+| [SpaceGrotesk-variable.ttf](SpaceGrotesk-variable.ttf) | Títulos, categorías y acciones, pesos 400–700 | `acad6de1fc93436f5c0f1f4137751ef04f1aea3063e7036535970ffcfbd79f72` |
 
-Uso: títulos, navegación y numerales decorativos. Párrafos, campos, horas y ayudas mantienen la fuente del sistema. Las fuentes se cargan desde rutas relativas; el HTML funciona sin conexión.
+Se carga con ruta relativa y no necesita conexión. Los párrafos mantienen fuente del sistema y las marcas de tiempo una familia monoespaciada. Los WOFF2 de propuestas previas están archivados en los insumos locales.

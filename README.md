@@ -2,7 +2,7 @@
 
 **Integrantes:** Nayeli Amores y Nahim Escudero.
 
-Documentación del producto y propuesta visual estática para la guía móvil del evento. Agenda, información general de retos y mapa son la prioridad. Este avance no contiene una aplicación funcional: su implementación comienza en el Avance 3.
+**Propuesta actual: Modo Crear.** Una identidad de medios interactivos basada en composición gráfica, clips, tiempo, código y juego. Se replanteó porque la propuesta de bitácora todavía se percibía como una app genérica de evento. El equipo aprobó esta dirección, sus valores, Mi ruta como aporte propuesto y la apertura de Nooby en esta conversación antes del commit.
 
 ## Contenido
 
@@ -16,39 +16,47 @@ docs/
     BRIEF.md
     brand-board.html
     VERIFICACION.md
-    referencias/           # Tres láminas JPEG, procedencia en BRIEF.md
-    marca/                 # Cinco PNG originales y ORIGINALES.md con SHA-256
-    fuentes/               # Big Shoulders Display local, procedencia y licencia OFL
+    referencias/       # Cooper Hewitt, Blender, p5.js y antecedentes
+    marca/             # Cinco PNG originales y registro SHA-256
+    fuentes/           # Space Grotesk local, licencia OFL y procedencia
 ```
 
 Lectura: [respuestas](docs/cliente/respuestas.md) → [PRD](docs/prd/interact2hack.md) → [brief](docs/diseno/BRIEF.md) → [brand board](docs/diseno/brand-board.html) y [DESIGN.md](DESIGN.md).
 
 ## Abrir el brand board
 
-Abre `docs/diseno/brand-board.html` con doble clic o con «Abrir archivo» en el navegador. No requiere instalación, servidor ni conexión. Conserva las carpetas `marca/`, `referencias/` y `fuentes/` junto al HTML: todos los recursos usan rutas relativas. En Windows también puedes ejecutar desde la raíz:
+Abre `docs/diseno/brand-board.html` con doble clic o con «Abrir archivo» del navegador. No requiere instalación, servidor ni conexión. Conserva `marca/`, `referencias/` y `fuentes/` junto al HTML: sus rutas son relativas.
 
 ```powershell
 Start-Process .\docs\diseno\brand-board.html
 ```
 
-El HTML permite revisar marca, tokens, contrastes, tipografía, espacio, componentes, estados, tres maquetas móviles y referencias. La propuesta 02 incorpora Big Shoulders Display local para títulos y navegación, agenda con línea de tiempo, retos con cabeceras geométricas y splash con órbitas decorativas. El texto de lectura conserva la fuente del sistema. Es estático: los botones de muestra no autentican, no navegan entre pantallas ni guardan datos. Los enlaces del documento sí abren secciones y archivos locales. Las horas, actividades y retos ficticios están rotulados como muestra.
+Incluye marca, paleta y contrastes, tipografía, espacios, componentes, estados, referencias y voz, más cuatro maquetas móviles: splash, agenda, retos y Mi ruta. La identidad combina lienzo neutro, tinta azul profunda, cobalto, menta, coral, lila y amarillo. Usa Space Grotesk local en títulos y acciones, y texto de lectura del sistema. La agenda representa clips; cada disciplina tiene forma y tratamiento propios. Se evita tanto el neón de referencia como la composición editorial de la propuesta descartada.
 
-## Fuentes y decisiones
+## Aporte nuevo: Mi ruta
 
-Se revisaron la consigna, el PDF del Avance 1, las respuestas previas, las tres transcripciones, el PDF de recursos, los ejemplos de PRD y DESIGN y ambos brand boards entregados. Los insumos se conservan localmente en `insumos/`, excluidos de Git para no entregar transcripciones ni ejemplos como trabajo del equipo. `tmp/` contiene extracciones, scripts y capturas de verificación, también excluidos.
+Es una propuesta del equipo para guardar actividades de interés, consultarlas por horario y advertir cruces. Está separada de las reglas confirmadas del cliente en [E1–E6 del PRD](docs/prd/interact2hack.md#mi-ruta--propuesta-del-equipo). Guardar no reserva cupo, no inscribe al evento ni acredita asistencia.
 
-Las aclaraciones actuales prevalecen: Google solicitado, teléfono opcional, registro abierto y cuenta exigida para consultar por preferencia del cliente; retos informativos generales, equipos y entregas fuera de la app. Logo y Nooby ya recibidos y copiados sin modificación. El brief atribuye las referencias y diferencia la guía para el sitio de los requisitos móviles.
+La cuarta maqueta permite marcar y desmarcar dos actividades de muestra con casillas HTML nativas; CSS muestra cruce, selección sin cruce o vacío. Puedes usar Tab y Espacio. Los intervalos son conocidos y ficticios; no es un motor general de horarios, no se sincroniza con los botones de Agenda y vuelve al estado inicial al recargar. Los botones de consulta son muestras de diseño. «Repetir entrada» sí reinicia la animación de Nooby mediante un pequeño script local; las casillas de Mi ruta funcionan con controles nativos y CSS.
 
-Las láminas incrustadas del recurso visual anuncian 19–21 de febrero de 2027 en campus Cumbayá. Organización debe ratificar vigencia, horario, duración, aforo, conectividad y nomenclatura/ubicación de sedes con un plano oficial. Las ambigüedades y sus responsables están en las respuestas y sección 9 del PRD.
+El Avance 2 sigue siendo documentación y HTML, sin aplicación funcional, autenticación, servidor ni persistencia. La implementación de Mi ruta y sus reglas generales se realizará en el Avance 3 si cliente y docente validan la propuesta. No se añaden épicas ni historias.
 
-## Uso real de IA
+## Nooby y marca
 
-El PDF del Avance 1 declara uso de Claude para encontrar huecos y ordenar las preguntas, revisadas entonces por el equipo. Para este avance se utilizó Codex para leer y contrastar insumos, sintetizar respuestas con las aclaraciones recibidas, redactar el PRD con trazabilidad, proponer el sistema visual, escribir el HTML y los documentos, extraer referencias ya incluidas en el material y ejecutar comprobaciones locales.
+Logo y Nooby se conservan byte a byte como fueron recibidos. El logo está sobre una placa oscura para mantener legibilidad. Nooby aparece desde el centro, crece con escala uniforme de 0,12 a 1,06 y se asienta en escala 1. La apertura dura 1250 ms y se reproduce una vez; no altera el archivo, rasgos, colores ni proporciones. El botón «Repetir entrada» permite volver a verla. Con movimiento reducido se muestra inmediatamente completo y fijo. La animación no debe retrasar el acceso a la guía.
 
-Stitch no está disponible entre las herramientas de esta sesión. Se aplicó la alternativa de la consigna: exploración por el agente a partir del brief y recursos entregados, documentada en BRIEF.md. No se generaron ni modificaron el logo o Nooby con IA. El refinamiento visual solicitado por el equipo se hizo en HTML/CSS; los WOFF2 de Big Shoulders Display se extrajeron intactos del recurso recibido y se adjuntó su licencia OFL original. La propuesta 02 y el ajuste final de categorías provisionales fueron revisados y aceptados en esta conversación antes de su commit. La verificación técnica se realizó con herramientas locales; el visto bueno visual fue comunicado por la persona que representa al equipo en este chat.
+## Fuentes y uso real de IA
 
-## Verificación e historial
+Se revisaron consigna, PDF del Avance 1, respuestas, transcripciones, PDF de recursos y ejemplos. Los insumos se conservan localmente en `insumos/`, excluidos de Git; los temporales y capturas están en `tmp/`, también excluidos. El historial conserva la propuesta oscura anterior; sus archivos de fuente se archivan localmente, porque ya no forman parte de la tipografía actual.
 
-Resultados, alcance y límites de la revisión: [VERIFICACION.md](docs/diseno/VERIFICACION.md). Se comprobaron archivos y enlaces locales, trazabilidad de reglas, integridad binaria de marca, contraste y tamaños táctiles, además de inspeccionar las tres maquetas en navegador.
+El PDF del Avance 1 declara uso de Claude para encontrar huecos y ordenar preguntas. En el Avance 2 se usó Codex para contrastar materiales, redactar documentación, explorar identidad, construir el HTML, recopilar referencias y verificar los resultados. La nueva instrucción se incorporó como aporte del equipo, sin presentarla como respuesta confirmada del cliente.
 
-La carpeta inicial no tenía `.git`; se inició un repositorio local conservando los insumos. Historial local: respuestas → PRD → corroboración adicional de fechas del recurso visual → sistema de diseño con README. El sistema visual se registra después del visto bueno comunicado en esta conversación, conforme a la consigna. Repositorio del equipo autorizado en esta conversación: [nayeamores1/interact2hack](https://github.com/nayeamores1/interact2hack), conectado como `origin`, rama `main`. Se utiliza el repositorio existente y se conserva su visibilidad. Queda pendiente entregar este enlace en D2L y, si es privado, dar acceso al docente.
+Stitch no está disponible entre las herramientas de esta sesión: se aplica el plan B de la consigna, documentado en el brief. Para la propuesta actual se guardaron referencias de composición gráfica de Cooper Hewitt, timeline de Blender y programación creativa de p5.js. La primera es una publicación física. Las referencias de la bitácora descartada permanecen como antecedentes. Procedencia y qué se toma de cada una en [BRIEF.md](docs/diseno/BRIEF.md). No se generó ni editó la imagen de Nooby con IA; su movimiento se describe con CSS.
+
+## Verificación y pendientes
+
+[VERIFICACION.md](docs/diseno/VERIFICACION.md) registra los resultados actuales, con su alcance y límites. Agenda, retos y mapa conservan prioridad. Google solicitado, teléfono opcional, registro abierto y consulta con cuenta por preferencia del cliente permanecen. Equipos y entregas se gestionan fuera de la app.
+
+Diseño, Programación y Videojuegos son categorías provisionales de la edición anterior; los posibles retos de patrocinadores no se dibujan sin confirmar. Organización debe ratificar fechas anunciadas, horarios, sedes, duración, aforo y conectividad. También deben validarse Mi ruta, tratamiento de preferencias personales y privacidad. Esos pendientes figuran con responsables en el PRD.
+
+Repositorio autorizado: [nayeamores1/interact2hack](https://github.com/nayeamores1/interact2hack), `origin`, rama `main`. Historial anterior: respuestas → PRD → corroboración de fechas → sistema de diseño con README. Esta actualización se registra y publica después de la aprobación expresa del equipo, como exige la consigna. No se cambia la visibilidad del repositorio. Envío del enlace a D2L y acceso del docente, si es privado, a cargo del equipo.

@@ -1,78 +1,87 @@
-# Verificación · Avance 2
+# Verificación · Interact2Hack · Modo Crear
 
-27 de noviembre de 2026 · Revisión técnica del agente y visto bueno visual comunicado en esta conversación. Se verificó la entrega documental y el HTML estático; no una app funcional. Revisión actual: propuesta visual 02 tras los comentarios del equipo sobre dar más carácter a la base.
+Sistema visual Modo Crear aprobado expresamente por el equipo en esta conversación antes del commit. Reemplaza la bitácora descartada por una identidad de medios interactivos. El alcance sigue siendo documentación y brand board local; la app corresponde al Avance 3.
 
-## Respuestas y evidencia
+## Diseño y esencia
 
-- Se conservaron las 21 preguntas originales del cuestionario y las complementarias P22 y P23. Se contrastaron con el PDF del Avance 1 y las tres transcripciones. Se aplicaron las aclaraciones actuales sin elevar los ejemplos de conversación a requisitos.
-- Se registró Google solicitado, teléfono opcional, registro abierto, consulta con cuenta por preferencia del cliente, retos generales y gestión externa de equipos y soluciones.
-- Se inspeccionó visualmente el PDF de recursos y sus enlaces extraídos. Su índice no confirma datos operativos ni contiene plano. El sitio de la presentación no fue accesible en línea; las láminas incrustadas del HTML local sí se pudieron inspeccionar.
-- La portada guardada como `referencias/01-portada.jpg` anuncia 19–21 de febrero de 2027 en campus Cumbayá, USFQ. Se corrigieron respuestas y PRD con esa evidencia adicional. Vigencia y horarios por ratificar; duración exacta, aforo, conectividad y nomenclatura de sedes siguen pendientes. No se deduce la duración en horas de las tres fechas.
+Se comprobó una dirección coherente de composición gráfica, tiempo, código y juego: titulares Space Grotesk, lienzo neutro y tinta azul profunda, acentos de cobalto, menta, coral, lila y amarillo. La agenda usa clips y una regla temporal; Diseño tiene forma orgánica y trazo libre, Programación un margen técnico y signo de código, Videojuegos un borde píxel y mando. Mi ruta mantiene la metáfora de selección de clips.
 
-## PRD
+Las tres referencias activas son composición gráfica de Cooper Hewitt, timeline del manual de Blender y página Color de p5.js. Se guardaron e inspeccionaron las imágenes; Cooper Hewitt es una publicación física. Procedencia y qué se toma de cada una en [BRIEF.md](BRIEF.md). Las otras referencias se conservan como antecedentes de propuestas anteriores, sin presentarlas como inspiración activa.
 
-- Nueve secciones y ocho secciones de producto descritas con función, información y mantenimiento.
-- Diecinueve reglas D1–D19 con enlaces a preguntas de origen. Preferencias y restricciones diferenciadas de propuestas, opciones y puntos abiertos.
-- Agenda, retos y mapa conservan prioridad. Los nombres de las tres tecnologías exigidas aparecen únicamente en requisitos no funcionales. No hay épicas ni historias.
-- Responsables nominales, formato de exportación y datos operativos pendientes figuran con la persona o área que debe responder.
+## Respuestas y PRD
 
-## Marca y referencias
+- Las 21 preguntas originales están intactas; P22 y P23 se conservan. La nueva instrucción y sus ampliaciones se atribuyen al equipo, no al cliente.
+- Nueve secciones de PRD, ocho secciones de aplicación y D1–D19 trazables. Sin épicas ni historias.
+- Mi ruta E1–E6 sigue como propuesta propia: guardar, ordenar, advertir cruces, horarios incompletos, cambios/retiradas y diferencia entre guardado y reserva.
+- Agenda, retos y mapa mantienen prioridad y acceso directo. Google, teléfono opcional, cuenta para consulta por preferencia del cliente y gestión externa de equipos/soluciones permanecen.
+- La aparición central de Nooby está documentada sin afirmar que se recibió una animación oficial. La lógica general de Mi ruta, persistencia y aplicación pertenecen al Avance 3.
 
-- Cinco archivos PNG copiados y comparados byte a byte contra los insumos. SHA-256 registrado en [ORIGINALES.md](marca/ORIGINALES.md).
-- Tres imágenes JPEG extraídas sin modificación de los datos incrustados en el HTML entregado; todas son láminas de presentación, no apps. Procedencia, caption y uso en [BRIEF.md](BRIEF.md).
-- Se inspeccionaron logo plano, variante volumétrica, mascota completa e ícono. El board usa el logo plano y la mascota completa sin filtros ni deformación.
-- Stitch no disponible: se documentó el plan B de la consigna. No se atribuye una exploración a una herramienta que no se utilizó.
+## Marca y tipografía
 
-## HTML y maquetas
+Los cinco PNG de marca coinciden byte a byte con los originales; [SHA-256](marca/ORIGINALES.md). Nooby conserva archivo, rasgos, colores y proporciones. Se transforma su tamaño de visualización con escala uniforme y se mantiene completo al terminar.
 
-- Apertura directa mediante archivo local en Microsoft Edge con Playwright, sin servidor ni red. Nueve apariciones de imágenes cargadas correctamente; cero errores de página.
-- Se capturaron e inspeccionaron splash, agenda y retos. No se observaron superposiciones ni recortes de texto; las tarjetas y la navegación se leen completas. Los datos de muestra se identifican en cada pantalla.
-- Se revisaron anchos de ventana de 320, 360, 390, 768 y 1440. El documento no desborda horizontalmente; las tres maquetas no presentan desbordamiento interno. A 320 el marco se adapta al ancho disponible.
-- En la última versión se midieron todos los enlaces, botones y campos visibles: ningún control menor a 44 × 44. Botón principal: mínimo 48 de alto. Foco verificado en navegación por teclado: contorno sólido de 3.
-- Se calcularon 25 pares admitidos de color por luminancia relativa sRGB: mínimo 4,83:1 (violeta sobre superficie elevada). Sobre botones: tinta/lima 13,27:1; tinta/lima presionada 8,77:1; tinta/violeta 5,83:1; tinta/violeta presionado 7,93:1.
-- Se inspeccionaron colores computados y fondos de 300 elementos con texto renderizado: cero relaciones inferiores a 4,5:1; mínimo observado 4,83:1. La tabla documenta también combinaciones permitidas que no aparecen en esta muestra. Los colores internos de los originales y de las referencias no se evalúan como texto de interfaz.
-- Se comprobaron los 14 tokens de color entre el HTML y DESIGN.md; espacio, radio, tipografía y toque usan las mismas escalas. Estados de carga, vacío, error, éxito, aviso y selección se expresan con texto. Teléfono etiquetado como opcional y error de campo asociado a su descripción.
-- Se verificó la carga local de Big Shoulders Display en pesos 700 y 900; ambos figuran como `loaded`. Títulos y navegación usan esta familia; los párrafos mantienen la fuente del sistema. Se incluyen WOFF2 intactos, procedencia, SHA-256 y licencia OFL original.
-- Se actualizó la maqueta de retos a Diseño, Programación y Videojuegos, por indicación del equipo, rotuladas como categorías provisionales de la edición anterior. Los posibles retos de patrocinadores se documentan en el brief y no se muestran en la maqueta. Se repitió la revisión visual, de contraste y de dimensiones tras el ajuste.
-- La propuesta 02 añade línea de tiempo con filas abiertas en agenda, cabeceras gráficas en retos, iconos con etiquetas en navegación y órbitas decorativas en splash. Se inspeccionaron las capturas actualizadas; el logo y Nooby permanecen sin modificación.
-- En los cinco anchos revisados se volvieron a medir todos los controles visibles: cero dimensiones menores a 44 y cero maquetas con desbordamiento horizontal.
-- HTML sin scripts, fuentes remotas ni dependencias. Botones de catálogo y maquetas son muestras estáticas: no se probaron autenticación, navegación de app ni persistencia porque pertenecen al Avance 3.
+Space Grotesk variable se guardó localmente desde el repositorio de Google Fonts, sin modificar, con licencia OFL y [procedencia](fuentes/PROCEDENCIA.md). El navegador confirmó estado `loaded`. No se usan Google Fonts remotas al abrir el HTML. Los archivos de fuentes descartados se mantienen en insumos locales y en el historial.
 
-## Enlaces y archivos
+## Apertura central y repetición
 
-Los destinos relativos del HTML y los enlaces locales de los documentos se revisaron contra el disco, incluidas anclas de preguntas del PRD. El enlace externo de la presentación queda atribuido, pero no se declara verificado en línea. La licencia OFL se obtuvo del archivo oficial de Google Fonts y está incluida localmente; no se necesita acceder a ese enlace al abrir el board. Insumos y archivos temporales se mantienen locales y excluidos de Git. No hay proyecto de aplicación ni paquetes instalados en la entrega.
+Prueba en Edge con las animaciones pausadas en instantes concretos:
 
-## Git y revisión final
-
-Se inició Git porque la carpeta no contenía un repositorio. No había cambios versionados que conservar ni remoto que identificar al iniciar. Posteriormente el equipo autorizó usar el repositorio existente `https://github.com/nayeamores1/interact2hack`, conectado como `origin` con la rama `main`. Se revisaron los archivos del historial y el diff, sin errores de espacio en blanco. Commits locales: respuestas → PRD → corroboración documental de fechas. La propuesta visual 02 y el ajuste final de categorías recibieron el visto bueno en esta conversación antes de registrar el sistema visual, referencias, originales y README.
-
-El commit final incluye `DESIGN.md`, `README.md`, `docs/diseno/` y el cierre del punto A11 del PRD. No incluye `insumos/` ni `tmp/`. El visto bueno corresponde al sistema presentado con colores, tipografía, escalas, componentes, navegación y reglas de marca. No se ha creado un remoto ni alterado su visibilidad.
-
-## Límites y pendientes
-
-Las confirmaciones operativas del cliente listadas en el PRD siguen abiertas; la revisión visual de esta entrega quedó cerrada. El destino remoto ya fue autorizado; falta realizar la entrega del enlace en D2L y asegurar acceso al docente si el repositorio es privado. La revisión en dispositivos físicos, ampliación de texto y lector de pantalla se realizará con la implementación del Avance 3; no se afirma que esos ensayos se hayan ejecutado aquí.
-
-## Comprobación final de la entrega
-
-| Requisito de la consigna | Resultado |
+| Instante | Resultado de la imagen |
 | --- | --- |
-| README con integrantes, estructura, apertura local y uso real de IA | Completo |
-| Respuestas originales y aclaraciones; P22 y P23 conservadas | Completo: 23 preguntas, 21 originales intactas |
-| PRD con nueve secciones y ocho secciones de la app | Completo; 19 reglas verificables con fuente |
-| Confirmaciones, opciones y puntos abiertos separados | Completo; los datos no confirmados indican responsable |
-| Brief con tres adjetivos, público, condiciones, sensación y marca | Completo |
-| Al menos tres referencias, una ajena a apps, con procedencia | Completo: tres láminas de presentación |
-| Exploración en Stitch o alternativa documentada | Completo: alternativa permitida y documentada |
-| Logo y Nooby originales | Completo: cinco PNG comparados byte a byte |
-| Brand board con las ocho secciones exigidas | Completo: marca, color, tipografía, espacio, componentes, maquetas, referencias y voz |
-| Tres maquetas móviles: splash y dos secciones | Completo: splash, agenda y retos |
-| DESIGN.md con nueve secciones y valores coherentes | Completo; cinco principios y mismos tokens que el HTML |
-| Contraste, tamaño táctil y estados textuales | Cumple: mínimo 4,83:1 y controles ≥44 × 44 |
-| Recursos locales, enlaces y adaptación móvil | Cumple: 83 enlaces locales sin errores, fuentes cargadas y cinco anchos sin desbordamientos |
-| Solo documentación y HTML estático; sin app del Avance 3 | Cumple |
-| Revisión del sistema antes de su commit y orden del historial | Visto bueno recibido; cierre del sistema después de respuestas y PRD |
-| Repositorio GitHub del equipo | Destino autorizado: [nayeamores1/interact2hack](https://github.com/nayeamores1/interact2hack); se conserva su visibilidad |
-| Acceso del docente si el repositorio es privado | Verificar con el equipo; no se modificaron colaboradores |
-| Enlace entregado en D2L | Pendiente de envío del enlace por el equipo |
+| 0 ms | Escala 0,12 en ambos ejes, traslación vertical 16, opacidad 0 |
+| 220 ms | Escala aproximada 0,89, imagen visible y centrada |
+| 600 ms | Escala aproximada 1,054, leve sobrepaso sin deformación |
+| 900 ms | Escala 1,06, traslación 0 |
+| 1250 ms | Escala 1, opacidad 1, reposo final |
 
-**Resultado:** el contenido local del Avance 2 está completo. El repositorio de destino fue autorizado por el equipo. La entrega institucional requiere habilitar acceso al docente si corresponde y enviar el enlace en D2L. Los puntos abiertos con el cliente están documentados y no requieren inventar información para cerrar este avance.
+Se comprobó una iteración de 1,25 segundos. «Repetir entrada» reinicia la animación y se verificó que vuelve a ejecutarse. Con movimiento reducido, incluso después de pulsar Repetir, se obtiene animación none, opacidad 1 y transformación none. La alternativa fija muestra el personaje completo. El script solo reinicia la clase CSS del portal; no autentica, guarda ni transmite datos.
+
+## HTML, contraste y adaptación
+
+- Apertura directa del archivo local en Microsoft Edge, nueve apariciones de imágenes cargadas y cero errores de página.
+- Cuatro maquetas capturadas e inspeccionadas: splash, agenda, retos y Mi ruta. Sin superposición de textos ni recortes de información. Se corrigió el destino activo de Retos y se comprobó que su etiqueta actual es Retos.
+- Anchos de ventana: 320, 360, 390, 768 y 1440. Documento y maquetas sin desbordamiento horizontal.
+- Todos los controles visibles medidos alcanzan 44 × 44 o más; principal 48 de alto, casillas nativas 44 × 44. Foco sólido de 3 con separación 4.
+- 47 pares de color calculados: mínimo 4,92:1. Bordes de control ≥3,01:1. Colores computados de 364 elementos con texto renderizado: mínimo observado 4,928:1, cero fallos de 4,5:1. Originales y referencias no se tratan como texto de interfaz.
+- Los 18 tokens de color coinciden en HTML y DESIGN.md. Tipografía, espacio, radios, componentes y movimiento se documentan con los valores actuales.
+- Etiquetas asociadas, teléfono opcional, errores explicados y estados textuales. No se depende solo del color para distinguir disciplinas, selección o cruce.
+
+## Demostración de Mi ruta
+
+| Acción verificada | Resultado |
+| --- | --- |
+| Abrir con ambas actividades de muestra seleccionadas | Cruce de 10:30 a 11:00 |
+| Desmarcar una | Desaparece cruce y aparece Sin cruces en esta muestra |
+| Desmarcar ambas | Estado vacío |
+| Seleccionar ambas de nuevo | Vuelve el cruce |
+| Foco en una casilla y Espacio | Cambia checked |
+| Recargar | Vuelve al estado inicial |
+
+La demo usa dos intervalos conocidos del mismo día con controles HTML y CSS. No es un motor general de horarios, no sincroniza los botones estáticos de Agenda ni persiste selecciones. Los casos de horarios incompletos, fechas distintas, actividades retiradas y datos por cuenta se especifican para el Avance 3, sin declararlos construidos.
+
+## Enlaces, archivos e historial
+
+Se revisaron enlaces locales, anclas, archivos y diff. `insumos/` y `tmp/` siguen excluidos de Git. El logo y Nooby no tienen cambios. La nueva fuente conserva licencia y créditos. El pequeño script de repetición no usa red.
+
+Repositorio existente: [nayeamores1/interact2hack](https://github.com/nayeamores1/interact2hack), rama main. El historial contiene la entrega anterior publicada. La aprobación de esta actualización quedó registrada antes de su commit y publicación, como exige la consigna. No se modifica visibilidad.
+
+## Comprobación de entrega
+
+| Requisito | Estado |
+| --- | --- |
+| Brief, tres adjetivos, público, condiciones y esencia | Actualizado para Modo Crear |
+| Tres referencias pertinentes y al menos una ajena a apps | Tres activas guardadas y atribuidas; una publicación física |
+| Exploración de identidad | Plan B permitido, sin atribuir uso a Stitch |
+| Nueva funcionalidad | Mi ruta, propuesta E1–E6, demo y maqueta |
+| Apertura central de Nooby con crecimiento | Construida y verificada, con repetición y movimiento reducido |
+| Ocho apartados del brand board | Completos |
+| Al menos tres maquetas | Cuatro |
+| DESIGN.md, nueve secciones y ocho secciones de app | Actualizado |
+| Accesibilidad y adaptación móvil | Verificadas dentro del alcance indicado |
+| README con uso real de IA y apertura local | Actualizado |
+| Revisión previa al commit y publicación | Aprobación expresa recibida para Modo Crear |
+| Datos oficiales y validación de Mi ruta | Pendientes con responsables en PRD |
+
+## Límites
+
+No se implementó la app del Avance 3 ni se probaron autenticación, servidor, persistencia, dispositivos físicos o lector de pantalla de la app. La revisión de animación y teclado corresponde al HTML local. Calendario, sedes, duración, aforo, conectividad, contenido final y privacidad siguen pendientes con organización. El envío a D2L y acceso del docente en un repositorio privado corresponden al equipo.

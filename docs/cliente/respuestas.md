@@ -122,6 +122,8 @@ Fuentes locales conservadas fuera del historial: PDF del Avance 1, `respuestas.m
 
 **Confirmado:** Ya se recibieron los archivos oficiales del logo y Nooby. La consigna exige usarlos sin modificar. El PDF de recursos remite al brand board «Señal Neón», logos blancos para fondos oscuros y fuentes Big Shoulders Display y Sora. El HTML entregado contiene negro, lima y violeta. Es una referencia visual; los valores del sistema móvil los propone y aprueba el equipo. [Originales de entrega](../diseno/marca/) copiados sin alteración: `logo-i2h-v2.png`, `logo.png`, `nooby.png`, `nooby-icon.png` e `iconosusfq.png`. No se usa la libertad creativa de la sesión para redibujar la marca en este avance.
 
+**Nueva instrucción del equipo para esta revisión:** presentar una identidad visual y esencia diferentes de «Señal Neón», con una funcionalidad propia. El equipo propone «Modo Crear» y Mi ruta. Esto no cambia lo que el cliente respondió ni convierte esa función en un pedido confirmado; se documenta como propuesta en el PRD. La animación de bienvenida anima la aparición central y la escala uniforme de la imagen original de Nooby mediante CSS, sin editar sus rasgos ni el archivo.
+
 ## P20
 
 ¿Qué tipo de celulares usa la mayoría de asistentes (Android, iPhone o mezcla)?

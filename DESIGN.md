@@ -1,171 +1,180 @@
-# Sistema visual · Interact2Hack
+# Sistema visual · Interact2Hack · Modo Crear
 
-Avance 2 · Nayeli Amores y Nahim Escudero · 27 de noviembre de 2026.
+Nayeli Amores y Nahim Escudero · Avance 2.
 
-**Versión 02 revisada y aceptada en esta conversación, incluido el ajuste final de categorías provisionales.** [Brand board](docs/diseno/brand-board.html) · [Brief y referencias](docs/diseno/BRIEF.md) · [PRD](docs/prd/interact2hack.md). No hay implementación de la app en este avance. Los tokens CSS del HTML y las tablas de este documento describen el mismo sistema.
+**Modo Crear: sistema visual aprobado por el equipo en esta conversación.** Reemplaza la bitácora descartada por una identidad de medios interactivos: composición, tiempo, código y juego. La aprobación incluye los valores visuales, las variantes de componentes, Mi ruta como propuesta del equipo y la apertura de Nooby, antes de su commit. [Brand board](docs/diseno/brand-board.html) · [Brief](docs/diseno/BRIEF.md) · [PRD](docs/prd/interact2hack.md).
 
 ## 1. Principios
 
-1. **Orientar primero:** agenda, retos y mapa tienen acceso directo. Cada actividad muestra hora y lugar; no prometer ubicaciones sin validar el plano.
-2. **Una acción visible:** lima para la acción principal; violeta para enlace y navegación activa. La selección incluye icono, texto, subrayado y una superficie elevada.
-3. **Carácter con lectura clara:** títulos condensados expresivos, cuerpo de 16 y superficies opacas detrás del texto. Línea de tiempo, cabeceras gráficas y profundidad por capas; los adornos quedan separados de los datos.
-4. **Nooby recibe:** aparece en el splash y puede acompañar vacíos. No tapa listas, controles ni datos.
-5. **Decir lo que se sabe:** estados con texto; datos ficticios rotulados como muestra. Una falla de red no implica disponibilidad sin conexión.
+1. **Se nota que se crea:** titulares con presencia, formas distintas y referencias al lenguaje audiovisual; la app representa Diseño de Medios Interactivos.
+2. **La variación tiene propósito:** agenda como secuencia; Diseño orgánico, Programación técnico y Videojuegos lúdico. Los textos y acciones mantienen patrones estables.
+3. **Nooby inaugura la experiencia:** aparece del centro y crece con escala uniforme, conservando el original. El movimiento nunca bloquea la información.
+4. **Sobriedad con ritmo:** lienzo neutro y tinta profunda como base; cobalto, menta, coral y amarillo como acentos con roles definidos.
+5. **Lo funcional se entiende:** agenda, retos y mapa siguen accesibles; estados con palabras; Guardar no significa reservar ni acreditar asistencia.
 
 ## 2. Tokens
 
-Nombres idénticos a las variables CSS del HTML. Valores de dimensión en px en el board y unidades lógicas equivalentes al implementar. No añadir valores visuales nuevos sin actualizar ambos documentos y obtener revisión del equipo.
+Los nombres y valores coinciden con el CSS del brand board. Las dimensiones son px en el HTML y unidades lógicas equivalentes al implementar. Los cambios actualizan ambos archivos.
 
 ### Color
 
 | Token CSS | Valor | Uso |
 | --- | --- | --- |
-| `--fondo` | `#050307` | Fondo general y splash |
-| `--superficie` | `#17111F` | Tarjeta, campo y navegación |
-| `--elevada` | `#241A30` | Selección, hover y estados agrupados |
-| `--tinta` | `#0B0612` | Texto sobre acciones de color |
-| `--texto` | `#FFFFFF` | Texto principal sobre fondos oscuros |
-| `--secundario` | `#C8BED4` | Texto de apoyo y placeholder |
-| `--primario` | `#5CF000` | Acción principal; no convertirlo en texto sobre blanco |
-| `--primarioPresionado` | `#4BC400` | Acción principal presionada |
-| `--enlace` | `#A46CFB` | Enlace subrayado y trazos decorativos |
-| `--enlacePresionado` | `#B98DFF` | Enlace presionado / hover y navegación activa |
-| `--borde` | `#82758E` | Borde de campos y separadores; no usar como texto |
-| `--exito` | `#85E0AE` | Texto de confirmación + «Confirmado» |
-| `--error` | `#FFAAA5` | Texto de error + descripción |
-| `--aviso` | `#FFD083` | Avisos y contenido por confirmar |
+| `--fondo` | `#EEECE5` | Lienzo neutro |
+| `--superficie` | `#FBFAF5` | Superficie clara |
+| `--elevada` | `#DDD9F0` | Lila: selección y pista |
+| `--texto` | `#26283B` | Tinta principal |
+| `--secundario` | `#4C4D60` | Texto secundario |
+| `--primario` | `#2949BA` | Cobalto: acción y Diseño |
+| `--primarioPresionado` | `#20378E` | Acción presionada |
+| `--sobrePrimario` | `#FFFFFF` | Texto sobre fondos oscuros |
+| `--enlace` | `#304AA0` | Enlaces y foco |
+| `--enlacePresionado` | `#203279` | Enlace presionado |
+| `--borde` | `#717185` | Controles y regla temporal |
+| `--exito` | `#225C4A` | Confirmación y guardado |
+| `--error` | `#8F3038` | Error explicado |
+| `--aviso` | `#714A13` | Aviso y cruce |
+| `--menta` | `#D3E3D9` | Menta: Programación |
+| `--coral` | `#F1C4B0` | Coral: acento y clip |
+| `--amarillo` | `#EAD58E` | Amarillo: Videojuegos y activo |
+| `--placaMarca` | `#202232` | Placa de marca y navegación |
 
-No usar blanco sobre lima o violeta. Sobre ambas acciones usar `tinta`. No reducir opacidad de texto, ni siquiera en controles deshabilitados. No colocar texto sobre imágenes. El contorno de foco usa `enlacePresionado`, 3 de grosor y separación 4.
+Blanco solo sobre los fondos oscuros documentados. Texto en tinta o color semántico sobre superficies opacas claras; no sobre dibujos. En Diseño y actividad actual: fondo cobalto, texto blanco; etiqueta clara con tinta. Navegación oscura con texto blanco, destino activo amarillo/tinta. El color no es la única diferencia entre disciplinas: hay nombre, folio y forma.
 
-### Contraste de texto (WCAG, luminancia relativa sRGB)
+### Contraste de texto · luminancia sRGB
 
-| Texto | fondo | superficie | elevada |
-| --- | --- | --- | --- |
-| texto | 20,54:1 | 18,48:1 | 16,59:1 |
-| secundario | 11,51:1 | 10,36:1 | 9,30:1 |
-| enlace | 5,98:1 | 5,38:1 | 4,83:1 |
-| enlacePresionado | 8,13:1 | 7,32:1 | 6,57:1 |
-| exito | 12,98:1 | 11,68:1 | 10,49:1 |
-| error | 11,29:1 | 10,16:1 | 9,12:1 |
-| aviso | 14,28:1 | 12,85:1 | 11,54:1 |
+| Texto | fondo | superficie | elevada | menta | coral | amarillo |
+| --- | --- | --- | --- | --- | --- | --- |
+| texto | 12.26:1 | 13.87:1 | 10.53:1 | 10.88:1 | 9.15:1 | 9.94:1 |
+| secundario | 7.00:1 | 7.92:1 | 6.01:1 | 6.21:1 | 5.23:1 | 5.68:1 |
+| enlace | 6.80:1 | 7.69:1 | 5.84:1 | 6.03:1 | 5.08:1 | 5.51:1 |
+| enlacePresionado | 9.90:1 | 11.20:1 | 8.51:1 | 8.79:1 | 7.39:1 | 8.03:1 |
+| exito | 6.59:1 | 7.45:1 | 5.66:1 | 5.84:1 | 4.92:1 | 5.34:1 |
+| error | 6.71:1 | 7.59:1 | 5.76:1 | 5.95:1 | 5.01:1 | 5.44:1 |
+| aviso | 6.60:1 | 7.47:1 | 5.67:1 | 5.86:1 | 4.93:1 | 5.35:1 |
 
-`tinta` sobre `primario`: **13,27:1**; sobre `primarioPresionado`: **8,77:1**; sobre `enlace`: **5,83:1**; sobre `enlacePresionado`: **7,93:1**. Bordes sobre superficies oscuras: al menos 3:1. Los originales de marca se conservan intactos; sus colores internos no se usan como texto de interfaz y el nombre del evento también tiene alternativa textual.
+`sobrePrimario` / `primario`: **7.62:1**; `sobrePrimario` / `primarioPresionado`: **10.51:1**; `sobrePrimario` / `placaMarca`: **15.72:1**; `sobrePrimario` / `exito`: **7.78:1**; `sobrePrimario` / `enlace`: **8.04:1**. Mínimo de los 47 pares admitidos: **4,92:1**. Bordes de control sobre fondos claros ≥**3,01:1**. Los colores internos de los originales y referencias no son pares de texto de interfaz. No reducir opacidad del texto deshabilitado.
 
 ### Tipografía
 
-`--fuente-titulo`: `"Big Shoulders Display", "Arial Narrow", sans-serif`. Se usan los WOFF2 originales 700 y 900 extraídos del HTML entregado, con rutas relativas y licencia OFL incluida en [fuentes/](docs/diseno/fuentes/PROCEDENCIA.md). Títulos y navegación adquieren el carácter de la identidad del evento; no se descarga nada al abrir el board.
+`--fuente-titulo`: `"Space Grotesk", system-ui, sans-serif`, archivo variable local con licencia OFL. Títulos, categorías y acciones usan 700. [Fuente y licencia](docs/diseno/fuentes/PROCEDENCIA.md).
 
-`--fuente`: `system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif` para párrafos, horas, campos, botones de acción y ayudas. Sora permanece como referencia del material; no se añade otra familia a esta propuesta.
+`--fuente`: `system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif` para lectura. `--fuente-dato`: `ui-monospace, Consolas, monospace` para marcas de tiempo e índices.
 
-| Tamaño / interlineado / peso | Token tamaño / interlineado | Uso |
+| Tokens tamaño / interlineado | Valor / peso | Uso |
 | --- | --- | --- |
-| 40 / 44 / 900 | `--t-display` / `--l-display` | Portada y titular de splash; Big Shoulders Display |
-| 32 / 36 / 900 | `--t-titulo` / `--l-titulo` | Título de pantalla; Big Shoulders Display |
-| 22 / 28 / 700 | `--t-hora` / `--l-hora` | Hora; cifras tabulares |
-| 18 / 24 / 700 | `--t-subtitulo` / `--l-subtitulo` | Actividad y sección; fuente del sistema |
-| 24 / 28 / 700 | `--t-tarjeta` / `--l-tarjeta` | Título de reto; Big Shoulders Display |
-| 18 / 24 / 700 | `--t-nav` / `--l-nav` | Navegación; Big Shoulders Display |
-| 16 / 24 / 400 | `--t-cuerpo` / `--l-cuerpo` | Cuerpo y campos |
-| 14 / 20 / 400 | `--t-nota` / `--l-nota` | Metadatos y ayudas |
-| 12 / 18 / 700 | `--t-etiqueta` / `--l-etiqueta` | Rótulos de estado |
+| `--t-display` / `--l-display` | 44 / 44 / 700 | Splash |
+| `--t-titulo` / `--l-titulo` | 32 / 34 / 700 | Título de pantalla |
+| `--t-hora` / `--l-hora` | 22 / 28 / 700 | Dato horario destacado |
+| `--t-subtitulo` / `--l-subtitulo` | 18 / 24 / 700 | Título de componente |
+| `--t-cuerpo` / `--l-cuerpo` | 16 / 24 / 400 | Párrafo y campo |
+| `--t-nota` / `--l-nota` | 14 / 20 / 400 | Ayudas; controles 700 |
+| `--t-etiqueta` / `--l-etiqueta` | 12 / 18 / 700 | Etiquetas |
 
-Pesos `--p-normal:400`, `--p-fuerte:700`, `--p-display:900` y `--p-titulo:900`. Horas de muestra en formato 24 h, sin convertirlas en cronograma oficial. Ampliar texto sin recortarlo.
+Escalas contextuales del mismo sistema: introducción de pantalla 40/39, Mi ruta 36/36, categoría 24/28, título de clip 17/22, marca de tiempo 13/18 y datos técnicos 11/18. A ancho de ventana ≤640: pantalla 30/34, categoría 23/28, clip 16/21 y splash 40/40. El cuerpo no baja de 16. Las mayúsculas se limitan a titulares breves y marcadores; no párrafos. No usar la metáfora audiovisual como único nombre de una función.
 
 ### Espacio, forma y toque
 
-| Tokens | Valores | Uso |
+| Token | Valor | Uso |
 | --- | --- | --- |
 | `--s1` a `--s7` | 4, 8, 12, 16, 24, 32, 48 | Escala de espacio |
-| `--r-control`, `--r-tarjeta`, `--r-pastilla` | 8, 16, 999 | Campos/botones, tarjetas y etiquetas |
-| `--toque` | 44 | Ancho y alto mínimos de todo control |
-| `--alto-boton` | 48 | Botón principal |
+| `--r-control` | 12 | Campo y control base; botones visibles como pastilla |
+| `--r-tarjeta` | 0 | Ficha base, sin imponer esquinas uniformes |
+| `--r-hoja` | 28 | Marco de maqueta |
+| `--r-pastilla` | 999 | Etiquetas y acciones |
+| `--toque` | 44 | Ancho y alto mínimos |
+| `--alto-boton` | 48 | Acción principal |
+| `--alto-nav` | 68 | Base de navegación; variante visual compacta 60 |
+| `--nooby-splash` | 240 | Imagen final del portal; 220 en maqueta estrecha |
+| `--sombra-hoja` | `5px 5px 0 var(--texto)` | Capa sin desenfoque |
 
-Pantalla móvil: margen 16 (`s4`), tarjeta: relleno 16, separación de tarjetas 12 (`s3`), secciones 24 (`s5`). Contornos 1; foco 3 y separación 4. Profundidad mediante capas sólidas; no filtros ni animación obligatoria. Un degradado radial entre `elevada` y `fondo` se permite solo en el escenario decorativo de Nooby, separado de los textos. Los originales no reciben filtros, sombras ni efectos.
+Pantalla: margen 16 y 12 en ventana estrecha; separación de piezas 16; contornos 1 o 2; foco 3 y separación 4. Portal con disco de 242 y aro de 266; se reducen a 218 y 242 en ventana estrecha. Marco de hasta 360 de ancho. Los textos no se rotan: solo marcadores decorativos pueden inclinarse.
 
-| Token visual | Valor | Uso |
-| --- | --- | --- |
-| `--alto-arte` | 88 | Cabecera gráfica de tarjeta de reto |
-| `--alto-nav` | 68 | Botón de navegación con icono y texto |
-| `--nooby-splash` | 240 | Alto de la imagen original en splash |
-| `--sombra-capa` | `4px 4px 0 var(--elevada)` | Capa sólida de actividad actual |
-| `--sombra-marco` | `8px 8px 0 var(--superficie)` | Profundidad exterior del marco de maqueta |
+Formas de disciplina: Diseño con radio superior derecho 64; Programación con margen izquierdo 5; Videojuegos con borde 2 y capa desplazada 4. Clips de agenda con perforación lateral decorativa, radios alternados y marcas de tiempo fuera del bloque. Ninguna perforación recorta contenido o zona táctil.
 
-Las cabeceras gráficas usan círculos, cuadrados, signos de código y un mando de videojuegos como formas decorativas. No reemplazan categoría, título o estado; se excluyen del nombre accesible. Iconos de navegación lineales de 22, trazo 1,7, siempre acompañados de texto. El marco de maqueta mide hasta 360 de ancho; a 320 se adapta al espacio disponible. No es un token de producto ni fija una resolución de dispositivo.
+### Movimiento y repetición
+
+`--duracion-nooby:1250ms`, `--escala-inicial:.12`, `--escala-rebote:1.06`, `--movimiento-entrada:16px`, `--duracion-micro:160ms`.
+
+Animación `aparicion-nooby`, origen 50%/50%, una iteración: al 0%, opacidad 0, escala uniforme 0,12 y traslación 16; al 18%, visible; al 72%, escala 1,06 y traslación 0; al 100%, escala 1 y opacidad 1. Curva `cubic-bezier(.16,1,.3,1)`. El aro aparece a la vez, sin destellos. Los píxeles originales no se modifican; los dos ejes siempre tienen la misma escala.
+
+El botón «Repetir entrada» reinicia esa animación en el portal indicado. El script local solo retira y vuelve a añadir la clase CSS; no envía ni guarda datos. Con movimiento reducido: animación desactivada, opacidad 1 y transformación none. También se desactivan desplazamientos de hover. El splash no debe retrasar el acceso para terminar el movimiento.
 
 ## 3. Componentes
 
-El HTML es una demostración estática: los botones de las maquetas no autentican, no navegan ni guardan información. Los únicos enlaces operativos llevan a secciones del board o archivos locales. Las propiedades siguientes son contrato para el Avance 3, no código construido.
+Los botones de consulta son estáticos en el HTML. Los controles de repetición de entrada y selección de Mi ruta sí funcionan como demostración local. No hay autenticación, servidor ni persistencia. Propiedades previstas para Avance 3:
 
-| Componente | Propiedades previstas | Estados y reglas |
+| Componente | Propiedades | Estados y accesibilidad |
 | --- | --- | --- |
-| Boton | texto, variante (principal/secundario/texto), deshabilitado, cargando, acción | Normal, foco, hover, presionado, deshabilitado con texto «No disponible», carga «Entrando…». Principal lima/tinta; secundario superficie/texto con borde. Alto 48; foco visible, nombre accesible; no opacidad reducida |
-| CampoTexto | id, etiqueta, valor, ayuda, error, opcional | Etiqueta visible asociada; mínimo 44; normal, foco, completado, error con «Error: …». `aria-invalid` y descripción asociada. Teléfono indica «opcional» |
-| Encabezado | título, accesoPerfil | Título 32/36 en Big Shoulders Display; acceso Perfil de mínimo 44 × 44 con texto. No perfil ajeno |
-| Navegacion | destinoActivo, destinos | Agenda, Retos, Mapa, Más. Activa: violeta claro `enlacePresionado`, superficie `elevada`, peso 700 y subrayado; icono lineal de 22 y etiqueta 18/24. Estado actual accesible. Más agrupa Anuncios, Auspiciantes y mentores, Perfil. Cada destino mínimo 44 × 44; rutas concretas se construyen en Avance 3 |
-| TarjetaActividad | hora, título, lugar, estado, acciónMapa | Muestra textual «Ahora», «Después» o «Finalizada». Línea de tiempo vertical con punto y hora 22 tabular; actividad actual en superficie con borde violeta y lateral lima; siguientes actividades como filas abiertas con separadores. Título 18; botón «Ver en mapa» mínimo 44. Estado temporal solo con horario oficial; en maqueta es muestra |
-| TarjetaReto | categoría, título, resumenGeneral, estadoContenido, acciónDetalle | Cabecera gráfica de 88 con número decorativo y formas geométricas; título condensado 24/28 y acción con flecha + texto. «Información general» o «Actualización pendiente». No impone hora de revelación, reglas completas ni fecha de entrega. «Ver información» muestra detalle general en la futura app |
-| TarjetaAnuncio | título, texto, fechaHora, imagenOpcional | Aviso operativo general; hasta una imagen con alternativa. Si urgente, texto «Urgente» además de color; sin interrupción publicitaria |
-| TarjetaAliado | tipo, nombre, descripción/especialidad, logoOpcional, enlaceAutorizado | Auspiciante o mentor identificado por texto. Igual jerarquía hasta confirmar niveles. No publicar contacto personal sin autorización |
-| PuntoMapa | número, nombre, descripción, seleccionado | Área 44 × 44 aunque marcador menor; leyenda textual equivalente. No ubicación en vivo. Solo puntos corroborados |
-| EstadoPantalla | tipo (cargando/vacío/error), mensaje, acción | «Cargando agenda…»; «Todavía no hay anuncios»; «No pudimos cargar la agenda. Reintenta cuando tengas conexión». Carga anunciada sin repetición y error con acción Reintentar; no comunicar estado solo por color |
+| PlacaMarca | imagen, alternativa | Fondo oscuro, logo original completo y nombre accesible |
+| PortalNooby | imagen, reproducir, movimientoReducido | Espera inicial, aparición y reposo; origen central, escala uniforme y alternativa fija; botón con nombre visible |
+| Boton | texto, variante, acción, deshabilitado, cargando | Principal cobalto/blanco, secundario claro/tinta y enlace subrayado. Normal, foco, hover, presionado, no disponible y Entrando. Alto ≥44, principal 48 |
+| CampoTexto | id, etiqueta, valor, ayuda, error, opcional | Etiqueta visible, ayuda y error asociados, aria-invalid y teléfono opcional |
+| Encabezado | título, acciónSecundaria | Space Grotesk y acción ≥44; Agenda abre Mi ruta; Perfil en Más |
+| Navegacion | activo, destinos | Agenda, Retos, Mapa, Más; texto+icono, activo amarillo/tinta y subrayado; estado actual accesible |
+| ClipAgenda | id, fecha, inicio, fin, título, lugar, estado, guardada | Marca temporal fuera del clip, indicador Ahora/Después/Finalizada, nombre de actividad y acciones Guardar/Ver mapa separadas |
+| PiezaReto | categoría, título, resumen, estadoContenido, variante | Diseño orgánica/cobalto/trazo; Programación menta/margen/código; Videojuegos amarillo/píxel/mando. Folio decorativo y nombre textual; mismos datos y acciones; sin entregas |
+| TarjetaAnuncio | título, texto, hora, imagenOpcional, urgencia | Banda coral con Aviso/Urgente textual; hasta una imagen con alternativa, sin interrupción publicitaria |
+| TarjetaAliado | tipo, nombre, especialidad/descripción, logoOpcional | Tipo textual y ficha de lectura; sin niveles ni contacto personal no autorizados |
+| PuntoMapa | número, nombre, descripción, seleccionado | Leyenda textual, control 44 × 44 y sin rastreo |
+| EstadoPantalla | tipo, mensaje, acción | Carga, vacío o error con texto y siguiente paso; no prometer modo sin conexión |
+| SelectorRuta | actividad, inicio, fin, guardada | Clip seleccionable y casilla nativa de 44, estado Añadir/Guardado, Tab y Espacio; selección privada al implementar |
+| AvisoCruce | actividades, intervalo, estadoComprobación | Cruce, Sin cruces u Horario incompleto; identifica horas y opciones, sin eliminar elecciones ni depender del color |
 
-No usar toda la tarjeta como botón si tiene acciones internas. Controles de demostración identificados como tales; no simular operaciones exitosas.
+Las ondas de audio, trazos y mandos son decoración, no audio real, datos ni controles. El HTML no simula una reserva exitosa. La demo de Mi ruta compara dos intervalos conocidos de muestra mediante CSS; la lógica general E1–E6, fechas faltantes, retiradas y persistencia siguen siendo contrato propuesto para Avance 3.
 
 ## 4. Pantallas
 
-| Sección | Composición prevista |
+| Sección | Composición |
 | --- | --- |
-| Splash | Logo original plano + Nooby original completo en escenario con órbitas CSS decorativas + titular condensado 40/44, nombre accesible y estado «Abriendo la guía…». Breve al implementar; sin botón obligatorio de continuación |
-| Registro / acceso | Logo, Boton «Continuar con Google», CampoTexto de nombre/correo según datos faltantes, teléfono opcional y enlace a privacidad; estados de carga/error. Método alternativo pendiente |
-| Agenda | Encabezado tipográfico, bloque introductorio en superficie elevada, aviso de datos si aplica, línea de tiempo con TarjetaActividad y Navegacion con iconos. Orden cronológico propuesto; fechas y horas oficiales pendientes |
-| Retos | Encabezado tipográfico, aclaración del alcance general, TarjetaReto con cabecera gráfica numerada, TarjetaAnuncio si existe novedad y Navegacion |
-| Mapa | Encabezado, plano validado, PuntoMapa y leyenda textual, Navegacion; sin rastreo personal |
-| Auspiciantes y mentores | Encabezado, secciones con TarjetaAliado; fichas de jueces si las suministra organización; Navegacion con Más activo |
-| Anuncios | Encabezado, TarjetaAnuncio o EstadoPantalla, Navegacion con Más activo |
-| Perfil | Encabezado, datos propios y CampoTexto si se aprueba edición, teléfono opcional, privacidad y Boton «Cerrar sesión» propuesto; Navegacion con Más activo |
+| Splash | PlacaMarca, PortalNooby central, marcador Modo Crear, titular y estado de apertura; repetición disponible en el board |
+| Registro / acceso | PlacaMarca, Google, CampoTexto, teléfono opcional y privacidad; métodos alternativos pendientes |
+| Agenda | Encabezado con Mi ruta, titular expresivo, regla temporal, ClipAgenda por hora y Navegacion |
+| Retos | Encabezado, titular, tres variantes PiezaReto y aclaración de categorías provisionales; Navegacion con Retos activo |
+| Mapa | Plano validado, PuntoMapa y leyenda, Navegacion; no inventar sedes operativas |
+| Auspiciantes y mentores | Secciones con TarjetaAliado, fichas de jueces si las entrega organización; Más activo |
+| Anuncios | TarjetaAnuncio o EstadoPantalla; Más activo |
+| Perfil | Datos propios, privacidad y cierre de sesión propuesto, teléfono opcional; sin QR confirmado; Más activo |
 
-Las tres maquetas representan splash y dos pantallas tras iniciar sesión. El board rotula explícitamente datos de muestra; no presupone un acceso invitado.
+Mi ruta es una subvista de Agenda, no una novena sección principal: titular, marcas de tiempo, SelectorRuta y AvisoCruce, con estados vacío, horario incompleto y actividad retirada. No reserva, no acredita asistencia ni rastrea ubicación.
 
 ## 5. Logo y Nooby
 
-- Usar solo los [originales](docs/diseno/marca/ORIGINALES.md), sin recolorear, deformar, recortar, girar, filtrar, redibujar ni crear poses.
-- Logo plano: ancho mínimo propuesto 144 y altura automática; área libre de 16 por lado. Preferir fondo `fondo`; se admite `superficie` oscura. No sobre lima, violeta, fotos ni blanco para esta variante.
-- Nooby completo: alto mínimo propuesto 96, en splash 240 de alto, ancho automático y margen libre de 16; sobre `fondo` o `superficie`, sin superposición con texto.
-- La variante `logo.png` y el ícono `nooby-icon.png` se conservan; no sustituir la mascota completa del splash. La composición institucional permanece intacta si se utiliza.
-- Estos tamaños forman parte de la propuesta aceptada para esta entrega; no se atribuyen a una norma oficial de marca.
+Usar los [originales](docs/diseno/marca/ORIGINALES.md) sin editar sus archivos. No recolor, filtros, deformación, recorte, redibujo ni nuevas poses. Logo de al menos 144 de ancho sobre placa oscura, protección 16. Nooby mínimo 96 en reposo; portal 240 y 220 en maqueta estrecha, siempre completo. La escala pequeña solo es una fase transitoria de entrada solicitada, no el tamaño de lectura final.
+
+La nueva instrucción autoriza su aparición y crecimiento: escala uniforme de la imagen completa, origen central y reposo final. No se rota ni altera la proporción del personaje. La geometría del portal se dibuja detrás, como recurso independiente. Mantener movimiento reducido y no condicionar la consulta a la animación.
 
 ## 6. Voz y textos
 
-Tuteo, frases breves, verbos específicos y tono útil. Sin exageraciones de marketing ni culpar a la persona.
+Expresiva, experimental e intencional. Tuteo y verbos de creación, con funciones nombradas claramente.
 
-| Caso | Texto |
+| Caso | Ejemplo |
 | --- | --- |
-| Acción | «Ver en mapa», «Continuar con Google», «Reintentar» |
-| Vacío | «Todavía no hay anuncios. Aquí verás las novedades de la organización.» |
+| Entrada | «Tu próxima idea está por salir.» |
+| Agenda | «Elige los momentos que quieres vivir.» |
+| Vacío | «Tu secuencia empieza con una actividad. Búscala en Agenda.» |
 | Error | «No pudimos cargar la agenda. Reintenta cuando tengas conexión.» |
-| Teléfono | «Teléfono (opcional). Puedes continuar sin añadirlo.» |
-| Reto | «Información general. Las novedades se publican aquí o en Anuncios.» |
-| Datos sin confirmar | «Contenido de muestra. Horarios por confirmar.» |
+| Cruce | «Estas actividades se superponen de 10:30 a 11:00. Puedes mantener ambas.» |
+| Guardado | «Guardado en Mi ruta. Esto no reserva cupo.» |
+| Dato pendiente | «Categorías de la edición anterior, por confirmar.» |
 
 ## 7. Accesibilidad
 
-Contraste de todo texto de interfaz ≥ 4,5:1, incluso notas y controles deshabilitados; borde de control ≥ 3:1. No crear pares fuera de la tabla. Tamaño táctil mínimo 44 × 44, principal 48 de alto. Enlaces subrayados, foco visible y estados con texto. Asociar etiquetas, ayudas y errores a sus campos; imágenes informativas con alternativa. No exigir animación, color o geolocalización para comprender la información. HTML con idioma español, jerarquía de títulos y adaptación a 320 de ancho. Verificación del board documentada en [VERIFICACION.md](docs/diseno/VERIFICACION.md); la app se probará en el Avance 3.
+47 pares admitidos de texto ≥4,92:1, bordes ≥3,01:1, controles ≥44 × 44. Foco visible, enlaces subrayados, etiquetas asociadas y estados textuales. Los tres retos se identifican por nombre, folio y forma; no solo por color. Movimiento de entrada único, sin destellos, repetible por acción y desactivado con movimiento reducido. Textos de lectura sin inclinación. La ampliación, lector de pantalla y dispositivos físicos de la aplicación se validarán en Avance 3; [verificación del HTML](docs/diseno/VERIFICACION.md).
 
 ## 8. Sí y no
 
 | Sí | No |
 | --- | --- |
-| Lima con tinta para acción principal | Blanco sobre lima o violeta |
-| Violeta y subrayado para destino activo | Selección señalada solo por color |
-| Original de Nooby íntegro en splash | Recortar, generar o recolorear a Nooby |
-| Datos de muestra explícitos | Publicar horas ficticias como oficiales |
-| Resumen general de retos y novedades | Prometer toda la documentación o recibir soluciones |
-| Aviso de error y Reintentar | Prometer funcionamiento sin conexión no acordado |
-| Perfil propio privado y teléfono opcional | Perfil público, QR o teléfono obligatorio |
+| Distintas composiciones para consulta, creación y selección | Repetir una misma tarjeta genérica en todas las secciones |
+| Nooby aparece del centro con escala uniforme | Estirar, redibujar o cambiar rasgos del original |
+| Entrada de 1250 ms y repetición opcional | Bucle obligatorio o esperar para consultar |
+| Clips, trazos y formas como lenguaje visual | Gráficos decorativos que parezcan datos o controles |
+| Metáforas junto a nombres claros | Ocultar Agenda o Mapa detrás de nombres ambiguos |
+| Mi ruta como propuesta E, decisiones del cliente como D | Atribuir al cliente funciones que no confirmó |
 
 ## 9. Decisiones pendientes
 
-- **Revisión visual cerrada:** se recibió el visto bueno a la propuesta 02 y al ajuste de Diseño, Programación y Videojuegos como placeholders en esta conversación, antes del commit del sistema. Esto cubre la propuesta presentada con sus tokens, tipografía, componentes, navegación y reglas de marca; no equivale a validar datos operativos del evento.
-- **Organización:** ratificar fechas anunciadas, calendario, plano y nomenclatura de sedes; aforo y conectividad; contenido y responsables nominales.
-- **Cliente:** métodos de acceso adicionales, edición de perfil, política y tratamiento de datos; contactos y niveles de aliados.
-- **Avance 3:** comprobar estas decisiones en dispositivos, ampliación de texto y lector de pantalla, usando datos oficiales. No añadir épicas ni historias a este avance.
+- Cliente/docente: alcance de Mi ruta E1–E6, horarios oficiales de fin, persistencia privada, cambios y retiradas.
+- Organización: fechas, cronograma, plano y sedes, aforo, conectividad y contenidos finales.
+- Privacidad: finalidad, retención y eliminación de preferencias guardadas, además de los datos ya identificados en el PRD.
