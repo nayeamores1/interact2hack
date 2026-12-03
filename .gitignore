@@ -1,2 +1,23 @@
 /insumos/
 /tmp/
+
+# Dependencias y compilaciones
+node_modules/
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+/ios
+/android
+*.tsbuildinfo
+
+# Configuración local y secretos
+.env
+.env*.local
+*.log
+firebase-debug.log
+firestore-debug.log
+.firebaserc.local
+
+# Herramientas locales
+.claude/

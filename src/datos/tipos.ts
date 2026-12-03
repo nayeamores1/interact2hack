@@ -1,0 +1,85 @@
+export type Categoria = 'diseno' | 'programacion' | 'videojuegos' | 'otra';
+export type TipoAliado = 'auspiciante' | 'mentor' | 'juez';
+
+export interface Actividad {
+  id: string;
+  titulo: string;
+  descripcion?: string;
+  /** AAAA-MM-DD */
+  fecha: string;
+  /** HH:MM, 24 horas */
+  inicio: string;
+  fin?: string;
+  sede?: string;
+  muestra: boolean;
+}
+
+export interface Reto {
+  id: string;
+  categoria: Categoria;
+  titulo: string;
+  resumen: string;
+  detalle?: string;
+  novedades?: string;
+  publicado: boolean;
+  muestra: boolean;
+}
+
+export interface Sede {
+  id: string;
+  numero: number;
+  nombre: string;
+  descripcion: string;
+  validada: boolean;
+}
+
+export interface Anuncio {
+  id: string;
+  titulo: string;
+  texto: string;
+  publicadoEn: number;
+  urgente: boolean;
+  imagenUrl?: string;
+}
+
+export interface Aliado {
+  id: string;
+  tipo: TipoAliado;
+  nombre: string;
+  descripcion: string;
+  especialidad?: string;
+  logoUrl?: string;
+  contacto?: string;
+  contactoAutorizado: boolean;
+  muestra: boolean;
+}
+
+export interface Contenidos {
+  agenda: Actividad;
+  retos: Reto;
+  sedes: Sede;
+  anuncios: Anuncio;
+  aliados: Aliado;
+}
+
+export type NombreColeccion = keyof Contenidos;
+export const colecciones: NombreColeccion[] = ['agenda', 'retos', 'sedes', 'anuncios', 'aliados'];
+
+export interface Perfil {
+  nombre: string;
+  correo: string;
+  telefono?: string;
+}
+
+export interface Sesion {
+  uid: string;
+  perfil: Perfil;
+  esAdmin: boolean;
+}
+
+export interface DatosRegistro {
+  nombre: string;
+  correo: string;
+  clave: string;
+  telefono?: string;
+}

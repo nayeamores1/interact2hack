@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "Interact2Hack",
+    "slug": "interact2hack",
+    "version": "0.3.0",
+    "scheme": "interact2hack",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#050307",
+    "android": { "package": "ec.edu.usfq.interact2hack" },
+    "ios": { "bundleIdentifier": "ec.edu.usfq.interact2hack" },
+    "web": { "bundler": "metro" },
+    "plugins": [
+      "expo-router",
+      "expo-status-bar",
+      "expo-font",
+      ["expo-splash-screen", { "backgroundColor": "#050307" }]
+    ]
+  }
+}

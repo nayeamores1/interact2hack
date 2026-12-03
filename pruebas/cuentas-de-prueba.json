@@ -1,0 +1,4 @@
+{
+  "nota": "Valores ficticios para el modo demostración y los emuladores locales. No son cuentas reales.",
+  "general": { "nombre": "Ana Prueba", "correo": "ana@demo.test", "clave": "clave-prueba-2027" }
+}
