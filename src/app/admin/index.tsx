@@ -22,7 +22,7 @@ export default function Administrar() {
   return (
     <Pantalla titulo="Administrar" sobretitulo="Solo cuenta administradora" volver>
       <Seccion titulo="Cuentas registradas">
-        <Texto variante="granTitulo" color="lima" accessibilityLabel={`${total ?? 'Sin dato'} cuentas`}>
+        <Texto variante="granTitulo" color="lima" accessibilityLabel={total === undefined ? 'Total de cuentas sin dato' : `${total} ${total === 1 ? 'cuenta' : 'cuentas'}`}>
           {total ?? '—'}
         </Texto>
         <Texto variante="nota" color="textoSuave">

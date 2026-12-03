@@ -89,6 +89,11 @@ test('D11: la imagen de un anuncio es un solo enlace https', async () => {
   await assertFails(setDoc(doc(como('jefa'), 'anuncios/n'), { ...anuncio, video: 'https://x' }));
 });
 
+test('D19: la cuenta administradora también crea su propio registro', async () => {
+  await assertSucceeds(getDoc(doc(como('jefa'), 'registros/jefa')));
+  await assertSucceeds(setDoc(doc(como('jefa'), 'registros/jefa'), { creadoEn: 4 }));
+});
+
 test('D19: solo el administrador cuenta las cuentas', async () => {
   await assertSucceeds(setDoc(doc(como('ana'), 'registros/ana'), { creadoEn: 3 }));
   await assertFails(setDoc(doc(como('ana'), 'registros/falsa'), { creadoEn: 3 }));
