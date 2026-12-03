@@ -1,6 +1,6 @@
 # Interact2Hack · Avance 3
 
-Guía móvil del evento: agenda, retos, mapa, avisos y fichas. Hecha con Expo SDK 58.
+Guía móvil del evento: agenda, Mi ruta, retos, mapa, avisos y fichas. Hecha con Expo SDK 58.
 
 ## Equipo
 
@@ -44,7 +44,7 @@ Para usar Firebase, sigue la [guía](docs/firebase.md). Incluye cómo compartir 
 | Administración y total de cuentas | Lista |
 | Reglas de seguridad | Probadas en emuladores |
 | Proyecto de Firebase real | **Falta crearlo** |
-| Mi ruta | **En espera** de confirmación del docente. No está programada |
+| Mi ruta (propuesta del equipo) | Lista, dentro de Agenda. Falta registrar la confirmación del docente |
 
 El alcance por niveles está en el [PRD](docs/prd/interact2hack.md#6-alcance-del-mvp).
 
@@ -109,7 +109,7 @@ docs/            Documentos
 - Vuelven la paleta, las fuentes y las esquinas rectas de «Señal Neón». Se mantiene «Modo Crear».
 - El brand board pasa a ser un solo archivo.
 - PRD y README más cortos. MVP en tres niveles y preguntas priorizadas.
-- Aparece la app.
+- Aparece la app, incluida Mi ruta.
 
 ## Uso de IA
 
@@ -117,7 +117,7 @@ docs/            Documentos
 | --- | --- | --- |
 | 1 | Claude | Encontrar huecos y ordenar preguntas, según el PDF de esa entrega |
 | 2 | Codex | Contrastar materiales, redactar documentos, explorar la identidad y construir el HTML |
-| 3 | Claude Code | Proponer el plan, restaurar la paleta, reescribir documentos y specs, programar la app y las reglas, generar el brand board y probar en el emulador |
+| 3 | Claude Code | Proponer el plan, restaurar la paleta, reescribir documentos y specs, programar la app, Mi ruta y las reglas, generar el brand board y probar en el emulador |
 | 3 | Codex | Revisar el código |
 
 El equipo aprobó el plan del Avance 3 antes de ejecutarlo. Nooby y el logo no se generaron ni se editaron con IA.

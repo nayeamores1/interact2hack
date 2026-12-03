@@ -7,8 +7,8 @@
 | Prueba | Comando | Resultado |
 | --- | --- | --- |
 | Tipos | `npm run tipos` | Sin errores |
-| Lógica y contraste | `npm test` | 14 de 14 |
-| Reglas de Firestore, en emuladores locales | `npm run test:reglas` | 11 de 11 |
+| Lógica y contraste | `npm test` | 19 de 19 |
+| Reglas de Firestore, en emuladores locales | `npm run test:reglas` | 13 de 13 |
 
 ## App en Android
 
@@ -20,6 +20,22 @@ Emulador de Android (API 37) con Expo Go 58.0.6.
 | Emuladores de Firebase | Crear cuenta, guardar teléfono, cerrar sesión, ingresar como administrador, total de cuentas, publicar y borrar, sesión conservada al reiniciar, splash animado |
 | Emuladores de Firebase | Privacidad sin sesión, pedir recuperación de contraseña, detalle de reto, editar un anuncio, vaciar la sección y «Cargar contenido de muestra» |
 | Sin servidor | La agenda ya cargada avisa «Sin conexión». Una pantalla sin datos muestra error y «Reintentar» |
+
+## Mi ruta
+
+Mismo emulador de Android.
+
+| Modo | Comprobado a mano |
+| --- | --- |
+| Emuladores de Firebase | Vacía y «Volver a la agenda», guardar, cruce nombrado en las dos actividades, «Horario incompleto», quitar |
+| Emuladores de Firebase | Cambio de hora y borrado de una actividad en la base: el cruce desaparece al quedar contiguas y la borrada sale como «Actividad retirada» |
+| Emuladores de Firebase | La selección sigue al reiniciar. La cuenta administradora y la general ven cada una la suya |
+| Sin servidor | Quitar y guardar se reflejan en pantalla |
+| Demostración | Guardar, reiniciar, ver en Mi ruta y abrir el mapa desde ahí |
+
+El cambio de hora y el borrado se hicieron directo en el emulador de Firestore, no desde el editor de la app.
+
+No se comprobó que un cambio hecho sin conexión llegue al servidor al reconectar.
 
 La recuperación de contraseña llegó como solicitud al emulador. No se envió un correo real.
 
@@ -58,6 +74,12 @@ Codex revisó la rama completa y señaló dos posibles fallos. Ninguno se confir
 | --- | --- |
 | La cuenta administradora no crearía su registro para el total | No se confirmó: las reglas permiten a cada cuenta crear el suyo. Se añadió una prueba |
 | Un perfil perdido no podría repararse si cambia el correo | No se confirmó: sin perfil, la app usa el correo de la sesión de Firebase, el mismo que validan las reglas. La app no permite cambiar el correo |
+
+Una segunda revisión, sobre Mi ruta, señaló un fallo:
+
+| Hallazgo | Resultado |
+| --- | --- |
+| Al cambiar de cuenta, la lectura anterior podía seguir en memoria | Corregido: cada lectura queda ligada a su clave. La navegación ya desmontaba la pantalla al cerrar sesión. Después se repitió en el emulador el cambio entre dos cuentas: cada una vio solo su ruta |
 
 ## Marca
 
