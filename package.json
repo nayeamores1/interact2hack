@@ -10,14 +10,12 @@
     "web": "expo start --web",
     "tipos": "tsc --noEmit",
     "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test \"pruebas/*.test.ts\"",
-    "brand-board": "node scripts/generar-brand-board.mjs",
+    "brand-board": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/generar-brand-board.mjs",
     "emuladores": "firebase emulators:start --project demo-interact2hack",
     "test:reglas": "firebase emulators:exec --project demo-interact2hack --only firestore,auth \"node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test pruebas/reglas/reglas.test.mjs\"",
     "emuladores:preparar": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/preparar-emuladores.mjs"
   },
   "dependencies": {
-    "@expo-google-fonts/big-shoulders-display": "^0.2.3",
-    "@expo-google-fonts/sora": "^0.4.2",
     "@react-native-async-storage/async-storage": "2.2.0",
     "expo": "~58.1.1",
     "expo-constants": "~58.0.16",
