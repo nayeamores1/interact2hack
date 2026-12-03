@@ -40,6 +40,7 @@ Interact2Hack es la guía móvil del evento. Sirve a quien participa y a quien s
 | Splash | Logo y Nooby originales | Equipo |
 | Registro e ingreso | Nombre, correo, teléfono opcional, contraseña (S1), Google (pendiente) y privacidad | La persona |
 | Agenda | Actividades por día y hora, con sede y enlace al mapa | Administrador |
+| Mi ruta (dentro de Agenda) | Actividades guardadas, cruces, horarios incompletos y retiradas. Propuesta del equipo | La persona |
 | Retos | Categoría, resumen, detalle general y novedades | Administrador |
 | Mapa | Esquema de sedes y leyenda. Sin rastreo | Administrador, tras validar logística (S6) |
 | Auspiciantes y mentores | Fichas de auspiciantes, mentores y jueces | Administrador (S6) |
@@ -77,16 +78,16 @@ La administración vive dentro de la app (S5). No es una sección para la cuenta
 | Nivel | Incluye | Base |
 | --- | --- | --- |
 | **1 · Lo que pidió el cliente para el evento** | Agenda, retos y mapa. El ingreso que permite consultarlos | P17, D2, D5–D8 |
-| **2 · Puede esperar al final del proyecto** | Splash, anuncios, auspiciantes y mentores, perfil, privacidad final, administración, total de cuentas, Google, Mi ruta (si se confirma) | D3, D9–D19, E1–E6 |
+| **2 · Puede esperar al final del proyecto** | Splash, anuncios, auspiciantes y mentores, perfil, privacidad final, administración, total de cuentas, Google, Mi ruta | D3, D9–D19, E1–E6 |
 | **3 · Fuera de alcance** | Equipos, entregas, pagos, inscripción, QR, ranking, chat, reservas de mentoría, notificaciones con la app cerrada, consulta sin conexión | P05, P06, P10, P17, P18 |
 
 El estado de cada sección está en el [README](../../README.md#estado).
 
 ## 7. Mi ruta · propuesta del equipo
 
-No la pidió el cliente. **Falta la confirmación del docente. No está programada.**
+No la pidió el cliente. El equipo autorizó programarla el 3 de diciembre de 2026. **Falta registrar la confirmación del docente (A12).** Detalle en la [spec 06](../specs/06-mi-ruta.md).
 
-| ID | Comportamiento propuesto |
+| ID | Comportamiento |
 | --- | --- |
 | E1 | Guardar o quitar una actividad. No se duplica. La selección es privada |
 | E2 | Ver lo guardado por fecha y hora. Si está vacío, volver a Agenda |
@@ -102,7 +103,7 @@ No la pidió el cliente. **Falta la confirmación del docente. No está programa
 - Idioma: español (S8).
 - Texto con contraste 4,5:1 o más. Controles de 48 o más.
 - Si falla la red, se explica y se puede reintentar.
-- Se guardan solo los datos de D4. Las reglas de Firebase protegen perfiles y permisos.
+- De la persona se guardan los datos de D4 y, si usa Mi ruta, las actividades que elige. Las reglas de Firebase protegen perfiles, selecciones y permisos.
 - No se pide ubicación.
 
 ## 9. Métricas de éxito
@@ -145,4 +146,4 @@ La lista con prioridad y responsable está en [preguntas.md](../preguntas.md).
 | A9 | Responsable de mapa y auspiciantes |
 | A10 | Dispositivos, idiomas y metas |
 | A11 | Cerrado: el 3 de diciembre vuelve la paleta original |
-| A12 | Confirmar Mi ruta |
+| A12 | Mi ruta está programada. Registrar la confirmación del docente |

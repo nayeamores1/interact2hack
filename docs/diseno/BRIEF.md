@@ -52,7 +52,7 @@ Son referencias académicas atribuidas. No son recursos de pantalla. Las imágen
 
 ## Mi ruta
 
-Propuesta del equipo, en espera de la confirmación del docente. Contrato en [E1–E6 del PRD](../prd/interact2hack.md#7-mi-ruta--propuesta-del-equipo).
+Propuesta del equipo: elegir momentos y ver cruces, como armar una secuencia propia. Autorizada por el equipo el 3 de diciembre de 2026; falta registrar la confirmación del docente. Contrato en [E1–E6 del PRD](../prd/interact2hack.md#7-mi-ruta--propuesta-del-equipo).
 
 ## Exploración
 

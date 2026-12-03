@@ -8,6 +8,7 @@ Reglas: D5, D13–D16, D19. Supuestos: S5, S9.
 | `agenda`, `sedes`, `anuncios`, `aliados` | Con sesión | Administrador |
 | `retos` | Con sesión, solo publicados. Administrador todos | Administrador |
 | `usuarios/{uid}` | Solo su dueño | Solo su dueño |
+| `usuarios/{uid}/ruta/{actividadId}` | Solo su dueño | Solo su dueño |
 | `registros/{uid}` (solo fecha) | Su dueño y administrador | Su dueño, solo al crear |
 | `admins/{uid}` | Su dueño | Nadie desde la app; se crea en la consola |
 

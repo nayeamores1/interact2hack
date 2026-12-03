@@ -121,7 +121,8 @@ Viven en `src/components/`. Props en español. Solo usan tokens.
 | `CampoTexto` | `etiqueta`, `valor`, `alCambiar`, `error`, `ayuda` | Etiqueta visible; error con «✕» |
 | `Pantalla` | `titulo`, `sobretitulo`, `volver` | Área segura, margen 16, desplazamiento |
 | `BarraPestanas` | del navegador | Agenda, Retos, Mapa, Más. Activa: cuadro lima + texto lima |
-| `ClipAgenda` | `actividad`, `estado`, `alVerMapa` | Hora fuera del clip; «● Ahora», «Después», «Finalizada», «Sin hora de fin» |
+| `ClipAgenda` | `actividad`, `estado`, `alVerMapa`, `guardada`, `alAlternarRuta`, `cruces`, `horarioIncompleto` | Hora fuera del clip; «● Ahora», «Después», «Finalizada», «Sin hora de fin». Guardada: «✓ En mi ruta». Cruce: «! Cruce de horario» con banda `aviso` |
+| `MiRuta` | `guardadas`, `actividades`, `sedes`, `alQuitar`, `alVerMapa` | Clips por día y «Actividad retirada». La Agenda pone el aviso fijo y el estado vacío |
 | `PiezaReto` | `reto`, `alAbrir` | Diseño: banda lateral y diagonal. Programación: margen y `</>`. Videojuegos: borde doble y píxeles |
 | `TarjetaAnuncio` | `anuncio` | Urgente: «! Urgente» y banda `aviso`. Texto y una imagen como máximo |
 | `TarjetaAliado` | `aliado` | Auspiciante, mentor o juez. Contacto solo si está autorizado |
@@ -138,7 +139,8 @@ Viven en `src/components/`. Props en español. Solo usan tokens.
 | Ingresar | Correo, contraseña, «Entrar», «Crear cuenta», «Olvidé mi contraseña», Google (pendiente), privacidad |
 | Crear cuenta | Nombre, correo, teléfono (opcional), contraseña, «Crear cuenta», privacidad |
 | Privacidad | Borrador de política. Se abre sin sesión |
-| Agenda (pestaña) | Selector de día, clips por hora, «Ver en el mapa» |
+| Agenda (pestaña) | Selector «Toda la agenda» / «Mi ruta», selector de día, clips por hora, «Guardar en mi ruta», «Ver en el mapa» |
+| Mi ruta (subvista de Agenda) | Aviso «Guardar no reserva», guardadas por día, cruces, horario incompleto, retiradas, «Volver a la agenda» |
 | Retos (pestaña) | Piezas por categoría, aviso de categorías provisionales |
 | Detalle de reto | Categoría, título, resumen, detalle, novedades |
 | Mapa (pestaña) | Esquema de 3 sedes, puntos y leyenda. Aviso «no es un plano oficial» |
@@ -149,7 +151,7 @@ Viven en `src/components/`. Props en español. Solo usan tokens.
 | Administrar | Total de cuentas; accesos a Agenda, Retos, Sedes, Anuncios y Fichas |
 | Editor | Lista, crear, editar, borrar con confirmación |
 
-«Mi ruta» no tiene pantalla en la app. Espera la confirmación del docente.
+«Mi ruta» es propuesta del equipo. No es una pestaña: vive dentro de Agenda.
 
 ## 5. Logo y Nooby
 
@@ -169,6 +171,8 @@ Tuteo, frases cortas, verbo primero.
 | Vacío | «Todavía no hay anuncios.» |
 | Error | «No pudimos cargar la agenda. Revisa tu conexión y reintenta.» |
 | Pendiente | «Categorías de la edición anterior, por confirmar.» |
+| Cruce | «Cruce de horario con «Taller», de 10:30 a 11:00. Puedes mantener ambas.» |
+| Límite | «Guardar no reserva cupo, no inscribe y no acredita asistencia.» |
 
 ## 7. Accesibilidad
 
@@ -191,4 +195,4 @@ Tuteo, frases cortas, verbo primero.
 - Plano oficial y posiciones de las sedes.
 - Fichas, logos y fotos oficiales.
 - Ícono de la app «I2H» en 1024 × 1024.
-- Pantalla de Mi ruta, si el docente la confirma.
+- Registrar la confirmación del docente sobre Mi ruta.

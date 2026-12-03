@@ -124,7 +124,7 @@ Fuentes locales conservadas fuera del historial: PDF del Avance 1, `respuestas.m
 
 **Nueva instrucción del equipo para esta revisión:** presentar una identidad visual y esencia diferentes de «Señal Neón», con una funcionalidad propia. El equipo propone «Modo Crear» y Mi ruta. Esto no cambia lo que el cliente respondió ni convierte esa función en un pedido confirmado; se documenta como propuesta en el PRD. La animación de bienvenida anima la aparición central y la escala uniforme de la imagen original de Nooby mediante CSS, sin editar sus rasgos ni el archivo.
 
-**Cambio del equipo (3 de diciembre de 2026):** tras la retroalimentación del Avance 2, se restablecen la paleta y las fuentes de «Señal Neón» y se mantiene el concepto «Modo Crear». La instrucción anterior queda como antecedente. Mi ruta sigue como propuesta sin confirmar.
+**Cambio del equipo (3 de diciembre de 2026):** tras la retroalimentación del Avance 2, se restablecen la paleta y las fuentes de «Señal Neón» y se mantiene el concepto «Modo Crear». La instrucción anterior queda como antecedente. El mismo día, el equipo autorizó programar Mi ruta. Sigue siendo propuesta propia, no un pedido del cliente.
 
 ## P20
 

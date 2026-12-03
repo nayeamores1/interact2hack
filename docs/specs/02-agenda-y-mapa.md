@@ -12,6 +12,7 @@ Reglas: D5, D8. Supuestos: S2, S6.
 - Sin hora de fin: antes del inicio «Después»; luego «Sin hora de fin».
 - Al abrir, se selecciona el día actual si existe; si no, el primero con actividades por venir.
 - «Ver en el mapa» abre el mapa con la sede seleccionada.
+- Cada actividad se puede guardar en [Mi ruta](06-mi-ruta.md).
 - El mapa es un esquema. Dice que no es un plano oficial. No pide ubicación.
 
 ## Criterios de aceptación
