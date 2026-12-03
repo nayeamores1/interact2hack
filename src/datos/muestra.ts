@@ -10,6 +10,7 @@ export const contenidoDeMuestra: { [C in NombreColeccion]: Contenidos[C][] } = {
   agenda: [
     { id: 'a1', titulo: 'Bienvenida', fecha: '2027-02-19', inicio: '09:00', fin: '10:00', sede: 'calderon', descripcion: 'Actividad de muestra.', muestra: true },
     { id: 'a2', titulo: 'Presentación de retos', fecha: '2027-02-19', inicio: '10:00', fin: '11:00', sede: 'calderon', muestra: true },
+    { id: 'a7', titulo: 'Taller de interacción', fecha: '2027-02-19', inicio: '10:30', fin: '11:30', sede: 'casa-blanca', descripcion: 'Muestra que se cruza con la presentación.', muestra: true },
     { id: 'a3', titulo: 'Mentorías', fecha: '2027-02-19', inicio: '15:00', sede: 'salon-azul', descripcion: 'Muestra sin hora de fin.', muestra: true },
     { id: 'a4', titulo: 'Taller de prototipado', fecha: '2027-02-20', inicio: '10:30', fin: '12:00', sede: 'casa-blanca', muestra: true },
     { id: 'a5', titulo: 'Noche de creación', fecha: '2027-02-20', inicio: '21:00', fin: '23:30', sede: 'salon-azul', muestra: true },

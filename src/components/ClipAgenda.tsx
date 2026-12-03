@@ -2,6 +2,7 @@ import { StyleSheet, View } from 'react-native';
 import type { Actividad } from '../datos/tipos';
 import type { EstadoActividad } from '../logica/tiempo';
 import { colores, espacio } from '../tema';
+import { Aviso } from './Aviso';
 import { Boton } from './Boton';
 import { Etiqueta } from './Etiqueta';
 import { Texto } from './Texto';
@@ -18,10 +19,15 @@ interface Props {
   estado: EstadoActividad;
   sede?: string;
   alVerMapa?: () => void;
+  /** Mi ruta. Sin `alAlternarRuta` no se ofrece guardar. */
+  guardada?: boolean;
+  alAlternarRuta?: () => void;
+  cruces?: string[];
+  horarioIncompleto?: boolean;
 }
 
 /** Un clip de la línea de tiempo: la hora va fuera, a la izquierda. */
-export function ClipAgenda({ actividad, estado, sede, alVerMapa }: Props) {
+export function ClipAgenda({ actividad, estado, sede, alVerMapa, guardada, alAlternarRuta, cruces, horarioIncompleto }: Props) {
   const e = estados[estado];
   const ahora = estado === 'ahora';
   return (
@@ -47,6 +53,8 @@ export function ClipAgenda({ actividad, estado, sede, alVerMapa }: Props) {
           <View style={estilos.etiquetas}>
             <Etiqueta texto={e.texto} tono={e.tono} />
             {actividad.muestra && <Etiqueta texto="Muestra" />}
+            {guardada && <Etiqueta texto="✓ En mi ruta" tono="exito" />}
+            {horarioIncompleto && <Etiqueta texto="Horario incompleto" tono="aviso" />}
           </View>
           <Texto variante="destacado" color={estado === 'finalizada' ? 'textoSuave' : 'texto'}>
             {actividad.titulo}
@@ -55,6 +63,20 @@ export function ClipAgenda({ actividad, estado, sede, alVerMapa }: Props) {
             {sede ?? 'Sede por confirmar'}
           </Texto>
           {actividad.descripcion && <Texto variante="nota">{actividad.descripcion}</Texto>}
+          {horarioIncompleto && (
+            <Texto variante="nota" color="aviso">
+              No podemos comprobar cruces.
+            </Texto>
+          )}
+          {cruces?.map((c) => <Aviso key={c} texto={c} />)}
+          {alAlternarRuta && (
+            <Boton
+              variante="secundario"
+              texto={guardada ? 'Quitar de mi ruta' : 'Guardar en mi ruta'}
+              etiqueta={guardada ? `Quitar ${actividad.titulo} de mi ruta` : `Guardar ${actividad.titulo} en mi ruta`}
+              alPresionar={alAlternarRuta}
+            />
+          )}
           {sede && alVerMapa && (
             <View style={estilos.accion}>
               <Boton texto="Ver en el mapa" etiqueta={`Ver ${sede} en el mapa`} variante="texto" alPresionar={alVerMapa} />

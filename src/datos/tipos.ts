@@ -14,6 +14,14 @@ export interface Actividad {
   muestra: boolean;
 }
 
+/** Una actividad elegida en Mi ruta. `id` es el de la actividad. */
+export interface Guardada {
+  id: string;
+  /** Sirve para nombrarla si la retiran de la agenda. */
+  titulo: string;
+  guardadaEn: number;
+}
+
 export interface Reto {
   id: string;
   categoria: Categoria;

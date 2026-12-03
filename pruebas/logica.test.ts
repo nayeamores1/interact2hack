@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import type { Actividad, Anuncio } from '../src/datos/tipos.ts';
 import { ordenarAnuncios } from '../src/logica/anuncios.ts';
 import { validarContenido, valoresIniciales } from '../src/logica/formularios.ts';
+import { armarRuta, buscarCruces, intervalo, textoCruce } from '../src/logica/ruta.ts';
 import { diaInicial, estadoActividad, nombreDia } from '../src/logica/tiempo.ts';
 import { validarRegistro } from '../src/logica/validacion.ts';
 import { contenidoDeMuestra } from '../src/datos/muestra.ts';
@@ -87,4 +88,47 @@ test('el contenido de muestra pasa la misma validación que el del administrador
       assert.deepEqual(r.item, esperado, id);
     }
   }
+});
+
+test('E3: se avisan los intervalos superpuestos, no los contiguos', () => {
+  const lista = [
+    actividad({ id: 'a', titulo: 'Retos', inicio: '10:00', fin: '11:00' }),
+    actividad({ id: 'b', titulo: 'Taller', inicio: '10:30', fin: '11:30' }),
+    actividad({ id: 'c', titulo: 'Después', inicio: '11:30', fin: '12:00' }),
+    actividad({ id: 'd', titulo: 'Otro día', fecha: '2027-02-20', inicio: '10:00', fin: '11:00' }),
+  ];
+  const cruces = buscarCruces(lista);
+  assert.deepEqual(Object.keys(cruces).sort(), ['a', 'b']);
+  assert.equal(textoCruce(cruces.a[0]), 'Cruce de horario con «Taller», de 10:30 a 11:00. Puedes mantener ambas.');
+  assert.equal(cruces.b[0].con.id, 'a');
+});
+
+test('E3: una actividad que pasa la medianoche se cruza con la del día siguiente', () => {
+  const cruces = buscarCruces([
+    actividad({ id: 'noche', inicio: '23:00', fin: '01:00' }),
+    actividad({ id: 'madrugada', fecha: '2027-02-20', inicio: '00:30', fin: '02:00' }),
+  ]);
+  assert.equal(cruces.noche[0].desde, '00:30');
+  assert.equal(cruces.noche[0].hasta, '01:00');
+});
+
+test('E4: sin fecha, inicio o fin no se comprueban cruces', () => {
+  for (const extra of [{ fin: undefined }, { inicio: '' }, { fecha: '' }, { fin: '10:00' }]) {
+    assert.equal(intervalo(actividad(extra)), undefined);
+  }
+  assert.deepEqual(buscarCruces([actividad({ id: 'a' }), actividad({ id: 'b', fin: undefined })]), {});
+});
+
+test('E2 y E5: la ruta sigue a la agenda publicada y señala lo retirado', () => {
+  const agenda = [actividad({ id: 'tarde', inicio: '15:00', fin: '16:00' }), actividad({ id: 'manana', inicio: '09:00', fin: '10:00' })];
+  const { vigentes, retiradas } = armarRuta(
+    [{ id: 'tarde', titulo: 'x', guardadaEn: 1 }, { id: 'borrada', titulo: 'Charla', guardadaEn: 2 }, { id: 'manana', titulo: 'x', guardadaEn: 3 }],
+    agenda,
+  );
+  assert.deepEqual(vigentes.map((a) => a.id), ['manana', 'tarde']);
+  assert.deepEqual(retiradas.map((g) => g.titulo), ['Charla']);
+});
+
+test('la muestra incluye un cruce para poder revisarlo', () => {
+  assert.deepEqual(Object.keys(buscarCruces(contenidoDeMuestra.agenda)).sort(), ['a2', 'a7']);
 });

@@ -5,7 +5,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { contenidoDeMuestra } from './muestra.ts';
 import { ErrorVisible, type Repositorio } from './repositorio.ts';
-import type { NombreColeccion, Perfil, Sesion } from './tipos.ts';
+import type { Guardada, NombreColeccion, Perfil, Sesion } from './tipos.ts';
 import { sinVacios } from '../logica/validacion.ts';
 
 export const adminDeMuestra = { correo: 'admin@demo.test', clave: 'demo-admin-2027' };
@@ -14,6 +14,8 @@ interface Estado {
   cuentas: Record<string, Perfil>;
   activa: string | null;
   contenido: typeof contenidoDeMuestra;
+  /** Mi ruta, por cuenta. */
+  rutas: Record<string, Guardada[]>;
 }
 
 const llave = 'i2h-demo-v1';
@@ -21,6 +23,7 @@ const inicial = (): Estado => ({
   cuentas: { [adminDeMuestra.correo]: { nombre: 'Administración de muestra', correo: adminDeMuestra.correo } },
   activa: null,
   contenido: JSON.parse(JSON.stringify(contenidoDeMuestra)),
+  rutas: {},
 });
 
 let estado = inicial();
@@ -114,6 +117,20 @@ export const repositorioDemo: Repositorio = {
       const lista = estado.contenido[coleccion] as { id: string }[];
       estado.contenido = { ...estado.contenido, [coleccion]: lista.filter((x) => x.id !== id) };
     });
+  },
+
+  observarRuta: (uid, alCambiar) => suscribir(() => alCambiar({ datos: [...(estado.rutas[uid] ?? [])], desactualizado: false })),
+
+  async guardarEnRuta(uid, { id, titulo }) {
+    await cargado;
+    const lista = estado.rutas[uid] ?? [];
+    if (lista.some((g) => g.id === id)) return;
+    cambiar(() => (estado.rutas[uid] = [...lista, { id, titulo, guardadaEn: Date.now() }]));
+  },
+
+  async quitarDeRuta(uid, actividadId) {
+    await cargado;
+    cambiar(() => (estado.rutas[uid] = (estado.rutas[uid] ?? []).filter((g) => g.id !== actividadId)));
   },
 
   async contarCuentas() {

@@ -1,4 +1,4 @@
-import type { Contenidos, DatosRegistro, NombreColeccion, Perfil, Sesion } from './tipos.ts';
+import type { Actividad, Contenidos, DatosRegistro, Guardada, NombreColeccion, Perfil, Sesion } from './tipos.ts';
 
 export type Cancelar = () => void;
 
@@ -24,6 +24,10 @@ export interface Repositorio {
   ): Cancelar;
   guardar<C extends NombreColeccion>(coleccion: C, item: Omit<Contenidos[C], 'id'>, id?: string): Promise<void>;
   borrar(coleccion: NombreColeccion, id: string): Promise<void>;
+  /** Mi ruta: selección privada de cada cuenta. */
+  observarRuta(uid: string, alCambiar: (lectura: Lectura<Guardada>) => void, alFallar: (error: Error) => void): Cancelar;
+  guardarEnRuta(uid: string, actividad: Pick<Actividad, 'id' | 'titulo'>): Promise<void>;
+  quitarDeRuta(uid: string, actividadId: string): Promise<void>;
   contarCuentas(): Promise<number>;
   cargarMuestras(coleccion: NombreColeccion): Promise<void>;
 }

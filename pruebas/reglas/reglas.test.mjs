@@ -2,7 +2,7 @@
 import { after, before, beforeEach, test } from 'node:test';
 import { readFileSync } from 'node:fs';
 import { assertFails, assertSucceeds, initializeTestEnvironment } from '@firebase/rules-unit-testing';
-import { collection, doc, getCountFromServer, getDoc, getDocs, query, setDoc, updateDoc, where } from 'firebase/firestore';
+import { collection, deleteDoc, doc, getCountFromServer, getDoc, getDocs, query, setDoc, updateDoc, where } from 'firebase/firestore';
 import { contenidoDeMuestra } from '../../src/datos/muestra.ts';
 
 let entorno;
@@ -87,6 +87,29 @@ test('D11: la imagen de un anuncio es un solo enlace https', async () => {
   const anuncio = sinId(contenidoDeMuestra.anuncios[0]);
   await assertFails(setDoc(doc(como('jefa'), 'anuncios/n'), { ...anuncio, imagenUrl: 'http://x' }));
   await assertFails(setDoc(doc(como('jefa'), 'anuncios/n'), { ...anuncio, video: 'https://x' }));
+});
+
+test('E1: Mi ruta la leen y cambian solo sus dueños', async () => {
+  const ref = (quien) => doc(como(quien), 'usuarios/ana/ruta/a1');
+  const guardada = { titulo: 'Bienvenida', guardadaEn: 5 };
+  await assertSucceeds(setDoc(ref('ana'), guardada));
+  await assertSucceeds(setDoc(ref('ana'), guardada));
+  await assertSucceeds(getDocs(collection(como('ana'), 'usuarios/ana/ruta')));
+  for (const otra of ['bea', 'jefa']) {
+    await assertFails(getDoc(ref(otra)));
+    await assertFails(getDocs(collection(como(otra), 'usuarios/ana/ruta')));
+    await assertFails(setDoc(ref(otra), guardada));
+    await assertFails(deleteDoc(ref(otra)));
+  }
+  await assertFails(getDocs(collection(anonimo(), 'usuarios/ana/ruta')));
+  await assertSucceeds(deleteDoc(ref('ana')));
+});
+
+test('E6: una selección no guarda cupos, asistencia ni otros datos', async () => {
+  const ref = doc(como('ana'), 'usuarios/ana/ruta/a1');
+  await assertFails(setDoc(ref, { titulo: 'Bienvenida', guardadaEn: 5, cupo: true }));
+  await assertFails(setDoc(ref, { titulo: '', guardadaEn: 5 }));
+  await assertFails(setDoc(ref, { titulo: 'Bienvenida' }));
 });
 
 test('D19: la cuenta administradora también crea su propio registro', async () => {

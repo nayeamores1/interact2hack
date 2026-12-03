@@ -41,6 +41,18 @@ service cloud.firestore {
       allow delete: if soyYo(uid);
     }
 
+    // E1: Mi ruta es privada. El id del documento es el de la actividad: no se duplica.
+    function guardadaValida(d) {
+      return d.keys().hasOnly(['titulo', 'guardadaEn'])
+        && d.keys().hasAll(['titulo', 'guardadaEn'])
+        && texto(d.titulo, 120)
+        && d.guardadaEn is int;
+    }
+    match /usuarios/{uid}/ruta/{actividadId} {
+      allow read, delete: if soyYo(uid);
+      allow create, update: if soyYo(uid) && guardadaValida(request.resource.data);
+    }
+
     // D19: recuento de cuentas sin datos personales.
     match /registros/{uid} {
       allow get: if soyYo(uid) || esAdmin();

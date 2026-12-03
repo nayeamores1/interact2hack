@@ -63,6 +63,11 @@ const clip = (hora, fin, titulo, lugar, estado) => {
 };
 const pieza = (clase, folio, nombre, signo, titulo, resumen) =>
   `<div class="pieza ${clase}"><div class="cab"><span class="t-etiqueta morado">${folio} · ${nombre}</span><span class="t-pieza morado" aria-hidden="true">${signo}</span></div><p class="t-pieza">${titulo}</p><p class="t-nota suave">${resumen}</p>${etiqueta('Muestra')}</div>`;
+const cruce = '<div class="aviso-caja t-nota">! Cruce de horario con «Taller de interacción», de 10:30 a 11:00. Puedes mantener ambas.</div>';
+const clipRuta = (extra) => clip('10:00', '11:00', 'Presentación de retos', 'Calderón de la Barca', 'ahora')
+  .replace(`${etiqueta('Muestra')}</div>`, `${etiqueta('Muestra')}${etiqueta('✓ En mi ruta', 'exito')}</div>`)
+  .replace('<span class="enlace t-boton">Ver en el mapa</span>', `${extra}${boton('Quitar de mi ruta')}<span class="enlace t-boton">Ver en el mapa</span>`);
+const retirada = `<div class="pieza retirada">${etiqueta('Actividad retirada', 'urgente')}<p class="t-destacado">Charla de muestra</p><p class="t-nota suave">Ya no está en la agenda publicada.</p>${boton('Quitar de mi ruta')}</div>`;
 const piezas = [
   pieza('diseno', '01', 'Diseño', '╱╱', 'Diseñar para el campus', 'Banda lateral y diagonal.'),
   pieza('programacion', '02', 'Programación', '&lt;/&gt;', 'Código con propósito', 'Margen técnico y signo de código.'),
@@ -134,6 +139,8 @@ button:focus-visible{outline:3px solid var(--moradoPresionado);outline-offset:4p
 .pieza.programacion{margin-left:var(--l);border-left:5px solid var(--morado)}
 .pieza.videojuegos{border:2px solid var(--morado);box-shadow:8px 8px 0 var(--moradoProfundo);margin:0 var(--s) var(--s) 0}
 .urgente-caja{border-left:6px solid var(--aviso)}
+.aviso-caja{align-self:stretch;border-left:4px solid var(--aviso);background:var(--superficie);color:var(--aviso);padding:var(--m)}
+.pieza.retirada{border-color:var(--aviso)}
 .punto{width:36px;height:36px;border-radius:999px;border:2px solid var(--morado);display:inline-grid;place-items:center}
 .punto.activo{background:var(--lima);border-color:var(--lima);color:var(--tinta)}
 .plano{align-self:stretch;display:grid;grid-template-columns:1fr 1fr;gap:var(--m);border:1px dashed var(--bordeControl);padding:var(--m)}
@@ -198,6 +205,7 @@ ${[['El negro manda', 'Toda pantalla parte de negro.'], ['Una señal morada', 'U
   <div class="caja"><p class="t-etiqueta morado">Boton</p>${boton('Entrar', 'principal')}${boton('Crear cuenta')}${boton('Borrar', 'peligro')}${boton('Continuar con Google · Pendiente', 'apagado')}<span class="enlace t-boton">Olvidé mi contraseña</span></div>
   <div class="caja"><p class="t-etiqueta morado">CampoTexto</p><span class="t-etiqueta">Correo</span><div class="campo">nombre@dominio.com</div><span class="t-etiqueta">Contraseña</span><div class="campo mal">••••</div><p class="t-nota" style="color:var(--error)">✕ La contraseña necesita 8 caracteres o más.</p></div>
   <div class="caja"><p class="t-etiqueta morado">ClipAgenda</p>${clip('09:00', '10:00', 'Bienvenida', 'Calderón de la Barca', 'fin')}${clip('10:00', '11:00', 'Presentación de retos', 'Calderón de la Barca', 'ahora')}</div>
+  <div class="caja"><p class="t-etiqueta morado">MiRuta</p>${clipRuta(cruce)}${retirada}</div>
   <div class="caja"><p class="t-etiqueta morado">PiezaReto</p>${piezas}</div>
   <div class="caja"><p class="t-etiqueta morado">TarjetaAnuncio</p><div class="pieza urgente-caja">${etiqueta('! Urgente', 'urgente')}<p class="t-pieza">Los retos están por empezar</p><p class="t-nota suave">19 feb · 09:45</p><p>Anuncio de muestra.</p></div><div class="pieza">${etiqueta('Aviso')}<p class="t-pieza">Te damos la bienvenida</p><p class="t-nota suave">19 feb · 08:30</p></div></div>
   <div class="caja"><p class="t-etiqueta morado">TarjetaAliado</p><div class="pieza"><div class="etiquetas">${etiqueta('Auspiciante')}${etiqueta('Muestra')}</div><p class="t-pieza">Auspiciante de muestra</p><p class="t-nota suave">Sin niveles mientras no se confirmen.</p></div><div class="pieza"><div class="etiquetas">${etiqueta('Mentor')}${etiqueta('Muestra')}</div><p class="t-pieza">Mentoría de muestra</p><p class="t-destacado morado">Diseño de interacción</p><p class="t-nota suave">Contacto solo con autorización.</p></div></div>
@@ -214,11 +222,12 @@ ${[['El negro manda', 'Toda pantalla parte de negro.'], ['Una señal morada', 'U
 ${telefono('Splash', `<div class="centro" style="margin:auto;display:flex;flex-direction:column;gap:var(--xl);align-items:center"><img src="${logo}" alt="Interact2Hack" width="230"><div class="portal" style="width:230px;height:230px"><img src="${nooby}" alt="Nooby" style="width:208px"></div><p class="t-titulo">Tu próxima idea está por salir.</p><p class="t-etiqueta suave">Toca para entrar</p></div>`)}
 ${telefono('Ingresar', `<div class="centro"><img src="${logo}" alt="Interact2Hack" width="180"></div><p class="t-granTitulo">Entra a crear</p><span class="t-etiqueta">Correo</span><div class="campo"></div><span class="t-etiqueta">Contraseña</span><div class="campo"></div>${boton('Entrar', 'principal')}${boton('Crear cuenta')}${boton('Continuar con Google · Pendiente', 'apagado')}<span class="enlace t-boton">Política de privacidad</span>`)}
 ${telefono('Agenda', `${cabecera('Elige los momentos que quieres vivir', 'Agenda')}<div class="etiquetas">${etiqueta('● Viernes 19', 'exito')}${etiqueta('Sábado 20')}${etiqueta('Domingo 21')}</div>${clip('09:00', '10:00', 'Bienvenida', 'Calderón de la Barca', 'fin')}${clip('10:00', '11:00', 'Presentación de retos', 'Calderón de la Barca', 'ahora')}`, 'Agenda')}
+${telefono('Mi ruta', `${cabecera('Tu secuencia de momentos', 'Mi ruta')}<div class="etiquetas">${etiqueta('Toda la agenda')}${etiqueta('● Mi ruta · 2', 'exito')}</div><div class="aviso-caja t-nota">! Guardar no reserva cupo, no inscribe y no acredita asistencia.</div><p class="t-titulo">Viernes 19</p>${clipRuta(cruce)}`, 'Agenda')}
 ${telefono('Retos', `${cabecera('Tres formas de crear', 'Retos')}<p class="t-nota suave">Categorías de la edición anterior, por confirmar.</p>${piezas}`, 'Retos')}
 ${telefono('Mapa', `${cabecera('Campus Cumbayá · USFQ', 'Mapa')}<div class="plano"><div><span class="punto">1</span>Casa Blanca</div><div><span class="punto">2</span>Salón Azul</div><div><span class="punto activo">3</span>Calderón de la Barca</div></div><p class="t-nota suave">Esquema ilustrativo: no es un plano oficial.</p><div class="pieza"><p class="t-destacado" style="color:var(--lima)">3. Calderón de la Barca · Elegida</p>${etiqueta('Por confirmar', 'urgente')}</div>`, 'Mapa')}
 </div></section>
 
-<section><h2 class="t-titulo">Mi ruta · propuesta en espera</h2><div class="caja"><p>Idea del equipo para guardar actividades y avisar cruces. No la pidió el cliente. Falta la confirmación del docente y no está programada.</p><p class="t-nota" style="color:var(--aviso)">! Ejemplo: «Estas actividades se superponen de 10:30 a 11:00. Puedes mantener ambas.»</p></div></section>
+<section><h2 class="t-titulo">Mi ruta · propuesta del equipo</h2><div class="caja"><p>Guardar momentos y ver cruces. Vive dentro de Agenda. No la pidió el cliente. El equipo autorizó programarla; falta registrar la confirmación del docente.</p><ul><li>Cruce: inicio A &lt; fin B e inicio B &lt; fin A. Las contiguas no se cruzan.</li><li>Sin hora de fin: «Horario incompleto». No se inventan horas.</li><li>Guardar no reserva, no inscribe y no acredita asistencia.</li></ul></div></section>
 
 <section><h2 class="t-titulo">Referencias</h2><div class="rejilla">${referencias.map((r) => `<div class="caja referencia"><img src="${r.src}" alt="${escapar(r.fuente)}"><p class="t-destacado">${r.fuente}</p><p class="t-nota suave">${r.uso}</p></div>`).join('')}</div></section>
 

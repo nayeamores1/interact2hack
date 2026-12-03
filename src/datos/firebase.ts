@@ -176,6 +176,28 @@ export function crearRepositorioFirebase(): Repositorio {
 
     borrar: (coleccion, id) => traducir(() => deleteDoc(doc(db, coleccion, id))),
 
+    observarRuta(uid, alCambiar, alFallar) {
+      let entregada = false;
+      return onSnapshot(
+        collection(db, 'usuarios', uid, 'ruta'),
+        { includeMetadataChanges: true },
+        (foto) => {
+          // Antes de la primera lectura, un vacío local no dice nada. Después, sí: se quitó todo.
+          if (!entregada && foto.empty && foto.metadata.fromCache) return;
+          entregada = true;
+          alCambiar({
+            datos: foto.docs.map((d) => ({ id: d.id, titulo: d.data().titulo, guardadaEn: d.data().guardadaEn })),
+            desactualizado: foto.metadata.fromCache,
+          });
+        },
+        (e) => alFallar(new ErrorVisible(mensajeDeError(e))),
+      );
+    },
+
+    guardarEnRuta: (uid, { id, titulo }) => traducir(() => setDoc(doc(db, 'usuarios', uid, 'ruta', id), { titulo, guardadaEn: Date.now() })),
+
+    quitarDeRuta: (uid, actividadId) => traducir(() => deleteDoc(doc(db, 'usuarios', uid, 'ruta', actividadId))),
+
     contarCuentas: () => traducir(async () => (await getCountFromServer(collection(db, 'registros'))).data().count),
 
     cargarMuestras: (coleccion) =>
