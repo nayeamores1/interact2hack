@@ -1,11 +1,13 @@
 # PRD · Interact2Hack
 
-Avance 3 · 3 de diciembre de 2026 · Nayeli Amores y Nahim Escudero.
+Proyecto final · 15 de diciembre de 2026 · Nayeli Amores y Nahim Escudero. Cambios por avance en la [sección 12](#12-tabla-de-cambios).
 
 - **Fuente:** [respuestas del cliente](../cliente/respuestas.md).
 - **Diseño:** [DESIGN.md](../../DESIGN.md).
 - **Preguntas abiertas priorizadas:** [preguntas.md](../preguntas.md).
+- **Historias:** [docs/historias](../historias/).
 - **Specs:** [docs/specs](../specs/).
+- **Verificación:** [docs/verificacion.md](../verificacion.md).
 
 Cómo leerlo: **D** es pedido del cliente. **E** es propuesta del equipo. **S** es supuesto. **A** es punto abierto.
 
@@ -147,3 +149,18 @@ La lista con prioridad y responsable está en [preguntas.md](../preguntas.md).
 | A10 | Dispositivos, idiomas y metas |
 | A11 | Cerrado: el 3 de diciembre vuelve la paleta original |
 | A12 | Mi ruta está programada. Registrar la confirmación del docente |
+| A13 | Google (D3) no funciona en Expo Go: necesita una compilación propia y credenciales OAuth del cliente. Decidir si se hace antes del evento |
+
+## 12. Tabla de cambios
+
+| Fecha | Avance | Cambio | Afecta |
+| --- | --- | --- | --- |
+| 2026-11 | Avance 2 | Primera versión del PRD a partir de las respuestas del cliente: D1–D19, S1–S10, A1–A10 | Todo |
+| 2026-12-03 | Avance 3 | MVP en tres niveles (§6). Mi ruta como propuesta del equipo (E1–E6, A12). Vuelve la paleta original (A11 cerrado) | §6, §7, DESIGN.md |
+| 2026-12-03 | Avance 3 | App construida con Expo y probada contra emuladores de Firebase. Specs 01–06 | Specs |
+| 2026-12-14 | Final | Proyecto real de Firebase `interact2hack-usfq` con reglas publicadas; contenido de muestra cargado | D5, D15, spec 05 |
+| 2026-12-14 | Final | El modo demostración ahora rechaza una contraseña equivocada (antes aceptaba cualquiera de 8 caracteres) | D2, spec 01 |
+| 2026-12-14 | Final | Mensaje de error con el nombre de la sección, según la voz de DESIGN.md §6 | DESIGN.md §6 |
+| 2026-12-14 | Final | Historias HU-01 a HU-29 y tablas criterio → verificación en cada spec | docs/historias, docs/specs |
+| 2026-12-14 | Final | Brief y brand board unidos en un solo archivo | docs/diseno |
+| 2026-12-14 | Final | Google (D3) queda pendiente en Expo Go: nuevo punto abierto A13 | D3, HU-06 |

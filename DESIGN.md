@@ -1,15 +1,21 @@
 # DESIGN.md · Interact2Hack · Modo Crear sobre Señal Neón
 
-Nayeli Amores y Nahim Escudero · Avance 3 · 3 de diciembre de 2026.
+Nayeli Amores y Nahim Escudero · Proyecto final · 15 de diciembre de 2026.
 
 Léelo antes de crear o cambiar una pantalla.
 
 - **Producto:** [PRD](docs/prd/interact2hack.md). Las pantallas, campos y reglas deben coincidir.
 - **Valores:** [`src/tema/tokens.ts`](src/tema/tokens.ts) es la fuente de verdad.
-- **Vista:** [brand board](docs/diseno/brand-board.html). Se genera desde esos mismos tokens.
+- **Vista:** [brief y brand board](docs/diseno/brief-y-brand-board.html), en un solo archivo. Se genera desde esos mismos tokens con `npm run brand-board`.
 - **Si algo no está aquí:** usa el componente más cercano y anótalo en «Pendientes».
 
-## Qué cambió en este avance
+## Qué cambió en el proyecto final
+
+- Brief y brand board en un solo archivo.
+- El error de carga nombra la sección: «No pudimos cargar los anuncios…».
+- Dos valores fijos pasaron a tokens (`Marca`, `CampoTexto`). El hook `revisar-tokens` vigila que no vuelvan.
+
+## Qué cambió en el Avance 3
 
 - Vuelve la paleta original del brand board oficial «Señal Neón».
 - Vuelven sus fuentes: Big Shoulders Display y Sora.
@@ -153,6 +159,10 @@ Viven en `src/components/`. Props en español. Solo usan tokens.
 
 «Mi ruta» es propuesta del equipo. No es una pestaña: vive dentro de Agenda.
 
+**Las 8 secciones y cómo se llega a cada una:** Agenda, Retos y Mapa están en la barra; Mi ruta, dentro de Agenda; Anuncios, Aliados y mentores, Perfil y Privacidad, en «Más». Administrar es extra y solo lo ve el administrador.
+
+**Estados de cada pantalla con datos** (componentes `Lista` y `EstadoPantalla`): cargando con indicador y «Cargando…»; vacío con Nooby y el texto de la sección; error con el nombre de la sección y «Reintentar». Capturas en [`docs/capturas/`](docs/capturas/): 19, 20 y 21.
+
 ## 5. Logo y Nooby
 
 - Usa los [originales](docs/diseno/marca/ORIGINALES.md). No los recolorees, deformes, recortes ni redibujes.
@@ -169,7 +179,7 @@ Tuteo, frases cortas, verbo primero.
 | --- | --- |
 | Entrada | «Tu próxima idea está por salir.» |
 | Vacío | «Todavía no hay anuncios.» |
-| Error | «No pudimos cargar la agenda. Revisa tu conexión y reintenta.» |
+| Error | «No pudimos cargar la agenda. Revisa tu conexión y reintenta.» (cambia el nombre según la sección) |
 | Pendiente | «Categorías de la edición anterior, por confirmar.» |
 | Cruce | «Cruce de horario con «Taller», de 10:30 a 11:00. Puedes mantener ambas.» |
 | Límite | «Guardar no reserva cupo, no inscribe y no acredita asistencia.» |
@@ -196,3 +206,4 @@ Tuteo, frases cortas, verbo primero.
 - Fichas, logos y fotos oficiales.
 - Ícono de la app «I2H» en 1024 × 1024.
 - Registrar la confirmación del docente sobre Mi ruta.
+- Botón de Google: hoy deshabilitado con «Pendiente» (PRD A13).

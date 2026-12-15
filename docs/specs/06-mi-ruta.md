@@ -1,5 +1,7 @@
 # Spec 06 · Mi ruta
 
+Historias: HU-25 a HU-29 ([EP6](../historias/06-mi-ruta.md)).
+
 Propuesta del equipo. Reglas E1–E6 en el [PRD](../prd/interact2hack.md#7-mi-ruta--propuesta-del-equipo).
 
 El equipo autorizó programarla el 3 de diciembre de 2026. Falta registrar la confirmación del docente (A12).
@@ -28,14 +30,20 @@ En modo demostración se guarda en el teléfono, separado por cuenta.
 - Un aviso fijo dice que guardar no reserva, no inscribe y no acredita asistencia.
 - Sin conexión se ve el cambio en pantalla. Si la app se cierra antes de reconectar, ese cambio puede perderse.
 
-## Criterios de aceptación
+## Criterios de aceptación → verificación
 
-- [x] Guardar dos veces la misma actividad deja una sola (identificador único).
-- [x] Dos actividades superpuestas avisan «Cruce de horario» en ambas.
-- [x] Dos contiguas no avisan.
-- [x] Sin hora de fin se lee «Horario incompleto».
-- [x] Una actividad borrada de la agenda aparece como «Actividad retirada».
-- [x] La selección sigue al cerrar y volver a abrir la app con la misma cuenta.
-- [x] Otra cuenta, incluida la administradora, no puede leerla.
+Leyenda: **Auto** = `npm test` · **Reglas** = `npm run test:reglas` (emuladores) · **Producción** = `npm run test:produccion` (proyecto real) · **Manual** = recorrido a mano, con fecha y modo.
 
-Cómo se comprobó: [VERIFICACION.md](../diseno/VERIFICACION.md).
+| # | Criterio | Historia | Verificación | Estado |
+| --- | --- | --- | --- | --- |
+| 1 | Guardar dos veces la misma actividad deja una sola | HU-25 | Diseño de datos (id = actividad); Reglas › «E1: …» | ✓ |
+| 2 | Dos actividades superpuestas avisan «Cruce de horario» en ambas | HU-27 | Auto › «E3: se avisan los intervalos superpuestos, no los contiguos»; Manual ([captura](../capturas/07-mi-ruta-cruce.jpg)) | ✓ |
+| 3 | Dos contiguas no avisan | HU-27 | Auto › «E3: …» | ✓ |
+| 4 | Una actividad que pasa la medianoche se cruza con la del día siguiente | HU-27 | Auto › «E3: una actividad que pasa la medianoche…» | ✓ |
+| 5 | Sin hora de fin se lee «Horario incompleto» | HU-28 | Auto › «E4: …»; Manual web 14-dic | ✓ |
+| 6 | Una actividad borrada de la agenda aparece como «Actividad retirada» | HU-29 | Auto › «E2 y E5: …»; Manual Android en emuladores (Avance 3) | ✓ |
+| 7 | La selección sigue al cerrar sesión y volver a entrar | HU-26 | Manual web 14-dic contra Firebase real (Mi ruta · 2 tras salir y entrar) | ✓ |
+| 8 | Otra cuenta, incluida la administradora, no puede leerla | HU-25 | Reglas › «E1: …»; Producción › «E1: Mi ruta propia sí, ajena no» | ✓ |
+| 9 | Guardar no reserva, no inscribe ni acredita asistencia | HU-25 | Reglas › «E6: …»; Producción › «E6: …»; aviso fijo en pantalla | ✓ |
+
+Detalle de cada recorrido: [verificacion.md](../verificacion.md).

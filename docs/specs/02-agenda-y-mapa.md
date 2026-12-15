@@ -1,5 +1,7 @@
 # Spec 02 · Agenda y mapa
 
+Historias: HU-07 a HU-11 ([EP2](../historias/02-agenda-y-mapa.md)).
+
 Reglas: D5, D8. Supuestos: S2, S6.
 
 ## Datos
@@ -15,8 +17,20 @@ Reglas: D5, D8. Supuestos: S2, S6.
 - Cada actividad se puede guardar en [Mi ruta](06-mi-ruta.md).
 - El mapa es un esquema. Dice que no es un plano oficial. No pide ubicación.
 
-## Criterios de aceptación
-- [ ] Una actividad en curso muestra «● Ahora».
-- [ ] Tocar un punto o la leyenda muestra la descripción de la sede.
-- [ ] Un cambio del administrador aparece sin reinstalar.
-- [ ] Sin red hay mensaje y «Reintentar».
+## Criterios de aceptación → verificación
+
+Leyenda: **Auto** = `npm test` · **Reglas** = `npm run test:reglas` (emuladores) · **Producción** = `npm run test:produccion` (proyecto real) · **Manual** = recorrido a mano, con fecha y modo.
+
+| # | Criterio | Historia | Verificación | Estado |
+| --- | --- | --- | --- | --- |
+| 1 | La agenda agrupa por día y ordena por hora | HU-07 | Manual web 14-dic contra Firestore ([captura](../capturas/05c-agenda-firebase.jpg)) | ✓ |
+| 2 | Una actividad en curso muestra «● Ahora» | HU-08 | Auto › «estado de una actividad según la hora»; Manual con la vista previa ([captura](../capturas/05b-agenda-ahora.jpg)) | ✓ |
+| 3 | Sin hora de fin no se inventa un final | HU-08 | Auto › «sin hora de fin no se inventa un final» | ✓ |
+| 4 | Al abrir se elige hoy, el próximo día o el último | HU-07 | Auto › «día inicial: hoy, el próximo o el último» | ✓ |
+| 5 | «Ver en el mapa» abre el mapa con la sede elegida | HU-09 | Manual web 14-dic ([captura](../capturas/10-mapa.jpg)) | ✓ |
+| 6 | Tocar un punto o la leyenda muestra la descripción de la sede | HU-10 | Manual web 14-dic | ✓ |
+| 7 | El mapa no pide ubicación y dice que no es un plano oficial | HU-10 | Revisión de código: no hay permisos de ubicación en `app.json` ni en `src/`; Manual | ✓ |
+| 8 | Un cambio del administrador aparece sin reinstalar | HU-11 | Manual Android en emuladores (Avance 3): cambio en la base visto en vivo | ✓ |
+| 9 | Sin red hay mensaje y «Reintentar» | HU-07 | Manual web 14-dic con la red cortada en la pestaña ([captura](../capturas/20-estado-error.jpg)) | ✓ |
+
+Detalle de cada recorrido: [verificacion.md](../verificacion.md).

@@ -1,5 +1,7 @@
 # Spec 04 · Anuncios, aliados y perfil
 
+Historias: HU-15 a HU-19 ([EP4](../historias/04-anuncios-aliados-perfil.md)).
+
 Reglas: D9–D14. Supuestos: S4, S7, S10.
 
 ## Datos
@@ -14,7 +16,18 @@ Reglas: D9–D14. Supuestos: S4, S7, S10.
 - El contacto solo se guarda y se muestra si está autorizado.
 - Perfil edita nombre y teléfono. El correo no se edita.
 
-## Criterios de aceptación
-- [ ] Todas las cuentas ven los mismos anuncios.
-- [ ] Una ficha sin autorización no muestra contacto.
-- [ ] Una cuenta no puede leer el perfil de otra (prueba de reglas).
+## Criterios de aceptación → verificación
+
+Leyenda: **Auto** = `npm test` · **Reglas** = `npm run test:reglas` (emuladores) · **Producción** = `npm run test:produccion` (proyecto real) · **Manual** = recorrido a mano, con fecha y modo.
+
+| # | Criterio | Historia | Verificación | Estado |
+| --- | --- | --- | --- | --- |
+| 1 | Urgentes primero y, dentro de cada grupo, el más nuevo primero | HU-15 | Auto › «anuncios: urgentes primero y luego los más nuevos»; Manual ([captura](../capturas/12-anuncios.jpg)) | ✓ |
+| 2 | Todas las cuentas ven los mismos anuncios | HU-15 | Reglas: `anuncios` se lee con cualquier sesión; Manual con dos cuentas (Avance 3) | ✓ |
+| 3 | Un anuncio tiene una imagen como máximo, por enlace https | HU-15 | Auto › «D11: la imagen de un anuncio debe ser un enlace https»; Reglas › «D11…» | ✓ |
+| 4 | Un mentor necesita especialidad | HU-16 | Auto › «un mentor necesita especialidad» | ✓ |
+| 5 | Una ficha sin autorización no guarda ni muestra contacto | HU-17 | Auto y Reglas › «D10: …» | ✓ |
+| 6 | El perfil edita nombre y teléfono; el correo no se edita | HU-18 | Manual web 14-dic contra Firebase ([captura](../capturas/14-perfil.jpg)); Reglas › «D4: el perfil propio admite solo los datos pactados» | ✓ |
+| 7 | Una cuenta no puede leer el perfil de otra | HU-19 | Reglas › «D14: …»; Producción › «D14: no lista perfiles ajenos» | ✓ |
+
+Detalle de cada recorrido: [verificacion.md](../verificacion.md).
