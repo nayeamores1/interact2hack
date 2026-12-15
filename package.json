@@ -1,7 +1,7 @@
 {
   "name": "interact2hack",
   "private": true,
-  "version": "0.3.0",
+  "version": "1.0.0",
   "main": "expo-router/entry",
   "scripts": {
     "start": "expo start",
@@ -13,7 +13,9 @@
     "brand-board": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/generar-brand-board.mjs",
     "emuladores": "firebase emulators:start --project demo-interact2hack",
     "test:reglas": "firebase emulators:exec --project demo-interact2hack --only firestore,auth \"node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test pruebas/reglas/reglas.test.mjs\"",
-    "emuladores:preparar": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/preparar-emuladores.mjs"
+    "emuladores:preparar": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/preparar-emuladores.mjs",
+    "cargar-muestras": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/cargar-muestras.mjs",
+    "test:produccion": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test --test-concurrency=1 pruebas/reglas/produccion.test.mjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",

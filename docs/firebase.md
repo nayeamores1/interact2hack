@@ -1,7 +1,26 @@
 # Firebase · crear, compartir y mantener
 
-Todavía no existe un proyecto de Firebase real. Esta guía lo crea desde cero.
-La app ya se probó contra los emuladores locales.
+## Estado (14 de diciembre de 2026)
+
+El proyecto real ya existe y la app está conectada:
+
+| Dato | Valor |
+| --- | --- |
+| Proyecto | `interact2hack-usfq`, plan gratuito Spark |
+| Authentication | Correo y contraseña, habilitado |
+| Firestore | Base `(default)` en `nam5`, reglas de `firestore.rules` publicadas |
+| Contenido | Muestras cargadas con `npm run cargar-muestras` (todo marcado `muestra: true`) |
+| Administrador | Una cuenta en `admins/{uid}`. Su correo y contraseña están en `pruebas/cuentas-firebase.local.json`, que **no se sube** |
+
+Para usarlo en otra computadora: pide a quien lo creó que te agregue como miembro (paso 2), copia la configuración desde la consola a tu `.env` (paso 4) y nunca la pegues en un chat ni en un commit.
+
+Comprobación rápida de las reglas publicadas, sin Java:
+
+```powershell
+npm run test:produccion
+```
+
+Las secciones siguientes explican cómo se creó, por si hay que repetirlo.
 
 ## 1. Crear el proyecto (una persona)
 
