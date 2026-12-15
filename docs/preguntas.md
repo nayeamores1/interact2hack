@@ -10,6 +10,7 @@ Para llevar a clase. Ordenadas por cuánto bloquean la app.
 | 2 | ¿Cuál es el cronograma oficial, con hora de inicio, fin y sede? | Organización | A1, A3 |
 | 3 | ¿Hay un plano oficial? ¿Son correctos los nombres de las tres sedes? | Logística | A1, A9 |
 | 4 | ¿Para qué se usan los datos, cuánto se guardan y quién puede verlos o exportarlos? | Responsable de datos USFQ | A6 |
+| 5b | La app ofrece «Cómo llegar» con la ubicación, solo si la persona lo toca y sin guardarla. ¿Está bien con lo dicho en P22? | Cliente | A14 |
 | 5 | ¿El ingreso con Google es obligatorio para la entrega? Expo Go no lo permite de forma nativa | Cliente y docente | A5 |
 
 ## Prioridad media

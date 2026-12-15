@@ -62,7 +62,7 @@ La administración vive dentro de la app (S5). No es una sección para la cuenta
 | D5 | El administrador edita la agenda sin tocar código. El cambio se ve con conexión | [P04](../cliente/respuestas.md#p04), [P16](../cliente/respuestas.md#p16) |
 | D6 | Retos muestra información general. Las novedades van ahí o en anuncios | [P06](../cliente/respuestas.md#p06), [P23](../cliente/respuestas.md#p23--visibilidad-previa-de-los-retos-pregunta-de-la-sesión) |
 | D7 | La app no crea equipos ni recibe soluciones | [P05](../cliente/respuestas.md#p05), [P06](../cliente/respuestas.md#p06) |
-| D8 | El mapa identifica las sedes. No pide ubicación | [P07](../cliente/respuestas.md#p07), [P22](../cliente/respuestas.md#p22--privacidad-y-ubicación-pregunta-de-la-sesión) |
+| D8 | El mapa identifica las sedes. No rastrea la ubicación (ver E10) | [P07](../cliente/respuestas.md#p07), [P22](../cliente/respuestas.md#p22--privacidad-y-ubicación-pregunta-de-la-sesión) |
 | D9 | Se ven las fichas de mentores y su especialidad | [P10](../cliente/respuestas.md#p10) |
 | D10 | No se publica un contacto personal sin autorización | [P10](../cliente/respuestas.md#p10) |
 | D11 | Un anuncio tiene texto y una imagen como máximo. Sin video | [P11](../cliente/respuestas.md#p11) |
@@ -104,7 +104,8 @@ No la pidió el cliente. El equipo autorizó programarla el 3 de diciembre de 20
 | --- | --- |
 | E7 | La barra de navegación lleva un ícono por pestaña, con el estilo de DESIGN.md (trazo recto, lima cuando está activa) |
 | E8 | Mentores y jueces, y auspiciantes, van en secciones separadas. Cada ficha abre su detalle: especialidad u organización, descripción, sitio web y contacto solo si está autorizado (D10). Mientras no lleguen las fichas oficiales, se usan fichas ficticias rotuladas «Muestra» |
-| E9 | El mapa muestra el campus real de la USFQ en Cumbayá, en 3D (MapLibre con datos de OpenStreetMap). Se puede girar, inclinar, acercar y volver al centro. No pide la ubicación del teléfono (D8). Cada sede se marca con su número sobre su edificio; tocarla la elige en la lista y elegirla en la lista lleva el mapa hasta ella |
+| E9 | El mapa muestra el campus real de la USFQ en Cumbayá, en 3D (MapLibre con datos de OpenStreetMap). Se puede girar, inclinar, acercar y volver al centro. Cada sede se marca con su número sobre su edificio; tocarla la elige en la lista y elegirla en la lista lleva el mapa hasta ella. Sin etiquetas de «Por confirmar» ni avisos sobre el plano: la atribución de OpenStreetMap queda en el botón ⓘ del mapa |
+| E10 | «Cómo llegar» a una sede: solo si la persona lo toca, la app pide permiso de ubicación, muestra su punto en el mapa y una ruta a pie hasta el edificio, con distancia y tiempo. La ubicación se usa solo en el teléfono, no se guarda ni se envía a Firebase, y se deja de leer al tocar «Dejar de guiar» o salir del mapa. Si no hay permiso o se está lejos del campus, ofrece abrir la ruta en Google Maps. Respeta P22: no se rastrea la ubicación. Falta que el cliente lo confirme (A14) |
 
 ## 8. Requisitos no funcionales
 
@@ -157,6 +158,7 @@ La lista con prioridad y responsable está en [preguntas.md](../preguntas.md).
 | A10 | Dispositivos, idiomas y metas |
 | A11 | Cerrado: el 3 de diciembre vuelve la paleta original |
 | A12 | Mi ruta está programada. Registrar la confirmación del docente |
+| A14 | E10 usa la ubicación de forma opcional para «Cómo llegar». Confirmar con el cliente que no contradice P22 |
 | A13 | Google (D3) no funciona en Expo Go: necesita una compilación propia y credenciales OAuth del cliente. Decidir si se hace antes del evento |
 
 ## 12. Tabla de cambios
@@ -172,5 +174,6 @@ La lista con prioridad y responsable está en [preguntas.md](../preguntas.md).
 | 2026-12-14 | Final | Historias HU-01 a HU-29 y tablas criterio → verificación en cada spec | docs/historias, docs/specs |
 | 2026-12-14 | Final | Brief y brand board unidos en un solo archivo | docs/diseno |
 | 2026-12-14 | Final | Google (D3) queda pendiente en Expo Go: nuevo punto abierto A13 | D3, HU-06 |
+| 2026-12-15 | Final | Descripciones internas de las sedes; la sede 4 es el Teatro Casa Blanca; se quitan «Por confirmar» y el aviso del mapa; «Cómo llegar» con ubicación opcional (E10, A14). D8 pasa a «no rastrea la ubicación» | D8, E9, E10, spec 02, HU-36, privacidad |
 | 2026-12-15 | Final | Sedes marcadas en el mapa 3D: Miguel de Santiago, Teatro Calderón de la Barca, Da Vinci, Casa Blanca y Salón Azul (Darwin). Se corrige el dato anterior: Calderón de la Barca es un teatro junto al Hall Principal, no el Edificio Da Vinci | §2, E9, spec 02, HU-35 |
 | 2026-12-14 | Final | Íconos en la barra (E7); mentores y auspiciantes separados, con ficha de detalle y fichas ficticias (E8); mapa 3D del campus USFQ (E9) | DESIGN.md, specs 02 y 04, HU-30 a HU-34 |

@@ -38,6 +38,11 @@ Spec: [02 · Agenda y mapa](../specs/02-agenda-y-mapa.md).
 - **Decisión:** E9, D8, S2. **Nivel:** 1.
 - **Estado:** hecha. Ubicación tomada del plano oficial del campus y de OpenStreetMap.
 
+### HU-36 · Llegar a una sede desde donde estoy
+- **Como** persona que no conoce el campus, **quiero** tocar «Cómo llegar» en una sede y ver mi ubicación y el camino a pie, **para** llegar sin preguntar.
+- **Decisión:** E10, D8, P22. **Nivel:** 2.
+- **Estado:** hecha. La ubicación no se guarda ni se envía. Falta confirmación del cliente (A14).
+
 ### HU-31 · Moverme por la app con íconos
 - **Como** cuenta general, **quiero** un ícono en cada pestaña de la barra, **para** reconocer cada sección de un vistazo.
 - **Decisión:** E7. **Nivel:** 2.
