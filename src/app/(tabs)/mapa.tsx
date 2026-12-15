@@ -22,7 +22,12 @@ export default function Mapa() {
 
   return (
     <Pantalla titulo="Mapa" sobretitulo="Campus Cumbayá · USFQ" enPestana desplazable={!moviendo}>
-      <MapaCampus alInteractuar={setMoviendo} />
+      <MapaCampus
+        sedes={(sedes.datos ?? []).flatMap((s) => (s.lat !== undefined && s.lng !== undefined ? [{ id: s.id, numero: s.numero, nombre: s.nombre, lat: s.lat, lng: s.lng }] : []))}
+        elegida={elegida}
+        alElegir={setElegida}
+        alInteractuar={setMoviendo}
+      />
       <Aviso texto="Mapa del campus con datos de OpenStreetMap. No es un plano oficial del evento y no usa tu ubicación." />
       <Seccion titulo="Sedes del evento">
         <Lista {...sedes} vacio="Todavía no hay sedes publicadas.">
@@ -45,7 +50,7 @@ export default function Mapa() {
                     </Texto>
                     <Etiqueta texto={s.validada ? 'Validada' : 'Por confirmar'} tono={s.validada ? 'exito' : 'aviso'} />
                     <Texto variante="nota" color="textoSuave">
-                      Ubicación en el mapa por marcar.
+                      {s.lat !== undefined && s.lng !== undefined ? (activa ? 'Marcada en el mapa, en lima.' : 'Toca para verla en el mapa.') : 'Ubicación en el mapa por marcar.'}
                     </Texto>
                     {activa && <Texto variante="nota">{s.descripcion}</Texto>}
                   </Pressable>

@@ -21,9 +21,21 @@ export const estiloMapa = 'https://tiles.openfreemap.org/styles/dark';
 const maplibre = 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl';
 
 /** Lo que el mapa avisa a la app. */
-export type MensajeMapa = { tipo: 'listo' } | { tipo: 'error'; detalle?: string };
+export type MensajeMapa = { tipo: 'listo' } | { tipo: 'error'; detalle?: string } | { tipo: 'sede'; id: string };
+/** Una sede con posición, tal como la dibuja el mapa. */
+export interface PuntoSede {
+  id: string;
+  numero: number;
+  nombre: string;
+  lat: number;
+  lng: number;
+}
 /** Lo que la app le pide al mapa. */
-export type OrdenMapa = { orden: 'centrar' } | { orden: 'vista'; modo: '2d' | '3d' };
+export type OrdenMapa =
+  | { orden: 'centrar' }
+  | { orden: 'vista'; modo: '2d' | '3d' }
+  | { orden: 'sedes'; sedes: PuntoSede[]; elegida?: string }
+  | { orden: 'elegir'; id?: string };
 
 export function htmlMapaCampus(): string {
   const datos = JSON.stringify({ ...campus, estilo: estiloMapa, c: colores });
@@ -35,6 +47,15 @@ export function htmlMapaCampus(): string {
 <style>
   html, body, #mapa { margin: 0; height: 100%; width: 100%; background: ${colores.fondo}; }
   .maplibregl-ctrl-attrib { font: 10px sans-serif; }
+  .sede { display: flex; flex-direction: column; align-items: center; cursor: pointer; background: none; border: 0; padding: 0; }
+  .sede b { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; font: 700 15px sans-serif;
+    color: ${colores.texto}; background: ${colores.fondo}; border: 2px solid ${colores.morado}; }
+  .sede span { display: none; margin-top: 4px; padding: 2px 6px; font: 600 12px sans-serif; color: ${colores.tinta}; background: ${colores.lima}; white-space: nowrap; }
+  .sede.activa b { width: 40px; height: 40px; font-size: 18px; color: ${colores.tinta}; background: ${colores.lima}; border-color: ${colores.lima}; }
+  .sede.activa span { display: block; }
+  .sede.activa { z-index: 2; }
+  .sede::after { content: ''; width: 2px; height: 14px; background: ${colores.morado}; order: -1; }
+  .sede.activa::after { background: ${colores.lima}; }
 </style>
 </head><body>
 <div id="mapa" role="application" aria-label="Mapa 3D del campus USFQ Cumbayá"></div>
@@ -77,7 +98,30 @@ export function htmlMapaCampus(): string {
       avisar({ tipo: 'listo' });
     });
     mapa.on('error', function (e) { if (!listo) avisar({ tipo: 'error', detalle: String(e && e.error && e.error.message) }); });
+    var marcadores = {};
+    function elegir(id) {
+      Object.keys(marcadores).forEach(function (k) { marcadores[k].getElement().classList.toggle('activa', k === id); });
+      var m = marcadores[id];
+      if (m) mapa.flyTo({ center: m.getLngLat(), zoom: 17.6, pitch: D.inclinacion, bearing: D.giro });
+    }
+    function dibujarSedes(sedes, elegida) {
+      Object.keys(marcadores).forEach(function (k) { marcadores[k].remove(); });
+      marcadores = {};
+      sedes.forEach(function (s) {
+        var el = document.createElement('button');
+        el.className = 'sede';
+        el.setAttribute('aria-label', 'Sede ' + s.numero + ': ' + s.nombre);
+        var b = document.createElement('b'); b.textContent = s.numero;
+        var t = document.createElement('span'); t.textContent = s.nombre;
+        el.appendChild(b); el.appendChild(t);
+        el.addEventListener('click', function (e) { e.stopPropagation(); elegir(s.id); avisar({ tipo: 'sede', id: s.id }); });
+        marcadores[s.id] = new maplibregl.Marker({ element: el, anchor: 'bottom' }).setLngLat([s.lng, s.lat]).addTo(mapa);
+      });
+      if (elegida) elegir(elegida);
+    }
     window.ordenar = function (o) {
+      if (o.orden === 'sedes') dibujarSedes(o.sedes, o.elegida);
+      if (o.orden === 'elegir') elegir(o.id);
       if (o.orden === 'centrar') mapa.flyTo({ center: D.centro, zoom: D.zoom, pitch: D.inclinacion, bearing: D.giro });
       if (o.orden === 'vista') mapa.easeTo({ pitch: o.modo === '3d' ? D.inclinacion : 0, bearing: o.modo === '3d' ? D.giro : 0 });
     };

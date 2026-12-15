@@ -1,16 +1,18 @@
 import { createElement, useEffect, useMemo, useRef, useState } from 'react';
 import { View } from 'react-native';
-import { htmlMapaCampus, type MensajeMapa, type OrdenMapa } from '../logica/mapaCampus';
+import { htmlMapaCampus, type MensajeMapa, type OrdenMapa, type PuntoSede } from '../logica/mapaCampus';
 import { EstadoPantalla } from './EstadoPantalla';
 import { Controles, estilos } from './MapaControles';
 
 interface Props {
-  /** Se llama al tocar el mapa (true) y al soltarlo (false), para pausar el desplazamiento de la pantalla. */
+  sedes: PuntoSede[];
+  elegida?: string;
+  alElegir?: (id: string) => void;
   alInteractuar?: (activo: boolean) => void;
 }
 
 /** E9: en la web el mismo HTML corre en un iframe. */
-export function MapaCampus(_: Props) {
+export function MapaCampus({ sedes, elegida, alElegir }: Props) {
   // Un blob conserva el origen de la app; con srcdoc el navegador puede aislar el iframe y MapLibre no arranca sus workers.
   const url = useMemo(() => URL.createObjectURL(new Blob([htmlMapaCampus()], { type: 'text/html' })), []);
   useEffect(() => () => URL.revokeObjectURL(url), [url]);
@@ -19,13 +21,25 @@ export function MapaCampus(_: Props) {
   const [intento, setIntento] = useState(0);
   const [modo, setModo] = useState<'3d' | '2d'>('3d');
   const ordenar = (o: OrdenMapa) => marco.current?.contentWindow?.postMessage(JSON.stringify(o), '*');
+  const elegirRef = useRef(alElegir);
+  elegirRef.current = alElegir;
+  const clave = JSON.stringify(sedes);
+  useEffect(() => {
+    if (estado === 'listo') ordenar({ orden: 'sedes', sedes, elegida });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [estado, clave]);
+  useEffect(() => {
+    if (estado === 'listo') ordenar({ orden: 'elegir', id: elegida });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [elegida]);
 
   useEffect(() => {
     const oir = (e: MessageEvent) => {
       if (e.source !== marco.current?.contentWindow || typeof e.data !== 'string') return;
       const m = JSON.parse(e.data) as MensajeMapa;
       if (m.tipo === 'error') console.warn('Mapa del campus:', m.detalle);
-            setEstado(m.tipo === 'listo' ? 'listo' : 'error');
+            if (m.tipo === 'sede') elegirRef.current?.(m.id);
+      else setEstado(m.tipo === 'listo' ? 'listo' : 'error');
     };
     window.addEventListener('message', oir);
     return () => window.removeEventListener('message', oir);
