@@ -51,6 +51,17 @@ Solo se anota lo que se ejecutó. Cada spec enlaza aquí desde su tabla criterio
 
 El mapa en el navegador no cargaba con `srcdoc` (el iframe quedaba aislado y MapLibre no arrancaba). Se cambió a un blob del mismo origen.
 
+### Sedes en el mapa (15 de diciembre)
+
+| Comprobado | Resultado |
+| --- | --- |
+| `npm test` | 22 de 22 (nueva: «E9: las coordenadas de una sede deben estar en el campus») |
+| Reglas publicadas, `npm run cargar-muestras` y `npm run test:produccion` | 5 sedes escritas; 10 de 10 |
+| Cinco sedes numeradas sobre su edificio | [10](capturas/10-mapa.jpg) |
+| Tocar un marcador elige la sede; llegar con `?sede=` viaja hasta ella | [10b](capturas/10b-mapa-sede.jpg) |
+
+Fuente de las coordenadas: edificios con nombre en OpenStreetMap (Miguel de Santiago, Da Vinci, Casa Blanca, Darwin) y el punto «Teatro Calderón de la Barca», cotejados con el plano oficial del campus y Google Maps que envió el equipo.
+
 ### No comprobado en el proyecto final
 
 - Panel de administración en la interfaz contra Firebase real (sí en demostración y en emuladores, y las escrituras con `cargar-muestras`).
