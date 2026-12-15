@@ -80,7 +80,7 @@ export const formularios: Record<NombreColeccion, { titulo: string; singular: st
     ],
   },
   aliados: {
-    titulo: 'Auspiciantes y mentores',
+    titulo: 'Aliados: mentores, jueces y auspiciantes',
     singular: 'ficha',
     campos: [
       { nombre: 'tipo', etiqueta: 'Tipo', tipo: 'opciones', obligatorio: true, opciones: opciones(etiquetaTipo) },
@@ -89,7 +89,8 @@ export const formularios: Record<NombreColeccion, { titulo: string; singular: st
       { nombre: 'especialidad', etiqueta: 'Especialidad (obligatoria en mentores)', tipo: 'texto' },
       { nombre: 'organizacion', etiqueta: 'Organización o rubro (opcional)', tipo: 'texto' },
       { nombre: 'sitioUrl', etiqueta: 'Sitio web (opcional)', tipo: 'enlace', ayuda: 'Debe empezar con https://' },
-      { nombre: 'logoUrl', etiqueta: 'Enlace del logo (opcional)', tipo: 'enlace', ayuda: 'Debe empezar con https://' },
+      { nombre: 'fotoUrl', etiqueta: 'Enlace de la foto (mentores y jueces, opcional)', tipo: 'enlace', ayuda: 'Debe empezar con https://. Solo con autorización de la persona.' },
+      { nombre: 'logoUrl', etiqueta: 'Enlace del logo (auspiciantes, opcional)', tipo: 'enlace', ayuda: 'Debe empezar con https://' },
       { nombre: 'contactoAutorizado', etiqueta: 'La persona autoriza publicar su contacto', tipo: 'interruptor' },
       { nombre: 'contacto', etiqueta: 'Contacto (solo con autorización)', tipo: 'texto' },
       muestra,

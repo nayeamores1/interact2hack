@@ -87,6 +87,14 @@ test('E8: el sitio web de una ficha debe ser https', () => {
   assert.equal(r.item.organizacion, 'Cafetería');
 });
 
+test('E11: la foto de una ficha debe ser https', () => {
+  const base = { ...valoresIniciales('aliados'), tipo: 'juez', nombre: 'J', descripcion: 'd' };
+  assert.equal(validarContenido('aliados', { ...base, fotoUrl: 'http://x.com/a.png' }).valido, false);
+  const r = validarContenido('aliados', { ...base, fotoUrl: 'https://example.com/a.png' });
+  assert.equal(r.valido, true);
+  assert.equal(r.item.fotoUrl, 'https://example.com/a.png');
+});
+
 test('E9: las coordenadas de una sede deben estar en el campus', () => {
   const base = { ...valoresIniciales('sedes'), numero: '1', nombre: 'S', descripcion: 'd' };
   const bien = validarContenido('sedes', { ...base, lat: '-0.19641', lng: '−78.435337' });

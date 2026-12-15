@@ -63,7 +63,10 @@ export interface Aliado {
   organizacion?: string;
   /** Sitio web, https (E8). */
   sitioUrl?: string;
+  /** Logo de un auspiciante, https. */
   logoUrl?: string;
+  /** Foto de un mentor o juez, https y con su autorización (E11, A8). */
+  fotoUrl?: string;
   contacto?: string;
   contactoAutorizado: boolean;
   muestra: boolean;

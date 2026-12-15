@@ -95,6 +95,12 @@ test('E8: una ficha guarda organización y sitio web https', async () => {
   await assertFails(setDoc(doc(como('jefa'), 'aliados/e8'), { ...ficha, sitioUrl: 'http://example.com' }));
 });
 
+test('E11: una ficha guarda la foto https', async () => {
+  const ficha = sinId(contenidoDeMuestra.aliados[1]);
+  await assertSucceeds(setDoc(doc(como('jefa'), 'aliados/e11'), ficha));
+  await assertFails(setDoc(doc(como('jefa'), 'aliados/e11'), { ...ficha, fotoUrl: 'http://example.com/a.png' }));
+});
+
 test('D11: la imagen de un anuncio es un solo enlace https', async () => {
   const anuncio = sinId(contenidoDeMuestra.anuncios[0]);
   await assertFails(setDoc(doc(como('jefa'), 'anuncios/n'), { ...anuncio, imagenUrl: 'http://x' }));

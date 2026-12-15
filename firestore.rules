@@ -125,14 +125,14 @@ service cloud.firestore {
 
     // D9 y D10: el contacto solo se guarda si está autorizado.
     function aliadoValido(d) {
-      return d.keys().hasOnly(['tipo', 'nombre', 'descripcion', 'especialidad', 'organizacion', 'sitioUrl', 'logoUrl', 'contacto', 'contactoAutorizado', 'muestra'])
+      return d.keys().hasOnly(['tipo', 'nombre', 'descripcion', 'especialidad', 'organizacion', 'sitioUrl', 'logoUrl', 'fotoUrl', 'contacto', 'contactoAutorizado', 'muestra'])
         && d.keys().hasAll(['tipo', 'nombre', 'descripcion', 'contactoAutorizado', 'muestra'])
         && d.tipo in ['auspiciante', 'mentor', 'juez']
         && texto(d.nombre, 120) && texto(d.descripcion, 2000)
         && textoOpcional(d, 'especialidad', 120) && textoOpcional(d, 'organizacion', 120)
         && enlaceOpcional(d, 'sitioUrl')
         && (d.tipo != 'mentor' || 'especialidad' in d)
-        && enlaceOpcional(d, 'logoUrl')
+        && enlaceOpcional(d, 'logoUrl') && enlaceOpcional(d, 'fotoUrl')
         && d.contactoAutorizado is bool && d.muestra is bool
         && (!('contacto' in d) || (d.contactoAutorizado == true && texto(d.contacto, 120)));
     }
