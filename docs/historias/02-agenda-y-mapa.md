@@ -33,6 +33,11 @@ Spec: [02 · Agenda y mapa](../specs/02-agenda-y-mapa.md).
 - **Decisión:** E9, D8. **Nivel:** 2.
 - **Estado:** hecha. Las sedes se marcan cuando el equipo confirme su ubicación (A1, A9).
 
+### HU-35 · Encontrar cada sede en el mapa
+- **Como** cuenta general, **quiero** ver cada sede marcada sobre su edificio en el mapa 3D, **para** llegar sin perderme.
+- **Decisión:** E9, D8, S2. **Nivel:** 1.
+- **Estado:** hecha. Ubicación tomada del plano oficial del campus y de OpenStreetMap.
+
 ### HU-31 · Moverme por la app con íconos
 - **Como** cuenta general, **quiero** un ícono en cada pestaña de la barra, **para** reconocer cada sección de un vistazo.
 - **Decisión:** E7. **Nivel:** 2.

@@ -21,7 +21,7 @@ Interact2Hack es la guía móvil del evento. Sirve a quien participa y a quien s
 | --- | --- | --- |
 | Fechas | 19, 20 y 21 de febrero de 2027 | Anunciadas en la presentación oficial. Falta ratificar (P18) |
 | Lugar | Campus Cumbayá, USFQ | Anunciado (P18) |
-| Sedes | Casa Blanca, Salón Azul y Calderón de la Barca (Edificio Da Vinci) | Falta validar con plano (P07) |
+| Sedes | Edificio Miguel de Santiago, Teatro Calderón de la Barca, Edificio Da Vinci, Casa Blanca y Salón Azul (Edificio Darwin) | Ubicadas por el equipo con el plano oficial del campus y OpenStreetMap (15 de diciembre de 2026). Falta que logística confirme cuáles se usan (P07) |
 | Horarios y duración | Sin confirmar | A1 |
 | Aforo | Se mencionó 300 | No es aforo confirmado (P18) |
 | Conectividad | Sin diagnóstico | A2 |
@@ -104,7 +104,7 @@ No la pidió el cliente. El equipo autorizó programarla el 3 de diciembre de 20
 | --- | --- |
 | E7 | La barra de navegación lleva un ícono por pestaña, con el estilo de DESIGN.md (trazo recto, lima cuando está activa) |
 | E8 | Mentores y jueces, y auspiciantes, van en secciones separadas. Cada ficha abre su detalle: especialidad u organización, descripción, sitio web y contacto solo si está autorizado (D10). Mientras no lleguen las fichas oficiales, se usan fichas ficticias rotuladas «Muestra» |
-| E9 | El mapa muestra el campus real de la USFQ en Cumbayá, en 3D (MapLibre con datos de OpenStreetMap). Se puede girar, inclinar, acercar y volver al centro. No pide la ubicación del teléfono (D8). Las sedes se marcan cuando el equipo confirme dónde está cada una (A1, A9) |
+| E9 | El mapa muestra el campus real de la USFQ en Cumbayá, en 3D (MapLibre con datos de OpenStreetMap). Se puede girar, inclinar, acercar y volver al centro. No pide la ubicación del teléfono (D8). Cada sede se marca con su número sobre su edificio; tocarla la elige en la lista y elegirla en la lista lleva el mapa hasta ella |
 
 ## 8. Requisitos no funcionales
 
@@ -172,4 +172,5 @@ La lista con prioridad y responsable está en [preguntas.md](../preguntas.md).
 | 2026-12-14 | Final | Historias HU-01 a HU-29 y tablas criterio → verificación en cada spec | docs/historias, docs/specs |
 | 2026-12-14 | Final | Brief y brand board unidos en un solo archivo | docs/diseno |
 | 2026-12-14 | Final | Google (D3) queda pendiente en Expo Go: nuevo punto abierto A13 | D3, HU-06 |
+| 2026-12-15 | Final | Sedes marcadas en el mapa 3D: Miguel de Santiago, Teatro Calderón de la Barca, Da Vinci, Casa Blanca y Salón Azul (Darwin). Se corrige el dato anterior: Calderón de la Barca es un teatro junto al Hall Principal, no el Edificio Da Vinci | §2, E9, spec 02, HU-35 |
 | 2026-12-14 | Final | Íconos en la barra (E7); mentores y auspiciantes separados, con ficha de detalle y fichas ficticias (E8); mapa 3D del campus USFQ (E9) | DESIGN.md, specs 02 y 04, HU-30 a HU-34 |

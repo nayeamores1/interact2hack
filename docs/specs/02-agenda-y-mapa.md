@@ -1,12 +1,12 @@
 # Spec 02 · Agenda y mapa
 
-Historias: HU-07 a HU-11, HU-30 y HU-31 ([EP2](../historias/02-agenda-y-mapa.md)).
+Historias: HU-07 a HU-11, HU-30, HU-31 y HU-35 ([EP2](../historias/02-agenda-y-mapa.md)).
 
 Reglas: D5, D8. Supuestos: S2, S6. Propuestas: E7, E9.
 
 ## Datos
 - Actividad: título, descripción, fecha (AAAA-MM-DD), inicio (HH:MM), fin opcional, sede, muestra.
-- Sede: número, nombre, descripción, validada.
+- Sede: número, nombre, descripción, validada, latitud y longitud (opcionales, dentro del campus).
 
 ## Comportamiento
 - La agenda agrupa por día y ordena por hora de inicio.
@@ -18,7 +18,16 @@ Reglas: D5, D8. Supuestos: S2, S6. Propuestas: E7, E9.
 - El mapa muestra el campus USFQ Cumbayá (centro −0.19689, −78.43592) en 3D: edificios de OpenStreetMap extruidos, inclinación de 60°, con MapLibre dentro de un WebView (en web, un iframe).
 - Se puede arrastrar, girar, inclinar y acercar. «Vista 3D / Vista 2D» cambia la inclinación y «Centrar campus» vuelve al encuadre inicial.
 - Sin conexión, el mapa avisa y ofrece «Reintentar». La lista de sedes sigue debajo.
-- Las sedes no tienen posición todavía: la lista dice «Ubicación en el mapa por marcar» hasta que el equipo la confirme (A1, A9).
+- Cada sede con coordenadas aparece en el mapa como un bloque con su número. Tocarlo elige la sede en la lista; elegir una sede en la lista (o llegar desde «Ver en el mapa») lleva el mapa hasta ella y la resalta en lima. Una sede sin coordenadas dice «Ubicación en el mapa por marcar».
+- Sedes de muestra, ubicadas con el plano oficial del campus y OpenStreetMap:
+
+| # | Sede | Edificio | Latitud | Longitud |
+| --- | --- | --- | --- | --- |
+| 1 | Miguel de Santiago | Primer edificio a la derecha de la entrada principal (Diego de Robles) | −0.197226 | −78.436553 |
+| 2 | Teatro Calderón de la Barca | Junto al Hall Principal, esquina Diego de Robles y Av. Pampite | −0.195994 | −78.436075 |
+| 3 | Da Vinci | Sobre Av. Pampite | −0.195960 | −78.435207 |
+| 4 | Casa Blanca | Junto al Teatro Casa Blanca | −0.196702 | −78.435275 |
+| 5 | Salón Azul | Edificio Darwin | −0.196410 | −78.435337 |
 - No pide ubicación (D8). Dice que no es un plano oficial del evento.
 - La barra de navegación lleva un ícono por pestaña (E7): Agenda, Retos, Mapa y Más, en trazo recto, lima cuando está activa.
 
@@ -40,6 +49,9 @@ Leyenda: **Auto** = `npm test` · **Reglas** = `npm run test:reglas` (emuladores
 | 10 | El mapa abre centrado en la USFQ, en 3D, con los edificios del campus | HU-30 | Manual web 14-dic contra Firebase ([captura](../capturas/10-mapa.jpg)): contorno del campus en lima y edificios extruidos | ✓ |
 | 11 | Se puede girar, inclinar y acercar; «Centrar campus» y «Vista 2D/3D» funcionan | HU-30 | Manual web 14-dic: «Vista 2D» aplana y el botón pasa a «Vista 3D». Arrastre y giro los da MapLibre | ✓ (falta probar en Expo Go) |
 | 12 | El mapa no pide la ubicación del teléfono | HU-30 | Revisión de código: sin geolocalización en el HTML del mapa ni permisos en `app.json` | ✓ |
+| 14 | Las cinco sedes aparecen sobre su edificio con su número | HU-35 | Manual web, comparado con el plano oficial y Google Maps | Pendiente |
+| 15 | Tocar una sede en el mapa la elige en la lista, y elegirla en la lista mueve el mapa | HU-35 | Manual web | Pendiente |
+| 16 | Una coordenada fuera del campus no se guarda | HU-35 | Auto › «E9: las coordenadas de una sede deben estar en el campus»; Reglas › «E9: …» | Pendiente |
 | 13 | Cada pestaña tiene su ícono y el activo se ve en lima | HU-31 | Manual web 14-dic ([captura](../capturas/11-mas.jpg)) | ✓ |
 
 Detalle de cada recorrido: [verificacion.md](../verificacion.md).
