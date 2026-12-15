@@ -53,12 +53,12 @@ Leyenda: **Auto** = `npm test` · **Reglas** = `npm run test:reglas` (emuladores
 | 10 | El mapa abre centrado en la USFQ, en 3D, con los edificios del campus | HU-30 | Manual web 14-dic contra Firebase ([captura](../capturas/10-mapa.jpg)): contorno del campus en lima y edificios extruidos | ✓ |
 | 11 | Se puede girar, inclinar y acercar; «Centrar campus» y «Vista 2D/3D» funcionan | HU-30 | Manual web 14-dic: «Vista 2D» aplana y el botón pasa a «Vista 3D». Arrastre y giro los da MapLibre | ✓ (falta probar en Expo Go) |
 | 12 | La ubicación no se guarda ni se envía | HU-36 | Revisión de código: no se escribe en Firestore ni en AsyncStorage; solo se usa para la ruta | ✓ |
-| 14 | Las cinco sedes aparecen sobre su edificio con su número | HU-35 | Manual web 15-dic contra Firebase ([captura](../capturas/10-mapa.jpg)). Coordenadas de los edificios con nombre en OpenStreetMap, cotejadas con el plano oficial y Google Maps | ✓ |
-| 15 | Tocar una sede en el mapa la elige en la lista, y elegirla en la lista mueve el mapa | HU-35 | Manual web 15-dic: tocar el 4 eligió «Casa Blanca»; `/mapa?sede=salon-azul` viajó al Salón Azul ([captura](../capturas/10b-mapa-sede.jpg)) | ✓ |
+| 14 | Las cinco sedes aparecen sobre su edificio con su número | HU-35 | Manual web 14-dic contra Firebase ([captura](../capturas/10-mapa.jpg)). Coordenadas de los edificios con nombre en OpenStreetMap, cotejadas con el plano oficial y Google Maps | ✓ |
+| 15 | Tocar una sede en el mapa la elige en la lista, y elegirla en la lista mueve el mapa | HU-35 | Manual web 14-dic: tocar el 4 eligió «Casa Blanca»; `/mapa?sede=salon-azul` viajó al Salón Azul ([captura](../capturas/10b-mapa-sede.jpg)) | ✓ |
 | 16 | Una coordenada fuera del campus no se guarda | HU-35 | Auto › «E9: las coordenadas de una sede deben estar en el campus»; Reglas › «E9: …» (escrita; sin Java no se corrió). Reglas publicadas y 5 sedes escritas en el proyecto real | ✓ |
-| 17 | «Cómo llegar» muestra tu punto, la ruta a pie, la distancia y el tiempo | HU-36 | Auto › «E10: distancia y tiempo a pie»; Manual web 15-dic con ubicación simulada en el campus: «A 770 m · unos 10 min a pie» y ruta en lima ([captura](../capturas/10c-mapa-guia.jpg)) | ✓ (falta en el teléfono) |
-| 18 | Sin permiso o lejos del campus se ofrece Google Maps | HU-36 | Auto › «E10: lejos del campus se ofrece Google Maps»; Manual web 15-dic con ubicación simulada en Quito ([captura](../capturas/10d-mapa-lejos.jpg)) | ✓ |
-| 19 | Descripciones internas y sin etiquetas «Por confirmar» ni aviso | HU-35 | Manual web 15-dic ([captura](../capturas/10-mapa.jpg)) | ✓ |
+| 17 | «Cómo llegar» muestra tu punto, la ruta a pie, la distancia y el tiempo | HU-36 | Auto › «E10: distancia y tiempo a pie»; Manual web 14-dic con ubicación simulada en el campus: «A 770 m · unos 10 min a pie» y ruta en lima ([captura](../capturas/10c-mapa-guia.jpg)) | ✓ (falta en el teléfono) |
+| 18 | Sin permiso o lejos del campus se ofrece Google Maps | HU-36 | Auto › «E10: lejos del campus se ofrece Google Maps»; Manual web 14-dic con ubicación simulada en Quito ([captura](../capturas/10d-mapa-lejos.jpg)) | ✓ |
+| 19 | Descripciones internas y sin etiquetas «Por confirmar» ni aviso | HU-35 | Manual web 14-dic ([captura](../capturas/10-mapa.jpg)) | ✓ |
 | 13 | Cada pestaña tiene su ícono y el activo se ve en lima | HU-31 | Manual web 14-dic ([captura](../capturas/11-mas.jpg)) | ✓ |
 
 Detalle de cada recorrido: [verificacion.md](../verificacion.md).

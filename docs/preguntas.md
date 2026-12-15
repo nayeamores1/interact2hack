@@ -25,7 +25,7 @@ Para llevar a clase. Ordenadas por cuánto bloquean la app.
 
 | Pregunta | Respuesta | PRD |
 | --- | --- | --- |
-| ¿Aceptan «Mi ruta» como parte de la entrega? | Sí, la aprobó el docente (15 de diciembre de 2026) | A12 |
+| ¿Aceptan «Mi ruta» como parte de la entrega? | Sí, la aprobó el docente (registrado el 14 de diciembre de 2026) | A12 |
 
 ## Prioridad baja
 

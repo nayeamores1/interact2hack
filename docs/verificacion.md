@@ -51,7 +51,7 @@ Solo se anota lo que se ejecutó. Cada spec enlaza aquí desde su tabla criterio
 
 El mapa en el navegador no cargaba con `srcdoc` (el iframe quedaba aislado y MapLibre no arrancaba). Se cambió a un blob del mismo origen.
 
-### Sedes en el mapa (15 de diciembre)
+### Sedes en el mapa (14 de diciembre)
 
 | Comprobado | Resultado |
 | --- | --- |
@@ -62,7 +62,7 @@ El mapa en el navegador no cargaba con `srcdoc` (el iframe quedaba aislado y Map
 
 Fuente de las coordenadas: edificios con nombre en OpenStreetMap (Miguel de Santiago, Da Vinci, Casa Blanca, Darwin) y el punto «Teatro Calderón de la Barca», cotejados con el plano oficial del campus y Google Maps que envió el equipo.
 
-### Cómo llegar (15 de diciembre)
+### Cómo llegar (14 de diciembre)
 
 | Comprobado | Resultado |
 | --- | --- |
