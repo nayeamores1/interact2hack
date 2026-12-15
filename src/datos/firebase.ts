@@ -1,5 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { initializeApp } from 'firebase/app';
+import { getApps, initializeApp, type FirebaseApp } from 'firebase/app';
 import * as FirebaseAuth from 'firebase/auth';
 import {
   addDoc,
@@ -26,14 +26,21 @@ import type { Perfil } from './tipos.ts';
 import { sinVacios } from '../logica/validacion.ts';
 import { mensajeDeError } from '../logica/errores.ts';
 
+/** initializeAuth falla con «auth/already-initialized» si ya corrió: entonces se usa la sesión existente. */
+function iniciarAuth(app: FirebaseApp, persistencia: (s: typeof AsyncStorage) => FirebaseAuth.Persistence) {
+  try {
+    return FirebaseAuth.initializeAuth(app, { persistence: persistencia(AsyncStorage) });
+  } catch {
+    return FirebaseAuth.getAuth(app);
+  }
+}
+
 export function crearRepositorioFirebase(): Repositorio {
-  const app = initializeApp(configuracionFirebase);
+  // Al recargar en Expo Go el módulo se vuelve a evaluar: se reutiliza la app y la sesión ya creadas.
+  const app = getApps()[0] ?? initializeApp(configuracionFirebase);
   // `getReactNativePersistence` solo existe en la compilación de React Native.
   const persistencia = (FirebaseAuth as Record<string, any>).getReactNativePersistence;
-  const auth =
-    Platform.OS === 'web' || !persistencia
-      ? FirebaseAuth.getAuth(app)
-      : FirebaseAuth.initializeAuth(app, { persistence: persistencia(AsyncStorage) });
+  const auth = Platform.OS === 'web' || !persistencia ? FirebaseAuth.getAuth(app) : iniciarAuth(app, persistencia);
   const db = getFirestore(app);
   if (equipoEmuladores) {
     FirebaseAuth.connectAuthEmulator(auth, `http://${equipoEmuladores}:9099`, { disableWarnings: true });
