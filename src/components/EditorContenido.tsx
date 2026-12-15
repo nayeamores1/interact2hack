@@ -84,7 +84,7 @@ export function EditorContenido({ coleccion, item, alCerrar }: Props) {
         error={errores[c.nombre]}
         ayuda={c.ayuda}
         multiline={c.tipo === 'multilinea'}
-        keyboardType={c.tipo === 'numero' ? 'number-pad' : c.tipo === 'enlace' ? 'url' : 'default'}
+        keyboardType={c.tipo === 'numero' ? 'number-pad' : c.tipo === 'latitud' || c.tipo === 'longitud' ? 'numbers-and-punctuation' : c.tipo === 'enlace' ? 'url' : 'default'}
         autoCapitalize={c.tipo === 'enlace' ? 'none' : 'sentences'}
       />
     );

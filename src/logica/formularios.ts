@@ -2,7 +2,10 @@
 import type { Contenidos, NombreColeccion } from '../datos/tipos.ts';
 import { sinVacios } from './validacion.ts';
 
-export type TipoCampo = 'texto' | 'multilinea' | 'opciones' | 'sede' | 'interruptor' | 'numero' | 'fecha' | 'hora' | 'enlace';
+export type TipoCampo = 'texto' | 'multilinea' | 'opciones' | 'sede' | 'interruptor' | 'numero' | 'fecha' | 'hora' | 'enlace' | 'latitud' | 'longitud';
+
+/** E9: zona del campus USFQ Cumbayá donde se aceptan las sedes (igual que en firestore.rules). */
+export const limitesCampus = { lat: [-0.2, -0.194], lng: [-78.44, -78.432] } as const;
 
 export interface Campo {
   nombre: string;
@@ -62,6 +65,8 @@ export const formularios: Record<NombreColeccion, { titulo: string; singular: st
       { nombre: 'nombre', etiqueta: 'Nombre', tipo: 'texto', obligatorio: true },
       { nombre: 'descripcion', etiqueta: 'Cómo reconocerla', tipo: 'multilinea', obligatorio: true },
       { nombre: 'validada', etiqueta: 'Validada por logística', tipo: 'interruptor' },
+      { nombre: 'lat', etiqueta: 'Latitud en el mapa (opcional)', tipo: 'latitud', ayuda: 'Por ejemplo −0.196410. Búscala en OpenStreetMap o Google Maps.' },
+      { nombre: 'lng', etiqueta: 'Longitud en el mapa (opcional)', tipo: 'longitud', ayuda: 'Por ejemplo −78.435337.' },
     ],
   },
   anuncios: {
@@ -129,10 +134,15 @@ export function validarContenido<C extends NombreColeccion>(coleccion: C, valore
     if (c.tipo === 'hora' && !/^([01]\d|2[0-3]):[0-5]\d$/.test(v)) errores[c.nombre] = 'Usa la hora como 09:30.';
     if (c.tipo === 'enlace' && !/^https:\/\/\S+$/.test(v)) errores[c.nombre] = 'El enlace debe empezar con https://';
     if (c.tipo === 'numero' && !/^[1-9]\d?$/.test(v)) errores[c.nombre] = 'Usa un número del 1 al 99.';
+    if (c.tipo === 'latitud' || c.tipo === 'longitud') {
+      const [min, max] = limitesCampus[c.tipo === 'latitud' ? 'lat' : 'lng'];
+      const n = Number(v.replace('−', '-'));
+      if (!/^[-−]?\d+(\.\d+)?$/.test(v) || !(n > min && n < max)) errores[c.nombre] = 'Usa una coordenada dentro del campus USFQ.';
+    }
     if (c.opciones && !c.opciones.some((o) => o.valor === v)) errores[c.nombre] = 'Elige una opción.';
     const limite = c.tipo === 'multilinea' ? 2000 : c.tipo === 'enlace' ? 500 : 120;
     if (v.length > limite) errores[c.nombre] = `Usa ${limite} caracteres o menos.`;
-    item[c.nombre] = c.tipo === 'numero' ? Number(v) : v;
+    item[c.nombre] = c.tipo === 'numero' || c.tipo === 'latitud' || c.tipo === 'longitud' ? Number(v.replace('−', '-')) : v;
   }
 
   if (coleccion === 'agenda' && item.fin && item.fin === item.inicio) errores.fin = 'El fin no puede ser igual al inicio.';

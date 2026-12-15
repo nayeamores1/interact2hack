@@ -2,18 +2,21 @@
 import type { Contenidos, NombreColeccion } from './tipos.ts';
 
 export const contenidoDeMuestra: { [C in NombreColeccion]: Contenidos[C][] } = {
+  // E9: ubicadas con el plano oficial del campus y OpenStreetMap. Falta que logística confirme cuáles se usan.
   sedes: [
-    { id: 'casa-blanca', numero: 1, nombre: 'Casa Blanca', descripcion: 'Sede mencionada por el cliente. Ubicación exacta por confirmar.', validada: false },
-    { id: 'salon-azul', numero: 2, nombre: 'Salón Azul', descripcion: 'Sede mencionada por el cliente. Ubicación exacta por confirmar.', validada: false },
-    { id: 'calderon', numero: 3, nombre: 'Calderón de la Barca', descripcion: 'Sede mencionada por el cliente. Ubicación exacta por confirmar.', validada: false },
+    { id: 'miguel-de-santiago', numero: 1, nombre: 'Miguel de Santiago', descripcion: 'Primer edificio a la derecha de la entrada principal, sobre Diego de Robles. Edificio de vidrio de varios pisos.', validada: false, lat: -0.197226, lng: -78.436553 },
+    { id: 'calderon', numero: 2, nombre: 'Teatro Calderón de la Barca', descripcion: 'Junto al Hall Principal, en la esquina de Diego de Robles y Av. Pampite.', validada: false, lat: -0.195994, lng: -78.436075 },
+    { id: 'da-vinci', numero: 3, nombre: 'Da Vinci', descripcion: 'Edificio sobre Av. Pampite, con la Plaza Interna.', validada: false, lat: -0.19596, lng: -78.435207 },
+    { id: 'casa-blanca', numero: 4, nombre: 'Casa Blanca', descripcion: 'Junto al Teatro Casa Blanca, cerca de Casa Tomate.', validada: false, lat: -0.196702, lng: -78.435275 },
+    { id: 'salon-azul', numero: 5, nombre: 'Salón Azul', descripcion: 'Dentro del Edificio Darwin, frente a la Plaza Maxwell.', validada: false, lat: -0.19641, lng: -78.435337 },
   ],
   agenda: [
     { id: 'a1', titulo: 'Bienvenida', fecha: '2027-02-19', inicio: '09:00', fin: '10:00', sede: 'calderon', descripcion: 'Actividad de muestra.', muestra: true },
     { id: 'a2', titulo: 'Presentación de retos', fecha: '2027-02-19', inicio: '10:00', fin: '11:00', sede: 'calderon', muestra: true },
     { id: 'a7', titulo: 'Taller de interacción', fecha: '2027-02-19', inicio: '10:30', fin: '11:30', sede: 'casa-blanca', descripcion: 'Muestra que se cruza con la presentación.', muestra: true },
     { id: 'a3', titulo: 'Mentorías', fecha: '2027-02-19', inicio: '15:00', sede: 'salon-azul', descripcion: 'Muestra sin hora de fin.', muestra: true },
-    { id: 'a4', titulo: 'Taller de prototipado', fecha: '2027-02-20', inicio: '10:30', fin: '12:00', sede: 'casa-blanca', muestra: true },
-    { id: 'a5', titulo: 'Noche de creación', fecha: '2027-02-20', inicio: '21:00', fin: '23:30', sede: 'salon-azul', muestra: true },
+    { id: 'a4', titulo: 'Taller de prototipado', fecha: '2027-02-20', inicio: '10:30', fin: '12:00', sede: 'miguel-de-santiago', muestra: true },
+    { id: 'a5', titulo: 'Noche de creación', fecha: '2027-02-20', inicio: '21:00', fin: '23:30', sede: 'da-vinci', muestra: true },
     { id: 'a6', titulo: 'Cierre', fecha: '2027-02-21', inicio: '16:00', fin: '18:00', sede: 'calderon', muestra: true },
   ],
   retos: [

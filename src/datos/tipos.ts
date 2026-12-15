@@ -39,6 +39,9 @@ export interface Sede {
   nombre: string;
   descripcion: string;
   validada: boolean;
+  /** Posición en el mapa 3D (E9). Deben estar dentro del campus. */
+  lat?: number;
+  lng?: number;
 }
 
 export interface Anuncio {

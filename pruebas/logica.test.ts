@@ -87,6 +87,15 @@ test('E8: el sitio web de una ficha debe ser https', () => {
   assert.equal(r.item.organizacion, 'Cafetería');
 });
 
+test('E9: las coordenadas de una sede deben estar en el campus', () => {
+  const base = { ...valoresIniciales('sedes'), numero: '1', nombre: 'S', descripcion: 'd' };
+  const bien = validarContenido('sedes', { ...base, lat: '-0.19641', lng: '−78.435337' });
+  assert.deepEqual(bien.errores, {});
+  assert.equal(bien.item.lng, -78.435337);
+  assert.equal(validarContenido('sedes', { ...base, lat: '40.4', lng: '-3.7' }).valido, false);
+  assert.equal(validarContenido('sedes', { ...base, lat: 'norte' }).valido, false);
+});
+
 test('el contenido de muestra pasa la misma validación que el del administrador', () => {
   for (const [coleccion, lista] of Object.entries(contenidoDeMuestra)) {
     for (const item of lista) {

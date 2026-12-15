@@ -95,10 +95,13 @@ service cloud.firestore {
     }
 
     function sedeValida(d) {
-      return d.keys().hasOnly(['numero', 'nombre', 'descripcion', 'validada'])
+      return d.keys().hasOnly(['numero', 'nombre', 'descripcion', 'validada', 'lat', 'lng'])
         && d.keys().hasAll(['numero', 'nombre', 'descripcion', 'validada'])
         && d.numero is int && d.numero > 0 && d.numero < 100
-        && texto(d.nombre, 120) && texto(d.descripcion, 2000) && d.validada is bool;
+        && texto(d.nombre, 120) && texto(d.descripcion, 2000) && d.validada is bool
+        // E9: la posición en el mapa, si existe, está dentro del campus USFQ Cumbayá.
+        && (!('lat' in d) || (d.lat is number && d.lat > -0.2 && d.lat < -0.194))
+        && (!('lng' in d) || (d.lng is number && d.lng > -78.44 && d.lng < -78.432));
     }
     match /sedes/{id} {
       allow read: if conSesion();
