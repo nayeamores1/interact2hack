@@ -42,9 +42,9 @@ Sin `.env`, la app arranca en **modo demostración**: los datos se guardan en el
 | 1 · Agenda | Barra | Hecha, en vivo desde Firestore |
 | 2 · Mi ruta | Dentro de Agenda | Hecha (propuesta del equipo, E1–E6) |
 | 3 · Retos y detalle | Barra | Hecha |
-| 4 · Mapa | Barra | Hecha como esquema de sedes |
+| 4 · Mapa | Barra | Campus USFQ en 3D (MapLibre + OpenStreetMap). Las sedes se marcan cuando se confirme su ubicación |
 | 5 · Anuncios | Más | Hecha |
-| 6 · Aliados y mentores | Más | Hecha |
+| 6 · Mentores y jueces, y Auspiciantes | Más (dos secciones) | Hecha, con fichas ficticias y detalle de cada ficha |
 | 7 · Perfil | Más | Hecha |
 | 8 · Privacidad | Más y pantalla de ingreso | Hecha como borrador |
 | Administración y total de cuentas | Más (solo administrador) | Hecha |
@@ -56,7 +56,7 @@ Todas las pantallas están en [docs/capturas/](docs/capturas/). Las pruebas y lo
 ## Qué falta
 
 - **Ingreso con Google (D3):** Expo Go no lo admite; necesita una compilación propia (PRD A13). El botón aparece deshabilitado con «Pendiente».
-- **Plano oficial** y posición real de las sedes (A1, A9).
+- **Marcar las sedes** (Casa Blanca, Salón Azul, Calderón de la Barca) en el mapa 3D cuando el equipo confirme su ubicación (A1, A9).
 - **Contenido oficial:** agenda, retos, auspiciantes, mentores y jueces (A4, A7, A8).
 - **Política de privacidad aprobada** por la universidad (A6).
 - **Confirmación del docente** sobre Mi ruta (A12).
@@ -75,7 +75,7 @@ Todas las pantallas están en [docs/capturas/](docs/capturas/). Las pruebas y lo
 | Comando | Qué prueba |
 | --- | --- |
 | `npm run tipos` | TypeScript |
-| `npm test` | Lógica y contraste de colores (20) |
+| `npm test` | Lógica y contraste de colores (21) |
 | `npm run test:produccion` | Reglas en el proyecto real (10). Necesita `.env` |
 | `npm run test:reglas` | Reglas en emuladores (13). Necesita Java y Firebase CLI |
 

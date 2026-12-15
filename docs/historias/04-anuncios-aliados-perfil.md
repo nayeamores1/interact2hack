@@ -10,7 +10,7 @@ Spec: [04 · Anuncios, aliados y perfil](../specs/04-anuncios-aliados-perfil.md)
 ### HU-16 · Conocer a auspiciantes, mentores y jueces
 - **Como** cuenta general, **quiero** ver las fichas agrupadas y la especialidad de cada mentor, **para** saber a quién acudir.
 - **Decisión:** D9, S10. **Nivel:** 2.
-- **Estado:** hecha con fichas de muestra (A7, A8). [Captura](../capturas/13-aliados.jpg).
+- **Estado:** hecha con fichas de muestra (A7, A8). [Captura](../capturas/13-mentores.jpg).
 
 ### HU-17 · Proteger el contacto de los aliados
 - **Como** mentor, **quiero** que mi contacto solo aparezca si lo autoricé, **para** cuidar mis datos.

@@ -37,6 +37,20 @@ Solo se anota lo que se ejecutó. Cada spec enlaza aquí desde su tabla criterio
 | Administrador: total de cuentas, crear anuncio urgente, editar actividad, borrar con confirmación | [17](capturas/17-admin.jpg), [18b](capturas/18b-admin-editar.jpg), [18](capturas/18-admin-borrar.jpg) |
 | Borrar todos los anuncios: estado vacío con Nooby; «Cargar contenido de muestra» los restaura | [19](capturas/19-estado-vacio.jpg) |
 
+### Cambios del 14 de diciembre (E7–E9)
+
+| Comprobado | Resultado |
+| --- | --- |
+| `npm test` | 21 de 21 (nueva: «E8: el sitio web de una ficha debe ser https») |
+| `npm run test:produccion` tras publicar las reglas nuevas | 10 de 10 |
+| `npm run cargar-muestras` con la cuenta administradora | 13 fichas ficticias escritas: las reglas nuevas aceptan organización y sitio web |
+| Íconos en la barra, activo en lima | [11](capturas/11-mas.jpg) |
+| Mapa 3D del campus, «Vista 2D/3D» | [10](capturas/10-mapa.jpg) |
+| Mentores y jueces, Auspiciantes y el detalle de cada ficha | [13](capturas/13-mentores.jpg), [13b](capturas/13b-ficha-mentor.jpg), [13c](capturas/13c-auspiciantes.jpg), [13d](capturas/13d-ficha-auspiciante.jpg) |
+| Error `auth/already-initialized` al recargar en Expo Go (Android) | Corregido: se reutilizan la app y la sesión de Firebase |
+
+El mapa en el navegador no cargaba con `srcdoc` (el iframe quedaba aislado y MapLibre no arrancaba). Se cambió a un blob del mismo origen.
+
 ### No comprobado en el proyecto final
 
 - Panel de administración en la interfaz contra Firebase real (sí en demostración y en emuladores, y las escrituras con `cargar-muestras`).

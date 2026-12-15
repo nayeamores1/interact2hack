@@ -32,14 +32,14 @@ Leyenda: **Auto** = `npm test` · **Reglas** = `npm run test:reglas` (emuladores
 | 2 | Una actividad en curso muestra «● Ahora» | HU-08 | Auto › «estado de una actividad según la hora»; Manual con la vista previa ([captura](../capturas/05b-agenda-ahora.jpg)) | ✓ |
 | 3 | Sin hora de fin no se inventa un final | HU-08 | Auto › «sin hora de fin no se inventa un final» | ✓ |
 | 4 | Al abrir se elige hoy, el próximo día o el último | HU-07 | Auto › «día inicial: hoy, el próximo o el último» | ✓ |
-| 5 | «Ver en el mapa» abre el mapa con la sede elegida | HU-09 | Manual web 14-dic ([captura](../capturas/10-mapa.jpg)) | ✓ |
+| 5 | «Ver en el mapa» abre el mapa con la sede elegida en la lista | HU-09 | Manual web 14-dic | ✓ |
 | 6 | Tocar un punto o la leyenda muestra la descripción de la sede | HU-10 | Manual web 14-dic | ✓ |
 | 7 | El mapa no pide ubicación y dice que no es un plano oficial | HU-10 | Revisión de código: no hay permisos de ubicación en `app.json` ni en `src/`; Manual | ✓ |
 | 8 | Un cambio del administrador aparece sin reinstalar | HU-11 | Manual Android en emuladores (Avance 3): cambio en la base visto en vivo | ✓ |
 | 9 | Sin red hay mensaje y «Reintentar» | HU-07 | Manual web 14-dic con la red cortada en la pestaña ([captura](../capturas/20-estado-error.jpg)) | ✓ |
-| 10 | El mapa abre centrado en la USFQ, en 3D, con los edificios del campus | HU-30 | Manual web | Pendiente |
-| 11 | Se puede girar, inclinar y acercar; «Centrar campus» y «Vista 2D/3D» funcionan | HU-30 | Manual web | Pendiente |
-| 12 | El mapa no pide la ubicación del teléfono | HU-30 | Revisión de código: sin geolocalización en el HTML del mapa ni permisos en `app.json` | Pendiente |
-| 13 | Cada pestaña tiene su ícono y el activo se ve en lima | HU-31 | Manual web | Pendiente |
+| 10 | El mapa abre centrado en la USFQ, en 3D, con los edificios del campus | HU-30 | Manual web 14-dic contra Firebase ([captura](../capturas/10-mapa.jpg)): contorno del campus en lima y edificios extruidos | ✓ |
+| 11 | Se puede girar, inclinar y acercar; «Centrar campus» y «Vista 2D/3D» funcionan | HU-30 | Manual web 14-dic: «Vista 2D» aplana y el botón pasa a «Vista 3D». Arrastre y giro los da MapLibre | ✓ (falta probar en Expo Go) |
+| 12 | El mapa no pide la ubicación del teléfono | HU-30 | Revisión de código: sin geolocalización en el HTML del mapa ni permisos en `app.json` | ✓ |
+| 13 | Cada pestaña tiene su ícono y el activo se ve en lima | HU-31 | Manual web 14-dic ([captura](../capturas/11-mas.jpg)) | ✓ |
 
 Detalle de cada recorrido: [verificacion.md](../verificacion.md).

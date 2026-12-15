@@ -33,9 +33,9 @@ Leyenda: **Auto** = `npm test` · **Reglas** = `npm run test:reglas` (emuladores
 | 5 | Una ficha sin autorización no guarda ni muestra contacto | HU-17 | Auto y Reglas › «D10: …» | ✓ |
 | 6 | El perfil edita nombre y teléfono; el correo no se edita | HU-18 | Manual web 14-dic contra Firebase ([captura](../capturas/14-perfil.jpg)); Reglas › «D4: el perfil propio admite solo los datos pactados» | ✓ |
 | 7 | Una cuenta no puede leer el perfil de otra | HU-19 | Reglas › «D14: …»; Producción › «D14: no lista perfiles ajenos» | ✓ |
-| 8 | Mentores y jueces, y auspiciantes, se ven en pantallas separadas | HU-32, HU-33 | Manual web | Pendiente |
-| 9 | Tocar una ficha abre su detalle completo | HU-34 | Manual web | Pendiente |
-| 10 | Una ficha guarda organización y sitio web; el sitio debe ser https | HU-34 | Auto › «E8: el sitio web de una ficha debe ser https»; Producción › «E8: …» | Pendiente |
-| 11 | Las fichas de muestra cumplen la misma validación que las del administrador | HU-32, HU-33 | Auto › «el contenido de muestra pasa la misma validación…» | Pendiente |
+| 8 | Mentores y jueces, y auspiciantes, se ven en pantallas separadas | HU-32, HU-33 | Manual web 14-dic contra Firebase ([mentores](../capturas/13-mentores.jpg), [auspiciantes](../capturas/13c-auspiciantes.jpg)) | ✓ |
+| 9 | Tocar una ficha abre su detalle completo | HU-34 | Manual web 14-dic ([mentor](../capturas/13b-ficha-mentor.jpg), [auspiciante](../capturas/13d-ficha-auspiciante.jpg)) | ✓ |
+| 10 | Una ficha guarda organización y sitio web; el sitio debe ser https | HU-34 | Auto › «E8: el sitio web de una ficha debe ser https»; Reglas › «E8: …» (escrita; sin Java no se corrió); reglas publicadas y 13 fichas escritas con la cuenta administradora real (`npm run cargar-muestras`) | ✓ |
+| 11 | Las fichas de muestra cumplen la misma validación que las del administrador | HU-32, HU-33 | Auto › «el contenido de muestra pasa la misma validación…» | ✓ |
 
 Detalle de cada recorrido: [verificacion.md](../verificacion.md).
