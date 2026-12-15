@@ -1,6 +1,6 @@
 # EP6 · Mi ruta
 
-Propuesta del equipo (PRD §7). Falta registrar la confirmación del docente (A12).
+Propuesta del equipo (PRD §7), aprobada por el docente el 15 de diciembre de 2026 (A12 cerrado).
 Spec: [06 · Mi ruta](../specs/06-mi-ruta.md).
 
 ### HU-25 · Guardar momentos

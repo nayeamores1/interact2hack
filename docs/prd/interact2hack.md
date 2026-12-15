@@ -87,7 +87,7 @@ El estado de cada sección está en el [README](../../README.md#estado).
 
 ## 7. Mi ruta · propuesta del equipo
 
-No la pidió el cliente. El equipo autorizó programarla el 3 de diciembre de 2026. **Falta registrar la confirmación del docente (A12).** Detalle en la [spec 06](../specs/06-mi-ruta.md).
+No la pidió el cliente. El equipo autorizó programarla el 3 de diciembre de 2026. **El docente la aprobó como parte de la entrega (A12 cerrado, 15 de diciembre de 2026).** Detalle en la [spec 06](../specs/06-mi-ruta.md).
 
 | ID | Comportamiento |
 | --- | --- |
@@ -157,7 +157,7 @@ La lista con prioridad y responsable está en [preguntas.md](../preguntas.md).
 | A9 | Responsable de mapa y auspiciantes |
 | A10 | Dispositivos, idiomas y metas |
 | A11 | Cerrado: el 3 de diciembre vuelve la paleta original |
-| A12 | Mi ruta está programada. Registrar la confirmación del docente |
+| A12 | Cerrado: el docente aprobó Mi ruta como parte de la entrega (15 de diciembre de 2026) |
 | A14 | E10 usa la ubicación de forma opcional para «Cómo llegar». Confirmar con el cliente que no contradice P22 |
 | A13 | Google (D3) no funciona en Expo Go: necesita una compilación propia y credenciales OAuth del cliente. Decidir si se hace antes del evento |
 
@@ -174,6 +174,7 @@ La lista con prioridad y responsable está en [preguntas.md](../preguntas.md).
 | 2026-12-14 | Final | Historias HU-01 a HU-29 y tablas criterio → verificación en cada spec | docs/historias, docs/specs |
 | 2026-12-14 | Final | Brief y brand board unidos en un solo archivo | docs/diseno |
 | 2026-12-14 | Final | Google (D3) queda pendiente en Expo Go: nuevo punto abierto A13 | D3, HU-06 |
+| 2026-12-15 | Final | El docente aprueba Mi ruta (A12 cerrado) | §7, A12, HU de Mi ruta, spec 06 |
 | 2026-12-15 | Final | Descripciones internas de las sedes; la sede 4 es el Teatro Casa Blanca; se quitan «Por confirmar» y el aviso del mapa; «Cómo llegar» con ubicación opcional (E10, A14). D8 pasa a «no rastrea la ubicación» | D8, E9, E10, spec 02, HU-36, privacidad |
 | 2026-12-15 | Final | Sedes marcadas en el mapa 3D: Miguel de Santiago, Teatro Calderón de la Barca, Da Vinci, Casa Blanca y Salón Azul (Darwin). Se corrige el dato anterior: Calderón de la Barca es un teatro junto al Hall Principal, no el Edificio Da Vinci | §2, E9, spec 02, HU-35 |
 | 2026-12-14 | Final | Íconos en la barra (E7); mentores y auspiciantes separados, con ficha de detalle y fichas ficticias (E8); mapa 3D del campus USFQ (E9) | DESIGN.md, specs 02 y 04, HU-30 a HU-34 |

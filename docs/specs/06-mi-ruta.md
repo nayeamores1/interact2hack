@@ -4,7 +4,7 @@ Historias: HU-25 a HU-29 ([EP6](../historias/06-mi-ruta.md)).
 
 Propuesta del equipo. Reglas E1–E6 en el [PRD](../prd/interact2hack.md#7-mi-ruta--propuesta-del-equipo).
 
-El equipo autorizó programarla el 3 de diciembre de 2026. Falta registrar la confirmación del docente (A12).
+El equipo autorizó programarla el 3 de diciembre de 2026. El docente la aprobó como parte de la entrega el 15 de diciembre de 2026 (A12 cerrado).
 
 ## Datos
 

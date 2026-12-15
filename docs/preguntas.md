@@ -6,7 +6,6 @@ Para llevar a clase. Ordenadas por cuánto bloquean la app.
 
 | # | Pregunta | A quién | PRD |
 | --- | --- | --- | --- |
-| 1 | «Mi ruta» ya está programada por decisión del equipo. ¿La aceptan como parte de la entrega? | Docente y cliente | A12 |
 | 2 | ¿Cuál es el cronograma oficial, con hora de inicio, fin y sede? | Organización | A1, A3 |
 | 3 | ¿Hay un plano oficial? ¿Son correctos los nombres de las tres sedes? | Logística | A1, A9 |
 | 4 | ¿Para qué se usan los datos, cuánto se guardan y quién puede verlos o exportarlos? | Responsable de datos USFQ | A6 |
@@ -21,6 +20,12 @@ Para llevar a clase. Ordenadas por cuánto bloquean la app.
 | 7 | ¿Quiénes son los auspiciantes? ¿Tienen niveles? | Alianzas | A7 |
 | 8 | ¿Quiénes son mentores y jueces? ¿Autorizan foto o contacto? | Organización | A8 |
 | 9 | ¿Se entrega en Android, iOS o ambos? ¿Con qué teléfonos se prueba? | Cliente y docente | A10 |
+
+## Cerradas
+
+| Pregunta | Respuesta | PRD |
+| --- | --- | --- |
+| ¿Aceptan «Mi ruta» como parte de la entrega? | Sí, la aprobó el docente (15 de diciembre de 2026) | A12 |
 
 ## Prioridad baja
 

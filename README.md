@@ -59,7 +59,6 @@ Todas las pantallas están en [docs/capturas/](docs/capturas/). Las pruebas y lo
 - **Confirmar con logística** qué sedes se usan en el evento (P07). Ya están marcadas en el mapa.
 - **Contenido oficial:** agenda, retos, auspiciantes, mentores y jueces (A4, A7, A8).
 - **Política de privacidad aprobada** por la universidad (A6).
-- **Confirmación del docente** sobre Mi ruta (A12).
 - Probar Expo Go en un teléfono físico contra el proyecto real.
 
 ## Datos de prueba
