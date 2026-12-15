@@ -1,6 +1,6 @@
 # Brief · Interact2Hack · Modo Crear sobre Señal Neón
 
-Nayeli Amores y Nahim Escudero · actualizado en el Avance 3, 3 de diciembre de 2026.
+Nayeli Amores y Nahim Escudero · actualizado para el proyecto final, 15 de diciembre de 2026.
 
 ## Qué cambió
 
@@ -25,7 +25,7 @@ Se consulta entre actividades, desde teléfonos distintos y con poco tiempo. Par
 | Retos | Diseño: banda y diagonal. Programación: margen y `</>`. Videojuegos: borde doble y píxeles | Distinguir sin depender del color |
 | Apertura | Nooby aparece desde el centro y crece | Dar presencia a la mascota |
 
-Los valores exactos están en [DESIGN.md](../../DESIGN.md) y se ven en el [brand board](brand-board.html).
+Los valores exactos están en [DESIGN.md](../../DESIGN.md) y se ven más abajo, en este mismo archivo.
 
 ## Marca y Nooby
 
@@ -46,7 +46,8 @@ Son referencias académicas atribuidas. No son recursos de pantalla. Las imágen
 
 ## Brand board
 
-- Es **un solo archivo**. Incluye logo, Nooby, referencias, fuentes y anime.js.
+- Brief y brand board son **un solo archivo**: `docs/diseno/brief-y-brand-board.html`. Incluye logo, Nooby, referencias, fuentes y anime.js.
+- El texto del brief se escribe en `scripts/contenido/brief.md` y se incrusta al generar.
 - Se genera con `npm run brand-board` desde [`tokens.ts`](../../src/tema/tokens.ts).
 - anime.js (licencia MIT) solo anima el brand board. La app usa `react-native-reanimated`.
 

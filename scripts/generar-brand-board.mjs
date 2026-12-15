@@ -1,5 +1,6 @@
-// Genera docs/diseno/brand-board.html en UN SOLO ARCHIVO: fuentes, logo, Nooby,
-// referencias y anime.js van incrustados. Los valores salen de src/tema/tokens.ts.
+// Genera docs/diseno/brief-y-brand-board.html en UN SOLO ARCHIVO: el brief
+// (scripts/contenido/brief.md), fuentes, logo, Nooby, referencias y anime.js van
+// incrustados. Los valores salen de src/tema/tokens.ts.
 // Uso: npm run brand-board
 import { readFileSync, writeFileSync } from 'node:fs';
 import { colores, escala, espacio, fuentes, movimiento } from '../src/tema/tokens.ts';
@@ -29,6 +30,39 @@ const licenciaAnime = leer('node_modules/animejs/LICENSE.md').toString('utf8');
 const licencias = [leer('assets/fuentes/OFL-BigShoulders.txt'), leer('assets/fuentes/OFL-Sora.txt')].map(String);
 
 const escapar = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+/** Markdown mínimo del brief: títulos, párrafos, listas, tablas, negrita, código y enlaces. */
+function enLinea(t) {
+  return escapar(t)
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
+}
+function markdown(texto) {
+  const salida = [];
+  const lineas = texto.replace(/\r\n/g, '\n').split('\n');
+  for (let i = 0; i < lineas.length; i++) {
+    const l = lineas[i];
+    if (!l.trim()) continue;
+    if (l.startsWith('# ')) continue; // el título va en la cabecera
+    if (l.startsWith('## ')) salida.push(`<h3 class="t-pieza">${enLinea(l.slice(3))}</h3>`);
+    else if (l.startsWith('- ')) {
+      const items = [];
+      while (i < lineas.length && lineas[i].startsWith('- ')) items.push(`<li>${enLinea(lineas[i++].slice(2))}</li>`);
+      i--;
+      salida.push(`<ul>${items.join('')}</ul>`);
+    } else if (l.startsWith('|')) {
+      const filas = [];
+      while (i < lineas.length && lineas[i].startsWith('|')) filas.push(lineas[i++]);
+      i--;
+      const celdas = (f) => f.slice(1, -1).split('|').map((c) => enLinea(c.trim()));
+      const [cab, , ...cuerpo] = filas;
+      salida.push(`<div class="tabla"><table><thead><tr>${celdas(cab).map((c) => `<th>${c}</th>`).join('')}</tr></thead><tbody>${cuerpo.map((f) => `<tr>${celdas(f).map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
+    } else salida.push(`<p>${enLinea(l)}</p>`);
+  }
+  return salida.join('\n');
+}
+const brief = markdown(leer('scripts/contenido/brief.md').toString('utf8'));
 const variables = Object.entries(colores).map(([k, v]) => `--${k}:${v}`).join(';');
 const pasos = Object.entries(espacio).map(([k, v]) => `--${k}:${v}px`).join(';');
 
@@ -83,7 +117,7 @@ const html = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Interact2Hack · Brand board · Modo Crear</title>
+<title>Interact2Hack · Brief y brand board · Modo Crear</title>
 <style>
 ${caras}
 :root{${variables};${pasos}}
@@ -170,7 +204,7 @@ ul{margin:0;padding-left:var(--xl)}
 <header>
   <div class="intro">
     <img src="${logo}" alt="Interact2Hack" width="330">
-    <p class="t-etiqueta morado">Brand board · Avance 3</p>
+    <p class="t-etiqueta morado">Brief y brand board · Proyecto final</p>
     <h1 class="t-granTitulo">Modo Crear sobre Señal Neón</h1>
     <p class="suave">Los colores, fuentes y esquinas rectas del evento. La mesa de edición del equipo: clips, tiempo, código y juego.</p>
     <p class="t-nota suave">Nayeli Amores y Nahim Escudero. Los valores se generan desde <code>src/tema/tokens.ts</code>.</p>
@@ -180,6 +214,8 @@ ul{margin:0;padding-left:var(--xl)}
     <p style="margin-top:var(--l)"><button type="button" class="boton t-boton" id="repetir">Repetir entrada</button></p>
   </div>
 </header>
+
+<section id="brief"><h2 class="t-titulo">Brief</h2><div class="caja brief">${brief}</div></section>
 
 <section><h2 class="t-titulo">Principios</h2><div class="rejilla">
 ${[['El negro manda', 'Toda pantalla parte de negro.'], ['Una señal morada', 'Un solo bloque morado sólido por vista.'], ['El lima es escaso', 'Marca lo que pasa ahora y lo activo.'], ['Mesa de edición', 'Agenda como secuencia. Cada disciplina con su forma.'], ['Se entiende sin color', 'Todo estado lleva palabras.'], ['Honesto', 'Lo no confirmado se rotula.']].map(([t, d]) => `<div class="caja"><p class="t-pieza">${t}</p><p class="suave">${d}</p></div>`).join('')}
@@ -276,5 +312,5 @@ ${telefono('Mapa', `${cabecera('Campus Cumbayá · USFQ', 'Mapa')}<div class="pl
 </html>
 `;
 
-writeFileSync(new URL('docs/diseno/brand-board.html', raiz), html);
-console.log(`brand-board.html: ${(Buffer.byteLength(html) / 1024).toFixed(0)} KB`);
+writeFileSync(new URL('docs/diseno/brief-y-brand-board.html', raiz), html);
+console.log(`brief-y-brand-board.html: ${(Buffer.byteLength(html) / 1024).toFixed(0)} KB`);
