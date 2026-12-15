@@ -9,6 +9,7 @@ export function useRuta() {
   const uid = useSesionActiva()?.uid ?? '';
   const lectura = useLectura<Guardada>(`ruta:${uid}`, (alCambiar, alFallar) =>
     uid ? repositorio.observarRuta(uid, alCambiar, alFallar) : () => undefined,
+    'tu ruta',
   );
   const [errorAccion, setErrorAccion] = useState<string>();
   const ids = new Set(lectura.datos?.map((g) => g.id));

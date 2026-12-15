@@ -13,10 +13,13 @@ interface Estado<T> {
   error?: string;
 }
 
+/** Voz de DESIGN.md §6: «No pudimos cargar la agenda. Revisa tu conexión y reintenta.» */
+export const textoSinRespuesta = (nombre: string) => `No pudimos cargar ${nombre}. Revisa tu conexión y reintenta.`;
+
 const sinLeer = <T>(clave: string): Estado<T> => ({ clave, desactualizado: false });
 
 /** Suscripción con espera máxima y reintento. `clave` identifica qué se está leyendo. */
-export function useLectura<T>(clave: string, observar: Observar<T>) {
+export function useLectura<T>(clave: string, observar: Observar<T>, nombre = 'esta sección') {
   const [estado, setEstado] = useState<Estado<T>>(() => sinLeer(clave));
   const [intento, setIntento] = useState(0);
 
@@ -26,7 +29,7 @@ export function useLectura<T>(clave: string, observar: Observar<T>) {
     anotar({ error: undefined });
     let llego = false;
     const reloj = setTimeout(() => {
-      if (!llego) anotar({ error: 'No hay respuesta. Revisa tu conexión y reintenta.' });
+      if (!llego) anotar({ error: textoSinRespuesta(nombre) });
     }, espera);
     const cancelar = observar(
       (lectura) => {
