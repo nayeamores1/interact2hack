@@ -79,6 +79,14 @@ test('anuncios: urgentes primero y luego los más nuevos', () => {
   assert.deepEqual(orden, ['urgente', 'nuevo', 'viejo']);
 });
 
+test('E8: el sitio web de una ficha debe ser https', () => {
+  const base = { ...valoresIniciales('aliados'), tipo: 'auspiciante', nombre: 'A', descripcion: 'd', organizacion: 'Cafetería' };
+  assert.equal(validarContenido('aliados', { ...base, sitioUrl: 'http://x.com' }).valido, false);
+  const r = validarContenido('aliados', { ...base, sitioUrl: 'https://example.com' });
+  assert.equal(r.valido, true);
+  assert.equal(r.item.organizacion, 'Cafetería');
+});
+
 test('el contenido de muestra pasa la misma validación que el del administrador', () => {
   for (const [coleccion, lista] of Object.entries(contenidoDeMuestra)) {
     for (const item of lista) {

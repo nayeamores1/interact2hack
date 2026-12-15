@@ -56,6 +56,10 @@ export interface Aliado {
   nombre: string;
   descripcion: string;
   especialidad?: string;
+  /** Dónde trabaja un mentor o juez, o el rubro de un auspiciante (E8). */
+  organizacion?: string;
+  /** Sitio web, https (E8). */
+  sitioUrl?: string;
   logoUrl?: string;
   contacto?: string;
   contactoAutorizado: boolean;

@@ -82,6 +82,8 @@ export const formularios: Record<NombreColeccion, { titulo: string; singular: st
       { nombre: 'nombre', etiqueta: 'Nombre', tipo: 'texto', obligatorio: true },
       { nombre: 'descripcion', etiqueta: 'Descripción', tipo: 'multilinea', obligatorio: true },
       { nombre: 'especialidad', etiqueta: 'Especialidad (obligatoria en mentores)', tipo: 'texto' },
+      { nombre: 'organizacion', etiqueta: 'Organización o rubro (opcional)', tipo: 'texto' },
+      { nombre: 'sitioUrl', etiqueta: 'Sitio web (opcional)', tipo: 'enlace', ayuda: 'Debe empezar con https://' },
       { nombre: 'logoUrl', etiqueta: 'Enlace del logo (opcional)', tipo: 'enlace', ayuda: 'Debe empezar con https://' },
       { nombre: 'contactoAutorizado', etiqueta: 'La persona autoriza publicar su contacto', tipo: 'interruptor' },
       { nombre: 'contacto', etiqueta: 'Contacto (solo con autorización)', tipo: 'texto' },

@@ -9,7 +9,8 @@ import { colores, espacio } from '../../tema';
 
 const accesos: { titulo: string; detalle: string; ruta: Href }[] = [
   { titulo: 'Anuncios', detalle: 'Avisos del evento', ruta: '/anuncios' },
-  { titulo: 'Aliados y mentores', detalle: 'Quién apoya y quién puede ayudar', ruta: '/aliados' },
+  { titulo: 'Mentores y jueces', detalle: 'Quién puede ayudarte y quién evalúa', ruta: '/mentores' },
+  { titulo: 'Auspiciantes', detalle: 'Quién hace posible el evento', ruta: '/auspiciantes' },
   { titulo: 'Mi perfil', detalle: 'Tus datos de la cuenta', ruta: '/perfil' },
   { titulo: 'Privacidad', detalle: 'Qué datos se guardan', ruta: '/privacidad' },
 ];
