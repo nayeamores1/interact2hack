@@ -19,5 +19,9 @@ firebase-debug.log
 firestore-debug.log
 .firebaserc.local
 
-# Herramientas locales
-.claude/
+# Herramientas locales (las skills, hooks y launch.json del proyecto sí se suben)
+.claude/settings.local.json
+
+# Cuentas reales de Firebase y proyecto activo (no se suben)
+*.local.json
+.firebaserc
