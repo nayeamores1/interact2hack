@@ -127,7 +127,7 @@ Viven en `src/components/`. Props en español. Solo usan tokens.
 | `CampoTexto` | `etiqueta`, `valor`, `alCambiar`, `error`, `ayuda` | Etiqueta visible; error con «✕» |
 | `Pantalla` | `titulo`, `sobretitulo`, `volver` | Área segura, margen 16, desplazamiento |
 | `BarraPestanas` | del navegador | Agenda, Retos, Mapa, Más, cada una con su ícono (`Icono`: trazo de 2, puntas rectas, 24 × 24). Activa: cuadro lima, ícono y texto lima |
-| `Icono` | nombre | Íconos propios en SVG: agenda (clips en línea de tiempo), retos (pieza de juego), mapa (pin sobre plano), mas (cuatro cuadros). Color por token |
+| `Icono` | nombre | Íconos propios en SVG: agenda (calendario con anillas y el día marcado), retos (pieza de juego), mapa (pin sobre plano), mas (cuatro cuadros). Color por token |
 | `FichaAliado` | aliado | Tarjeta con bloque de iniciales, tipo, nombre, especialidad u organización. Abre el detalle |
 | `MapaCampus` | sedes | Mapa 3D del campus (MapLibre + OpenStreetMap) en WebView o iframe. Colores de los tokens. Controles «Centrar campus» y «Vista 2D/3D». Sedes como bloques numerados (lima la elegida). Con «Cómo llegar», tu punto lima y la ruta a pie en lima con borde de fondo |
 | `ClipAgenda` | `actividad`, `estado`, `alVerMapa`, `guardada`, `alAlternarRuta`, `cruces`, `horarioIncompleto` | Hora fuera del clip; «● Ahora», «Después», «Finalizada», «Sin hora de fin». Guardada: «✓ En mi ruta». Cruce: «! Cruce de horario» con banda `aviso` |

@@ -20,11 +20,11 @@ export function Icono({ nombre, color = 'texto', tamano = medidas.icono }: Props
     <Svg width={tamano} height={tamano} viewBox="0 0 24 24" {...oculto}>
       {nombre === 'agenda' && (
         <>
-          {/* Clips sobre una línea de tiempo, con el cabezal de reproducción. */}
-          <Path d="M2 20H22" {...trazo} />
-          <Rect x="3" y="6" width="7" height="9" {...trazo} />
-          <Rect x="12" y="9" width="9" height="6" {...trazo} />
-          <Path d="M15 3V22" {...trazo} />
+          {/* Calendario: hoja con anillas, cabecera y el día marcado. */}
+          <Rect x="3" y="5" width="18" height="16" {...trazo} />
+          <Path d="M3 10H21" {...trazo} />
+          <Path d="M8 2V7M16 2V7" {...trazo} />
+          <Rect x="7" y="14" width="4" height="3" {...trazo} />
         </>
       )}
       {nombre === 'retos' && (
