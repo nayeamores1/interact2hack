@@ -62,6 +62,17 @@ El mapa en el navegador no cargaba con `srcdoc` (el iframe quedaba aislado y Map
 
 Fuente de las coordenadas: edificios con nombre en OpenStreetMap (Miguel de Santiago, Da Vinci, Casa Blanca, Darwin) y el punto «Teatro Calderón de la Barca», cotejados con el plano oficial del campus y Google Maps que envió el equipo.
 
+### Cómo llegar (15 de diciembre)
+
+| Comprobado | Resultado |
+| --- | --- |
+| `npm test` | 24 de 24 (nuevas: «E10: distancia y tiempo a pie», «E10: lejos del campus se ofrece Google Maps») |
+| Ubicación simulada junto a Miguel de Santiago, destino Da Vinci | Ruta a pie en lima y «A 770 m · unos 10 min a pie» ([10c](capturas/10c-mapa-guia.jpg)) |
+| Ubicación simulada en el centro de Quito | «Estás lejos del campus» y «Abrir en Google Maps» ([10d](capturas/10d-mapa-lejos.jpg)) |
+| Sin etiquetas «Por confirmar» ni aviso del mapa | [10](capturas/10-mapa.jpg) |
+
+Falta probarlo en el teléfono, caminando por el campus. La ruta la da el servicio de rutas a pie de OpenStreetMap: si los senderos internos no están cargados ahí, puede rodear por la calle.
+
 ### No comprobado en el proyecto final
 
 - Panel de administración en la interfaz contra Firebase real (sí en demostración y en emuladores, y las escrituras con `cargar-muestras`).

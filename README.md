@@ -42,7 +42,7 @@ Sin `.env`, la app arranca en **modo demostración**: los datos se guardan en el
 | 1 · Agenda | Barra | Hecha, en vivo desde Firestore |
 | 2 · Mi ruta | Dentro de Agenda | Hecha (propuesta del equipo, E1–E6) |
 | 3 · Retos y detalle | Barra | Hecha |
-| 4 · Mapa | Barra | Campus USFQ en 3D (MapLibre + OpenStreetMap) con las 5 sedes marcadas: Miguel de Santiago, Teatro Calderón de la Barca, Da Vinci, Casa Blanca y Salón Azul |
+| 4 · Mapa | Barra | Campus USFQ en 3D (MapLibre + OpenStreetMap) con las 5 sedes marcadas: Miguel de Santiago, Teatro Calderón de la Barca, Da Vinci, Teatro Casa Blanca y Salón Azul. «Cómo llegar» muestra tu ubicación y la ruta a pie, solo si lo tocas |
 | 5 · Anuncios | Más | Hecha |
 | 6 · Mentores y jueces, y Auspiciantes | Más (dos secciones) | Hecha, con fichas ficticias y detalle de cada ficha |
 | 7 · Perfil | Más | Hecha |
@@ -75,7 +75,7 @@ Todas las pantallas están en [docs/capturas/](docs/capturas/). Las pruebas y lo
 | Comando | Qué prueba |
 | --- | --- |
 | `npm run tipos` | TypeScript |
-| `npm test` | Lógica y contraste de colores (22) |
+| `npm test` | Lógica y contraste de colores (24) |
 | `npm run test:produccion` | Reglas en el proyecto real (10). Necesita `.env` |
 | `npm run test:reglas` | Reglas en emuladores (13). Necesita Java y Firebase CLI |
 
