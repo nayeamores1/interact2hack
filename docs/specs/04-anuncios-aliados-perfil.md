@@ -1,12 +1,12 @@
 # Spec 04 · Anuncios, aliados y perfil
 
-Historias: HU-15 a HU-19 y HU-32 a HU-34 ([EP4](../historias/04-anuncios-aliados-perfil.md)).
+Historias: HU-15 a HU-19, HU-32 a HU-34, HU-37 y HU-38 ([EP4](../historias/04-anuncios-aliados-perfil.md)).
 
-Reglas: D9–D14. Supuestos: S4, S7, S10. Propuesta: E8.
+Reglas: D9–D14. Supuestos: S4, S7, S10. Propuestas: E8, E11.
 
 ## Datos
 - Anuncio: título, texto, publicado en, urgente, enlace de imagen opcional (https).
-- Ficha: tipo (auspiciante, mentor, juez), nombre, descripción, especialidad, organización (opcional), sitio web (opcional, https), enlace de logo, contacto, contacto autorizado, muestra.
+- Ficha: tipo (auspiciante, mentor, juez), nombre, descripción, especialidad, organización (opcional), sitio web (opcional, https), enlace de logo (auspiciantes), enlace de foto (mentores y jueces, opcional, https), contacto, contacto autorizado, muestra.
 - Perfil: nombre, correo, teléfono opcional.
 
 ## Comportamiento
@@ -15,10 +15,11 @@ Reglas: D9–D14. Supuestos: S4, S7, S10. Propuesta: E8.
 - Un mentor requiere especialidad.
 - El contacto solo se guarda y se muestra si está autorizado.
 - Perfil edita nombre y teléfono. El correo no se edita.
-- En «Más» hay dos entradas separadas (E8): **Mentores y jueces** (secciones Mentores y Jueces) y **Auspiciantes**.
-- Cada ficha muestra sus iniciales en un bloque de color (no hay fotos ni logos oficiales todavía) y abre su detalle.
+- La barra tiene la pestaña **Aliados** (E11), con un selector de tres opciones: **Mentores**, **Jueces** y **Auspiciantes**, cada una con su cantidad. Abre en Mentores. Mentores, jueces y auspiciantes ya no están en «Más».
+- Cada ficha muestra la vista previa de la foto o del logo (cuadro de 72, borde del color de su tipo). Sin enlace, o si la imagen no carga, las iniciales en su bloque de color. Tocarla abre el detalle, que muestra la imagen en grande.
+- Mentores y jueces en orden alfabético; auspiciantes también, porque los niveles no están confirmados (S10).
 - El detalle muestra tipo, nombre, especialidad u organización, descripción, sitio web (se abre fuera de la app) y el contacto solo si está autorizado.
-- Las fichas ficticias usan nombres inventados, correos `@demo.test` y sitios `example.com`, y llevan la etiqueta «Muestra».
+- Las fichas ficticias usan nombres inventados, correos `@demo.test`, sitios `example.com` e ilustraciones generadas por DiceBear en lugar de fotos o logos, y llevan la etiqueta «Muestra».
 
 ## Criterios de aceptación → verificación
 
@@ -36,6 +37,9 @@ Leyenda: **Auto** = `npm test` · **Reglas** = `npm run test:reglas` (emuladores
 | 8 | Mentores y jueces, y auspiciantes, se ven en pantallas separadas | HU-32, HU-33 | Manual web 14-dic contra Firebase ([mentores](../capturas/13-mentores.jpg), [auspiciantes](../capturas/13c-auspiciantes.jpg)) | ✓ |
 | 9 | Tocar una ficha abre su detalle completo | HU-34 | Manual web 14-dic ([mentor](../capturas/13b-ficha-mentor.jpg), [auspiciante](../capturas/13d-ficha-auspiciante.jpg)) | ✓ |
 | 10 | Una ficha guarda organización y sitio web; el sitio debe ser https | HU-34 | Auto › «E8: el sitio web de una ficha debe ser https»; Reglas › «E8: …» (escrita; sin Java no se corrió); reglas publicadas y 13 fichas escritas con la cuenta administradora real (`npm run cargar-muestras`) | ✓ |
+| 12 | La pestaña Aliados separa Mentores, Jueces y Auspiciantes | HU-37 | Manual web | Pendiente |
+| 13 | Cada ficha muestra la foto o el logo antes de abrirla; sin imagen, las iniciales | HU-38 | Manual web; Auto › «E11: la foto de una ficha debe ser https» | Pendiente |
+| 14 | La foto solo se guarda por enlace https | HU-38 | Auto › «E11: …»; Reglas › «E11: una ficha guarda la foto https» (escrita; sin Java no se corre) | Pendiente |
 | 11 | Las fichas de muestra cumplen la misma validación que las del administrador | HU-32, HU-33 | Auto › «el contenido de muestra pasa la misma validación…» | ✓ |
 
 Detalle de cada recorrido: [verificacion.md](../verificacion.md).

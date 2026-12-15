@@ -32,6 +32,16 @@ Spec: [04 · Anuncios, aliados y perfil](../specs/04-anuncios-aliados-perfil.md)
 - **Decisión:** E8, D10. **Nivel:** 2.
 - **Estado:** hecha.
 
+### HU-37 · Ver aliados desde la barra
+- **Como** cuenta general, **quiero** una pestaña Aliados con Mentores, Jueces y Auspiciantes por separado, **para** encontrarlos sin entrar a «Más».
+- **Decisión:** E11, E8. **Nivel:** 2.
+- **Estado:** hecha.
+
+### HU-38 · Reconocer a cada aliado por su foto
+- **Como** cuenta general, **quiero** ver la foto o el logo en cada ficha antes de abrirla, **para** saber quién es de un vistazo.
+- **Decisión:** E11, A8, D10. **Nivel:** 2.
+- **Estado:** hecha. Las fichas de muestra usan ilustraciones generadas.
+
 ### HU-18 · Editar mi perfil
 - **Como** cuenta general, **quiero** cambiar mi nombre y teléfono, **para** mantener mis datos al día.
 - **Decisión:** D4, S4. **Nivel:** 2.

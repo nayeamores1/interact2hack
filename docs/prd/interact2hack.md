@@ -106,6 +106,7 @@ No la pidió el cliente. El equipo autorizó programarla el 3 de diciembre de 20
 | E8 | Mentores y jueces, y auspiciantes, van en secciones separadas. Cada ficha abre su detalle: especialidad u organización, descripción, sitio web y contacto solo si está autorizado (D10). Mientras no lleguen las fichas oficiales, se usan fichas ficticias rotuladas «Muestra» |
 | E9 | El mapa muestra el campus real de la USFQ en Cumbayá, en 3D (MapLibre con datos de OpenStreetMap). Se puede girar, inclinar, acercar y volver al centro. Cada sede se marca con su número sobre su edificio; tocarla la elige en la lista y elegirla en la lista lleva el mapa hasta ella. Sin etiquetas de «Por confirmar» ni avisos sobre el plano: la atribución de OpenStreetMap queda en el botón ⓘ del mapa |
 | E10 | «Cómo llegar» a una sede: solo si la persona lo toca, la app pide permiso de ubicación, muestra su punto en el mapa y una ruta a pie hasta el edificio, con distancia y tiempo. La ubicación se usa solo en el teléfono, no se guarda ni se envía a Firebase, y se deja de leer al tocar «Dejar de guiar» o salir del mapa. Si no hay permiso o se está lejos del campus, ofrece abrir la ruta en Google Maps. Respeta P22: no se rastrea la ubicación. Falta que el cliente lo confirme (A14) |
+| E11 | La barra tiene una pestaña **Aliados** con su ícono. Dentro, un selector separa **Mentores**, **Jueces** y **Auspiciantes**. Cada ficha muestra una vista previa de la foto (mentores y jueces) o del logo (auspiciantes); sin foto, las iniciales. Tocar la ficha abre su detalle. Foto o logo solo por enlace https y, si es de una persona real, con su autorización (A8). Las fichas de muestra usan ilustraciones generadas (DiceBear), no fotos de personas reales |
 
 ## 8. Requisitos no funcionales
 
@@ -174,6 +175,7 @@ La lista con prioridad y responsable está en [preguntas.md](../preguntas.md).
 | 2026-12-14 | Final | Historias HU-01 a HU-29 y tablas criterio → verificación en cada spec | docs/historias, docs/specs |
 | 2026-12-14 | Final | Brief y brand board unidos en un solo archivo | docs/diseno |
 | 2026-12-14 | Final | Google (D3) queda pendiente en Expo Go: nuevo punto abierto A13 | D3, HU-06 |
+| 2026-12-14 | Final | Pestaña Aliados en la barra con Mentores, Jueces y Auspiciantes, y foto o logo de vista previa en cada ficha (E11). Salen de «Más» | E8, E11, spec 04, HU-37, HU-38, DESIGN.md |
 | 2026-12-14 | Final | El docente aprueba Mi ruta (A12 cerrado) | §7, A12, HU de Mi ruta, spec 06 |
 | 2026-12-14 | Final | Descripciones internas de las sedes; la sede 4 es el Teatro Casa Blanca; se quitan «Por confirmar» y el aviso del mapa; «Cómo llegar» con ubicación opcional (E10, A14). D8 pasa a «no rastrea la ubicación» | D8, E9, E10, spec 02, HU-36, privacidad |
 | 2026-12-14 | Final | Sedes marcadas en el mapa 3D: Miguel de Santiago, Teatro Calderón de la Barca, Da Vinci, Casa Blanca y Salón Azul (Darwin). Se corrige el dato anterior: Calderón de la Barca es un teatro junto al Hall Principal, no el Edificio Da Vinci | §2, E9, spec 02, HU-35 |
