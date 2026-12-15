@@ -35,7 +35,9 @@ export type OrdenMapa =
   | { orden: 'centrar' }
   | { orden: 'vista'; modo: '2d' | '3d' }
   | { orden: 'sedes'; sedes: PuntoSede[]; elegida?: string }
-  | { orden: 'elegir'; id?: string };
+  | { orden: 'elegir'; id?: string }
+  /** E10: tu punto y la ruta a pie ([lng, lat]). Sin datos, se borra. */
+  | { orden: 'guia'; yo?: { lat: number; lng: number }; linea?: [number, number][]; encuadrar?: boolean };
 
 export function htmlMapaCampus(): string {
   const datos = JSON.stringify({ ...campus, estilo: estiloMapa, c: colores });
@@ -56,6 +58,7 @@ export function htmlMapaCampus(): string {
   .sede.activa { z-index: 2; }
   .sede::after { content: ''; width: 2px; height: 14px; background: ${colores.morado}; order: -1; }
   .sede.activa::after { background: ${colores.lima}; }
+  .yo { width: 18px; height: 18px; border-radius: 50%; background: ${colores.lima}; border: 3px solid ${colores.fondo}; box-shadow: 0 0 0 2px ${colores.lima}; }
 </style>
 </head><body>
 <div id="mapa" role="application" aria-label="Mapa 3D del campus USFQ Cumbayá"></div>
@@ -119,7 +122,28 @@ export function htmlMapaCampus(): string {
       });
       if (elegida) elegir(elegida);
     }
+    var yo;
+    function guiar(o) {
+      var fuente = mapa.getSource('guia');
+      var linea = o.linea || [];
+      var datos = { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: linea } };
+      if (fuente) fuente.setData(datos);
+      else {
+        mapa.addSource('guia', { type: 'geojson', data: datos });
+        mapa.addLayer({ id: 'guia-borde', type: 'line', source: 'guia', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': D.c.fondo, 'line-width': 9 } });
+        mapa.addLayer({ id: 'guia', type: 'line', source: 'guia', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': D.c.lima, 'line-width': 5 } });
+      }
+      if (!o.yo) { if (yo) { yo.remove(); yo = undefined; } return; }
+      if (!yo) { var el = document.createElement('div'); el.className = 'yo'; el.setAttribute('aria-label', 'Tu ubicación'); yo = new maplibregl.Marker({ element: el }).setLngLat([o.yo.lng, o.yo.lat]).addTo(mapa); }
+      else yo.setLngLat([o.yo.lng, o.yo.lat]);
+      if (o.encuadrar && linea.length > 1) {
+        var b = new maplibregl.LngLatBounds(linea[0], linea[0]);
+        linea.forEach(function (p) { b.extend(p); });
+        mapa.fitBounds(b, { padding: 60, pitch: D.inclinacion, bearing: D.giro, maxZoom: 18 });
+      }
+    }
     window.ordenar = function (o) {
+      if (o.orden === 'guia') guiar(o);
       if (o.orden === 'sedes') dibujarSedes(o.sedes, o.elegida);
       if (o.orden === 'elegir') elegir(o.id);
       if (o.orden === 'centrar') mapa.flyTo({ center: D.centro, zoom: D.zoom, pitch: D.inclinacion, bearing: D.giro });

@@ -8,11 +8,13 @@ interface Props {
   sedes: PuntoSede[];
   elegida?: string;
   alElegir?: (id: string) => void;
+  /** E10: tu punto y la ruta a pie; `encuadrar` acerca el mapa a toda la ruta. */
+  guia?: { yo: { lat: number; lng: number }; linea: [number, number][]; encuadrar: boolean };
   alInteractuar?: (activo: boolean) => void;
 }
 
 /** E9: en la web el mismo HTML corre en un iframe. */
-export function MapaCampus({ sedes, elegida, alElegir }: Props) {
+export function MapaCampus({ sedes, elegida, alElegir, guia }: Props) {
   // Un blob conserva el origen de la app; con srcdoc el navegador puede aislar el iframe y MapLibre no arranca sus workers.
   const url = useMemo(() => URL.createObjectURL(new Blob([htmlMapaCampus()], { type: 'text/html' })), []);
   useEffect(() => () => URL.revokeObjectURL(url), [url]);
@@ -32,6 +34,11 @@ export function MapaCampus({ sedes, elegida, alElegir }: Props) {
     if (estado === 'listo') ordenar({ orden: 'elegir', id: elegida });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [elegida]);
+  const claveGuia = JSON.stringify(guia);
+  useEffect(() => {
+    if (estado === 'listo') ordenar(guia ? { orden: 'guia', ...guia } : { orden: 'guia' });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [estado, claveGuia]);
 
   useEffect(() => {
     const oir = (e: MessageEvent) => {

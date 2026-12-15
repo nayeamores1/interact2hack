@@ -14,12 +14,14 @@ interface Props {
   /** Sede resaltada; el mapa viaja hasta ella. */
   elegida?: string;
   alElegir?: (id: string) => void;
+  /** E10: tu punto y la ruta a pie; `encuadrar` acerca el mapa a toda la ruta. */
+  guia?: { yo: { lat: number; lng: number }; linea: [number, number][]; encuadrar: boolean };
   /** Se llama al tocar el mapa (true) y al soltarlo (false), para pausar el desplazamiento de la pantalla. */
   alInteractuar?: (activo: boolean) => void;
 }
 
 /** E9: campus USFQ en 3D. En el teléfono corre en un WebView. */
-export function MapaCampus({ sedes, elegida, alElegir, alInteractuar }: Props) {
+export function MapaCampus({ sedes, elegida, alElegir, guia, alInteractuar }: Props) {
   const html = useMemo(htmlMapaCampus, []);
   const vista = useRef<WebView>(null);
   const [estado, setEstado] = useState<'cargando' | 'listo' | 'error'>('cargando');
@@ -36,6 +38,11 @@ export function MapaCampus({ sedes, elegida, alElegir, alInteractuar }: Props) {
     if (estado === 'listo') ordenar({ orden: 'elegir', id: elegida });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [elegida]);
+  const claveGuia = JSON.stringify(guia);
+  useEffect(() => {
+    if (estado === 'listo') ordenar(guia ? { orden: 'guia', ...guia } : { orden: 'guia' });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [estado, claveGuia]);
 
   if (estado === 'error') {
     return (

@@ -157,3 +157,19 @@ test('modo demostración: una clave equivocada no entra', async () => {
   assert.equal(claveAceptada('incorrecta', guardada), false);
   assert.equal(claveAceptada('cualquiera', undefined), true);
 });
+
+test('E10: distancia y tiempo a pie', async () => {
+  const { distanciaMetros, textoGuia, minutosAPie } = await import('../src/logica/guia.ts');
+  const d = distanciaMetros({ lat: -0.197226, lng: -78.436553 }, { lat: -0.19596, lng: -78.435207 });
+  assert.ok(d > 180 && d < 220, `Miguel de Santiago → Da Vinci: ${d}`);
+  assert.equal(minutosAPie(240), 3);
+  assert.equal(textoGuia(236, 'Da Vinci'), 'A 240 m · unos 3 min a pie.');
+  assert.equal(textoGuia(12, 'Da Vinci'), 'Llegaste a Da Vinci.');
+});
+
+test('E10: lejos del campus se ofrece Google Maps', async () => {
+  const { lejosDelCampus, urlGoogleMaps } = await import('../src/logica/guia.ts');
+  assert.equal(lejosDelCampus({ lat: -0.1965, lng: -78.4357 }), false);
+  assert.equal(lejosDelCampus({ lat: -0.1807, lng: -78.4678 }), true);
+  assert.match(urlGoogleMaps({ lat: -0.19596, lng: -78.435207 }), /^https:\/\/www\.google\.com\/maps\/dir\/\?api=1&destination=-0\.19596,-78\.435207&travelmode=walking$/);
+});
