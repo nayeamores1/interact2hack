@@ -25,6 +25,7 @@ import { ErrorVisible, type Repositorio } from './repositorio.ts';
 import type { Perfil } from './tipos.ts';
 import { sinVacios } from '../logica/validacion.ts';
 import { mensajeDeError } from '../logica/errores.ts';
+import { nombreDesdeGoogle, pedirTokenDeGoogle, salirDeGoogle } from './google.ts';
 
 /** initializeAuth falla con «auth/already-initialized» si ya corrió: entonces se usa la sesión existente. */
 function iniciarAuth(app: FirebaseApp, persistencia: (s: typeof AsyncStorage) => FirebaseAuth.Persistence) {
@@ -126,6 +127,29 @@ export function crearRepositorioFirebase(): Repositorio {
         await FirebaseAuth.signInWithEmailAndPassword(auth, correo.trim(), clave);
       }),
 
+    ingresarConGoogle: () =>
+      traducir(async () => {
+        const token = await pedirTokenDeGoogle();
+        if (!token) return;
+        let terminar = () => {};
+        registroEnCurso = new Promise<void>((resolver) => (terminar = resolver));
+        try {
+          const { user } = await FirebaseAuth.signInWithCredential(auth, FirebaseAuth.GoogleAuthProvider.credential(token));
+          const perfil = doc(db, 'usuarios', user.uid);
+          const existe = await getDoc(perfil).then((d) => d.exists()).catch(() => true);
+          if (!existe && user.email) {
+            // Primera vez con Google: mismo perfil y registro que Crear cuenta (D4, D19).
+            const creadoEn = Date.now();
+            const lote = writeBatch(db);
+            lote.set(perfil, { nombre: nombreDesdeGoogle(user.displayName, user.email), correo: user.email, creadoEn });
+            lote.set(doc(db, 'registros', user.uid), { creadoEn });
+            await lote.commit().catch(() => undefined);
+          }
+        } finally {
+          terminar();
+        }
+      }),
+
     registrar: ({ nombre, correo, clave, telefono }) =>
       traducir(async () => {
         let terminar = () => {};
@@ -145,7 +169,11 @@ export function crearRepositorioFirebase(): Repositorio {
       }),
 
     recuperar: (correo) => traducir(() => FirebaseAuth.sendPasswordResetEmail(auth, correo.trim())),
-    salir: () => traducir(() => FirebaseAuth.signOut(auth)),
+    salir: () =>
+      traducir(async () => {
+        await salirDeGoogle();
+        await FirebaseAuth.signOut(auth);
+      }),
 
     guardarPerfil: (sesion, { nombre, telefono }) =>
       traducir(async () => {

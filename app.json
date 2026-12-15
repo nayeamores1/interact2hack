@@ -31,7 +31,8 @@
         {
           "locationWhenInUsePermission": "Interact2Hack usa tu ubicación solo cuando tocas «Cómo llegar», para guiarte hasta una sede. No la guarda ni la envía."
         }
-      ]
+      ],
+      "@react-native-google-signin/google-signin"
     ]
   }
 }

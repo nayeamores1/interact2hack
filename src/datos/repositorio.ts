@@ -12,6 +12,8 @@ export interface Repositorio {
   modo: 'demo' | 'firebase';
   observarSesion(alCambiar: (sesion: Sesion | null) => void): Cancelar;
   ingresar(correo: string, clave: string): Promise<void>;
+  /** HU-06: solo en la app instalada. Si la persona cancela, termina sin error. */
+  ingresarConGoogle(): Promise<void>;
   registrar(datos: DatosRegistro): Promise<void>;
   recuperar(correo: string): Promise<void>;
   salir(): Promise<void>;

@@ -78,6 +78,10 @@ export const repositorioDemo: Repositorio = {
     cambiar(() => (estado.activa = c));
   },
 
+  async ingresarConGoogle() {
+    throw new ErrorVisible('Google funciona solo con Firebase, no en el modo demostración.');
+  },
+
   async registrar({ nombre, correo, clave, telefono }) {
     await cargado;
     if (estado.cuentas[correo]) throw new ErrorVisible('Ese correo ya tiene cuenta. Ingresa o recupera tu contraseña.');

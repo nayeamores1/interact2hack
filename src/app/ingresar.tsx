@@ -9,6 +9,7 @@ import { Pantalla } from '../components/Pantalla';
 import { Texto } from '../components/Texto';
 import { repositorio } from '../datos';
 import { adminDeMuestra } from '../datos/demo';
+import { googleDisponible } from '../datos/google';
 import { errorCorreo } from '../logica/validacion';
 
 export default function Ingresar() {
@@ -57,7 +58,11 @@ export default function Ingresar() {
       {aviso && <Aviso tono={aviso.tono} texto={aviso.texto} />}
       <Boton texto="Entrar" alPresionar={entrar} cargando={ocupado} />
       <Boton texto="Crear cuenta" variante="secundario" alPresionar={() => router.push('/registro')} />
-      <Boton texto="Continuar con Google · Pendiente" variante="secundario" deshabilitado />
+      {googleDisponible && repositorio.modo === 'firebase' ? (
+        <Boton texto="Continuar con Google" variante="secundario" alPresionar={() => ejecutar(() => repositorio.ingresarConGoogle())} cargando={ocupado} />
+      ) : (
+        <Boton texto="Continuar con Google · Solo en la app instalada" variante="secundario" deshabilitado />
+      )}
       <Boton texto="Olvidé mi contraseña" variante="texto" alPresionar={recuperar} />
       <Boton texto="Política de privacidad" variante="texto" alPresionar={() => router.push('/privacidad')} />
       {repositorio.modo === 'demo' && (

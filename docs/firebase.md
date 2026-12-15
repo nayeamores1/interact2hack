@@ -130,3 +130,12 @@ Las cuentas de prueba están en [`pruebas/cuentas-de-prueba.json`](../pruebas/cu
 ## Colecciones
 
 La tabla de quién lee y escribe está en la [spec 05](specs/05-administracion-y-firebase.md).
+
+## APK con Google (HU-06)
+
+Google no funciona en Expo Go, solo en la app instalada. El APK se compila en los servidores de Expo (EAS Build), con el perfil `preview` de `eas.json`.
+
+1. En Firebase › Authentication › Sign-in method, habilita **Google**. Copia el «ID de cliente web» en `.env` como `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID`.
+2. Sube las variables a EAS sin pasarlas por el repositorio: `npx eas-cli env:push --environment preview --path .env`. `EXPO_PUBLIC_FIREBASE_EMULADOR` tiene que estar vacío.
+3. Compila: `npx eas-cli build --platform android --profile preview`. La primera vez EAS crea la llave de firma.
+4. Copia la huella SHA-1 de esa llave (`npx eas-cli credentials`) en Firebase › Configuración del proyecto › app Android `ec.edu.usfq.interact2hack`. Sin la huella, Google responde «DEVELOPER_ERROR».
