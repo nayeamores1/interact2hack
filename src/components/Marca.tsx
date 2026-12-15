@@ -1,5 +1,5 @@
 import { Image, StyleSheet } from 'react-native';
-import { medidas } from '../tema';
+import { espacio, medidas } from '../tema';
 
 const archivo = require('../../assets/marca/logo-i2h-v2.png');
 const proporcion = 1200 / 364;
@@ -17,4 +17,4 @@ export function Marca({ ancho = medidas.logoAncho }: { ancho?: number }) {
   );
 }
 
-const estilos = StyleSheet.create({ logo: { margin: 8 } });
+const estilos = StyleSheet.create({ logo: { margin: espacio.s } });

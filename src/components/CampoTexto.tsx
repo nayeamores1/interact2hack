@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
-import { colores, espacio, fuentes, toque } from '../tema';
+import { colores, escala, espacio, fuentes, toque } from '../tema';
 import { Texto } from './Texto';
 
 type Props = Omit<TextInputProps, 'value' | 'onChangeText'> & {
@@ -50,7 +50,7 @@ const estilos = StyleSheet.create({
     backgroundColor: colores.superficie,
     color: colores.texto,
     fontFamily: fuentes.cuerpo,
-    fontSize: 16,
+    fontSize: escala.cuerpo.tamano,
     paddingHorizontal: espacio.m,
     paddingVertical: espacio.m,
   },
