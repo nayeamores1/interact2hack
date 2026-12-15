@@ -132,3 +132,11 @@ test('E2 y E5: la ruta sigue a la agenda publicada y señala lo retirado', () =>
 test('la muestra incluye un cruce para poder revisarlo', () => {
   assert.deepEqual(Object.keys(buscarCruces(contenidoDeMuestra.agenda)).sort(), ['a2', 'a7']);
 });
+
+test('modo demostración: una clave equivocada no entra', async () => {
+  const { claveAceptada, resumenClave } = await import('../src/logica/claves.ts');
+  const guardada = resumenClave('prueba1234');
+  assert.equal(claveAceptada('prueba1234', guardada), true);
+  assert.equal(claveAceptada('incorrecta', guardada), false);
+  assert.equal(claveAceptada('cualquiera', undefined), true);
+});

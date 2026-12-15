@@ -1,11 +1,13 @@
 /**
  * Modo demostración: se usa cuando no hay configuración de Firebase.
- * Guarda en el teléfono. No guarda contraseñas ni da seguridad real.
+ * Guarda en el teléfono. De la contraseña guarda solo un resumen, para rechazar
+ * una clave equivocada. No da seguridad real: eso lo hace Firebase.
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { contenidoDeMuestra } from './muestra.ts';
 import { ErrorVisible, type Repositorio } from './repositorio.ts';
 import type { Guardada, NombreColeccion, Perfil, Sesion } from './tipos.ts';
+import { claveAceptada, resumenClave } from '../logica/claves.ts';
 import { sinVacios } from '../logica/validacion.ts';
 
 export const adminDeMuestra = { correo: 'admin@demo.test', clave: 'demo-admin-2027' };
@@ -14,6 +16,8 @@ interface Estado {
   cuentas: Record<string, Perfil>;
   activa: string | null;
   contenido: typeof contenidoDeMuestra;
+  /** Resumen de la contraseña de cada cuenta. */
+  claves: Record<string, string>;
   /** Mi ruta, por cuenta. */
   rutas: Record<string, Guardada[]>;
 }
@@ -22,6 +26,7 @@ const llave = 'i2h-demo-v1';
 const inicial = (): Estado => ({
   cuentas: { [adminDeMuestra.correo]: { nombre: 'Administración de muestra', correo: adminDeMuestra.correo } },
   activa: null,
+  claves: {},
   contenido: JSON.parse(JSON.stringify(contenidoDeMuestra)),
   rutas: {},
 });
@@ -68,16 +73,17 @@ export const repositorioDemo: Repositorio = {
   async ingresar(correo, clave) {
     await cargado;
     const c = correo.trim().toLowerCase();
-    const claveCorrecta = c === adminDeMuestra.correo ? clave === adminDeMuestra.clave : clave.length >= 8;
+    const claveCorrecta = c === adminDeMuestra.correo ? clave === adminDeMuestra.clave : claveAceptada(clave, estado.claves[c]);
     if (!estado.cuentas[c] || !claveCorrecta) throw new ErrorVisible('Correo o contraseña incorrectos.');
     cambiar(() => (estado.activa = c));
   },
 
-  async registrar({ nombre, correo, telefono }) {
+  async registrar({ nombre, correo, clave, telefono }) {
     await cargado;
     if (estado.cuentas[correo]) throw new ErrorVisible('Ese correo ya tiene cuenta. Ingresa o recupera tu contraseña.');
     cambiar(() => {
       estado.cuentas[correo] = sinVacios({ nombre, correo, telefono });
+      estado.claves = { ...estado.claves, [correo]: resumenClave(clave) };
       estado.activa = correo;
     });
   },
