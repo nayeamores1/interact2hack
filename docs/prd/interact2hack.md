@@ -160,7 +160,7 @@ La lista con prioridad y responsable está en [preguntas.md](../preguntas.md).
 | A11 | Cerrado: el 3 de diciembre vuelve la paleta original |
 | A12 | Cerrado: el docente aprobó Mi ruta como parte de la entrega (registrado el 14 de diciembre de 2026) |
 | A14 | E10 usa la ubicación de forma opcional para «Cómo llegar». Confirmar con el cliente que no contradice P22 |
-| A13 | Google (D3) no funciona en Expo Go: necesita una compilación propia y credenciales OAuth del cliente. Decidir si se hace antes del evento |
+| A13 | Google (D3) no funciona en Expo Go: solo en la app instalada (APK de EAS Build). El equipo decide hacerlo el 15 de diciembre. Falta que el cliente confirme si quiere Google en el evento |
 
 ## 12. Tabla de cambios
 
@@ -175,6 +175,7 @@ La lista con prioridad y responsable está en [preguntas.md](../preguntas.md).
 | 2026-12-14 | Final | Historias HU-01 a HU-29 y tablas criterio → verificación en cada spec | docs/historias, docs/specs |
 | 2026-12-14 | Final | Brief y brand board unidos en un solo archivo | docs/diseno |
 | 2026-12-14 | Final | Google (D3) queda pendiente en Expo Go: nuevo punto abierto A13 | D3, HU-06 |
+| 2026-12-15 | Final | Google (D3) funciona en la app instalada (APK de EAS Build). En Expo Go el botón sigue deshabilitado y dice «Solo en la app instalada». La primera vez se crea el perfil con el nombre y el correo de Google | D3, A13, HU-06, spec 01 |
 | 2026-12-14 | Final | Pestaña Aliados en la barra con Mentores, Jueces y Auspiciantes, y foto o logo de vista previa en cada ficha (E11). Salen de «Más» | E8, E11, spec 04, HU-37, HU-38, DESIGN.md |
 | 2026-12-14 | Final | El docente aprueba Mi ruta (A12 cerrado) | §7, A12, HU de Mi ruta, spec 06 |
 | 2026-12-14 | Final | Descripciones internas de las sedes; la sede 4 es el Teatro Casa Blanca; se quitan «Por confirmar» y el aviso del mapa; «Cómo llegar» con ubicación opcional (E10, A14). D8 pasa a «no rastrea la ubicación» | D8, E9, E10, spec 02, HU-36, privacidad |

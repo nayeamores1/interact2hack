@@ -31,4 +31,5 @@ Spec: [01 · Splash, acceso y privacidad](../specs/01-acceso.md).
 ### HU-06 · Ingresar con Google
 - **Como** persona interesada, **quiero** entrar con mi cuenta de Google, **para** no crear otra contraseña.
 - **Decisión:** D3. **Nivel:** 2.
-- **Estado:** **pendiente.** Expo Go no admite el inicio de sesión nativo de Google; necesita una compilación propia (development build). El botón se muestra deshabilitado con «Pendiente». Punto abierto A13.
+- **Estado:** **en la app instalada.** Expo Go no admite el inicio de sesión nativo de Google, así que funciona solo en el APK generado con EAS Build. En Expo Go el botón se ve deshabilitado con «Solo en la app instalada». Punto abierto A13.
+- **Criterios:** en el APK, «Continuar con Google» abre la elección de cuenta y entra a Agenda; la primera vez se crea el perfil con el nombre y el correo de Google; si la persona cancela, no aparece ningún error.
