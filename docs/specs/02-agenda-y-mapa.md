@@ -1,8 +1,8 @@
 # Spec 02 · Agenda y mapa
 
-Historias: HU-07 a HU-11 ([EP2](../historias/02-agenda-y-mapa.md)).
+Historias: HU-07 a HU-11, HU-30 y HU-31 ([EP2](../historias/02-agenda-y-mapa.md)).
 
-Reglas: D5, D8. Supuestos: S2, S6.
+Reglas: D5, D8. Supuestos: S2, S6. Propuestas: E7, E9.
 
 ## Datos
 - Actividad: título, descripción, fecha (AAAA-MM-DD), inicio (HH:MM), fin opcional, sede, muestra.
@@ -15,7 +15,12 @@ Reglas: D5, D8. Supuestos: S2, S6.
 - Al abrir, se selecciona el día actual si existe; si no, el primero con actividades por venir.
 - «Ver en el mapa» abre el mapa con la sede seleccionada.
 - Cada actividad se puede guardar en [Mi ruta](06-mi-ruta.md).
-- El mapa es un esquema. Dice que no es un plano oficial. No pide ubicación.
+- El mapa muestra el campus USFQ Cumbayá (centro −0.19689, −78.43592) en 3D: edificios de OpenStreetMap extruidos, inclinación de 60°, con MapLibre dentro de un WebView (en web, un iframe).
+- Se puede arrastrar, girar, inclinar y acercar. «Vista 3D / Vista 2D» cambia la inclinación y «Centrar campus» vuelve al encuadre inicial.
+- Sin conexión, el mapa avisa y ofrece «Reintentar». La lista de sedes sigue debajo.
+- Las sedes no tienen posición todavía: la lista dice «Ubicación en el mapa por marcar» hasta que el equipo la confirme (A1, A9).
+- No pide ubicación (D8). Dice que no es un plano oficial del evento.
+- La barra de navegación lleva un ícono por pestaña (E7): Agenda, Retos, Mapa y Más, en trazo recto, lima cuando está activa.
 
 ## Criterios de aceptación → verificación
 
@@ -32,5 +37,9 @@ Leyenda: **Auto** = `npm test` · **Reglas** = `npm run test:reglas` (emuladores
 | 7 | El mapa no pide ubicación y dice que no es un plano oficial | HU-10 | Revisión de código: no hay permisos de ubicación en `app.json` ni en `src/`; Manual | ✓ |
 | 8 | Un cambio del administrador aparece sin reinstalar | HU-11 | Manual Android en emuladores (Avance 3): cambio en la base visto en vivo | ✓ |
 | 9 | Sin red hay mensaje y «Reintentar» | HU-07 | Manual web 14-dic con la red cortada en la pestaña ([captura](../capturas/20-estado-error.jpg)) | ✓ |
+| 10 | El mapa abre centrado en la USFQ, en 3D, con los edificios del campus | HU-30 | Manual web | Pendiente |
+| 11 | Se puede girar, inclinar y acercar; «Centrar campus» y «Vista 2D/3D» funcionan | HU-30 | Manual web | Pendiente |
+| 12 | El mapa no pide la ubicación del teléfono | HU-30 | Revisión de código: sin geolocalización en el HTML del mapa ni permisos en `app.json` | Pendiente |
+| 13 | Cada pestaña tiene su ícono y el activo se ve en lima | HU-31 | Manual web | Pendiente |
 
 Detalle de cada recorrido: [verificacion.md](../verificacion.md).

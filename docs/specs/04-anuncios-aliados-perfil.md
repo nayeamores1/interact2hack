@@ -1,12 +1,12 @@
 # Spec 04 · Anuncios, aliados y perfil
 
-Historias: HU-15 a HU-19 ([EP4](../historias/04-anuncios-aliados-perfil.md)).
+Historias: HU-15 a HU-19 y HU-32 a HU-34 ([EP4](../historias/04-anuncios-aliados-perfil.md)).
 
-Reglas: D9–D14. Supuestos: S4, S7, S10.
+Reglas: D9–D14. Supuestos: S4, S7, S10. Propuesta: E8.
 
 ## Datos
 - Anuncio: título, texto, publicado en, urgente, enlace de imagen opcional (https).
-- Ficha: tipo (auspiciante, mentor, juez), nombre, descripción, especialidad, enlace de logo, contacto, contacto autorizado, muestra.
+- Ficha: tipo (auspiciante, mentor, juez), nombre, descripción, especialidad, organización (opcional), sitio web (opcional, https), enlace de logo, contacto, contacto autorizado, muestra.
 - Perfil: nombre, correo, teléfono opcional.
 
 ## Comportamiento
@@ -15,6 +15,10 @@ Reglas: D9–D14. Supuestos: S4, S7, S10.
 - Un mentor requiere especialidad.
 - El contacto solo se guarda y se muestra si está autorizado.
 - Perfil edita nombre y teléfono. El correo no se edita.
+- En «Más» hay dos entradas separadas (E8): **Mentores y jueces** (secciones Mentores y Jueces) y **Auspiciantes**.
+- Cada ficha muestra sus iniciales en un bloque de color (no hay fotos ni logos oficiales todavía) y abre su detalle.
+- El detalle muestra tipo, nombre, especialidad u organización, descripción, sitio web (se abre fuera de la app) y el contacto solo si está autorizado.
+- Las fichas ficticias usan nombres inventados, correos `@demo.test` y sitios `example.com`, y llevan la etiqueta «Muestra».
 
 ## Criterios de aceptación → verificación
 
@@ -29,5 +33,9 @@ Leyenda: **Auto** = `npm test` · **Reglas** = `npm run test:reglas` (emuladores
 | 5 | Una ficha sin autorización no guarda ni muestra contacto | HU-17 | Auto y Reglas › «D10: …» | ✓ |
 | 6 | El perfil edita nombre y teléfono; el correo no se edita | HU-18 | Manual web 14-dic contra Firebase ([captura](../capturas/14-perfil.jpg)); Reglas › «D4: el perfil propio admite solo los datos pactados» | ✓ |
 | 7 | Una cuenta no puede leer el perfil de otra | HU-19 | Reglas › «D14: …»; Producción › «D14: no lista perfiles ajenos» | ✓ |
+| 8 | Mentores y jueces, y auspiciantes, se ven en pantallas separadas | HU-32, HU-33 | Manual web | Pendiente |
+| 9 | Tocar una ficha abre su detalle completo | HU-34 | Manual web | Pendiente |
+| 10 | Una ficha guarda organización y sitio web; el sitio debe ser https | HU-34 | Auto › «E8: el sitio web de una ficha debe ser https»; Producción › «E8: …» | Pendiente |
+| 11 | Las fichas de muestra cumplen la misma validación que las del administrador | HU-32, HU-33 | Auto › «el contenido de muestra pasa la misma validación…» | Pendiente |
 
 Detalle de cada recorrido: [verificacion.md](../verificacion.md).

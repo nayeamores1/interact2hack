@@ -98,6 +98,14 @@ No la pidió el cliente. El equipo autorizó programarla el 3 de diciembre de 20
 | E5 | Reflejar cambios publicados. Si se retira una actividad: «Actividad retirada» |
 | E6 | Guardar no reserva, no inscribe y no acredita asistencia |
 
+### Otras propuestas del equipo (14 de diciembre de 2026)
+
+| ID | Comportamiento |
+| --- | --- |
+| E7 | La barra de navegación lleva un ícono por pestaña, con el estilo de DESIGN.md (trazo recto, lima cuando está activa) |
+| E8 | Mentores y jueces, y auspiciantes, van en secciones separadas. Cada ficha abre su detalle: especialidad u organización, descripción, sitio web y contacto solo si está autorizado (D10). Mientras no lleguen las fichas oficiales, se usan fichas ficticias rotuladas «Muestra» |
+| E9 | El mapa muestra el campus real de la USFQ en Cumbayá, en 3D (MapLibre con datos de OpenStreetMap). Se puede girar, inclinar, acercar y volver al centro. No pide la ubicación del teléfono (D8). Las sedes se marcan cuando el equipo confirme dónde está cada una (A1, A9) |
+
 ## 8. Requisitos no funcionales
 
 - React Native, Expo SDK 58 y Firebase.
@@ -164,3 +172,4 @@ La lista con prioridad y responsable está en [preguntas.md](../preguntas.md).
 | 2026-12-14 | Final | Historias HU-01 a HU-29 y tablas criterio → verificación en cada spec | docs/historias, docs/specs |
 | 2026-12-14 | Final | Brief y brand board unidos en un solo archivo | docs/diseno |
 | 2026-12-14 | Final | Google (D3) queda pendiente en Expo Go: nuevo punto abierto A13 | D3, HU-06 |
+| 2026-12-14 | Final | Íconos en la barra (E7); mentores y auspiciantes separados, con ficha de detalle y fichas ficticias (E8); mapa 3D del campus USFQ (E9) | DESIGN.md, specs 02 y 04, HU-30 a HU-34 |

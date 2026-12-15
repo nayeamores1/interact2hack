@@ -17,6 +17,21 @@ Spec: [04 · Anuncios, aliados y perfil](../specs/04-anuncios-aliados-perfil.md)
 - **Decisión:** D10. **Nivel:** 2.
 - **Estado:** hecha (validación y regla).
 
+### HU-32 · Ver mentores y jueces en su propia sección
+- **Como** cuenta general, **quiero** una sección solo de mentores y jueces, **para** encontrar rápido a quién pedir ayuda.
+- **Decisión:** E8, D9. **Nivel:** 2.
+- **Estado:** hecha, con fichas ficticias.
+
+### HU-33 · Ver los auspiciantes en otra sección
+- **Como** cuenta general, **quiero** ver los auspiciantes aparte, con lo que aporta cada uno, **para** conocer quién apoya el evento.
+- **Decisión:** E8, S10. **Nivel:** 2.
+- **Estado:** hecha, con fichas ficticias.
+
+### HU-34 · Abrir la ficha completa
+- **Como** cuenta general, **quiero** tocar una ficha y ver su información completa, **para** saber más de esa persona u organización.
+- **Decisión:** E8, D10. **Nivel:** 2.
+- **Estado:** hecha.
+
 ### HU-18 · Editar mi perfil
 - **Como** cuenta general, **quiero** cambiar mi nombre y teléfono, **para** mantener mis datos al día.
 - **Decisión:** D4, S4. **Nivel:** 2.

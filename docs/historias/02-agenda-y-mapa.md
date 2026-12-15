@@ -27,3 +27,13 @@ Spec: [02 · Agenda y mapa](../specs/02-agenda-y-mapa.md).
 - **Como** cuenta general, **quiero** que un cambio publicado por el administrador aparezca solo, **para** tener la agenda al día.
 - **Decisión:** D5. **Nivel:** 1.
 - **Estado:** hecha (lectura en vivo de Firestore).
+
+### HU-30 · Ver el campus real en 3D
+- **Como** cuenta general, **quiero** ver el campus de la USFQ en un mapa 3D que pueda girar, inclinar y acercar, **para** reconocer los edificios antes de llegar.
+- **Decisión:** E9, D8. **Nivel:** 2.
+- **Estado:** hecha. Las sedes se marcan cuando el equipo confirme su ubicación (A1, A9).
+
+### HU-31 · Moverme por la app con íconos
+- **Como** cuenta general, **quiero** un ícono en cada pestaña de la barra, **para** reconocer cada sección de un vistazo.
+- **Decisión:** E7. **Nivel:** 2.
+- **Estado:** hecha.
