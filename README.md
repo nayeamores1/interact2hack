@@ -6,8 +6,10 @@ Guía móvil del hackatón Interact2Hack (USFQ, 19–21 de febrero de 2027): age
 
 | Integrante | Aporte |
 | --- | --- |
-| Nayeli Amores | _Por completar por el equipo_ |
-| Nahim Escudero | _Por completar por el equipo_ |
+| Nayeli Amores | **Acceso** (registro, ingreso, recuperar contraseña), **Agenda y Mi ruta**, y **Mapa**: ubicó las sedes con el plano oficial y Google Maps, escribió sus descripciones y definió «Cómo llegar». **Documentos:** respuestas del cliente, PRD y tabla de cambios, historias de EP1, EP2 y EP6. **Diseño:** íconos de la barra y revisión contra DESIGN.md |
+| Nahim Escudero | **Retos**, **Anuncios**, **Aliados** (mentores, jueces y auspiciantes, con sus fichas y fotos), **Perfil** y **Privacidad**, y **Administración y Firebase**: panel, reglas y sus pruebas. **Documentos:** historias de EP3, EP4 y EP5, specs con su tabla de verificación y `docs/verificacion.md`. **Pruebas:** recorrido en Expo Go en el teléfono y capturas |
+
+El trabajo se dividió en dos partes iguales: cuatro de las ocho secciones para cada integrante, y la mitad de los documentos.
 
 ## Cómo correrla
 

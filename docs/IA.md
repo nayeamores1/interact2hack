@@ -23,11 +23,15 @@ Qué herramientas usamos, qué les pedimos, qué generaron y qué corregimos. El
 | Final | La consigna completa del proyecto final y la URL del repositorio | Lista de lo que faltaba contra la consigna |
 | Final | «Debe quedar la aplicación completa al 100, totalmente funcional, cada módulo debe funcionar» | Recorrido de las 8 secciones y del administrador, en modo demostración y contra Firebase |
 | Final | Elegimos la rama `proyecto-final` y aprobamos crear el proyecto de Firebase | Proyecto `interact2hack-usfq`, reglas publicadas, `.env` escrito sin mostrar sus valores |
+| Final | «Íconos en la barra, mentores y auspiciantes ficticios en pestañas distintas, e integrar el mapa de la USFQ en 3D» | Íconos (E7), fichas con detalle (E8) y mapa 3D con MapLibre y OpenStreetMap (E9) |
+| Final | Capturas del mapa con las sedes marcadas a mano, el plano oficial del campus y Google Maps | Cinco sedes ubicadas con los edificios de OpenStreetMap. El equipo corrigió que Calderón de la Barca no está en el Da Vinci y que el punto 4 es el Teatro Casa Blanca |
+| Final | «Corrige las descripciones con referencias internas, quita los avisos y guíame hasta un edificio con mi ubicación» | Descripciones nuevas y «Cómo llegar» con ubicación opcional (E10, A14) |
+| Final | «Un ícono en la barra para mentores, jueces y sponsors, divididos en tres, con su foto de vista previa» | Pestaña Aliados con selector y `FotoAliado` (E11) |
 
 ## Qué generó el agente en el proyecto final
 
 - `AGENTS.md`, `CLAUDE.md` y `.claude/`: dos skills (`nueva-historia`, `revisar-diseno`) y dos hooks (`proteger-secretos`, `revisar-tokens`).
-- `docs/historias/`: 6 épicas y 29 historias, cada una con su decisión del PRD.
+- `docs/historias/`: 6 épicas y 38 historias, cada una con su decisión del PRD.
 - Tablas criterio → verificación en las 6 specs y [verificacion.md](verificacion.md) al día.
 - `scripts/cargar-muestras.mjs` y `pruebas/reglas/produccion.test.mjs`, que prueba las reglas contra el proyecto real sin Java.
 - Brief y brand board unidos en `docs/diseno/brief-y-brand-board.html`.
@@ -53,5 +57,5 @@ Qué herramientas usamos, qué les pedimos, qué generaron y qué corregimos. El
 
 | Integrante | Qué revisó o corrigió de lo que generó la IA |
 | --- | --- |
-| Nayeli Amores | _Por completar por el equipo_ |
-| Nahim Escudero | _Por completar por el equipo_ |
+| Nayeli Amores | Ubicación y descripciones de las sedes (corrigió Calderón de la Barca y el Teatro Casa Blanca), el ícono de Agenda, los avisos del mapa que parecían errores, «Cómo llegar» en el campus, el PRD y las historias de sus secciones |
+| Nahim Escudero | Las reglas de Firestore y el panel de administración contra el proyecto real, las fichas de aliados y sus fotos, las specs y su tabla de verificación, y el recorrido en Expo Go en el teléfono |
