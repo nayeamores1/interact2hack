@@ -35,7 +35,7 @@ Leyenda: **Auto** = `npm test` · **Reglas** = `npm run test:reglas` (emuladores
 | 7 | Cerrar sesión vuelve a Ingresar | HU-05 | Manual web 14-dic, Firebase y demo | ✓ |
 | 8 | Sin sesión no se lee el contenido | HU-02, HU-03 | Reglas y Producción › «D2: sin sesión no se lee el contenido» | ✓ |
 | 9 | En Expo Go, «Continuar con Google» se ve deshabilitado con «Solo en la app instalada» | HU-06 | Manual Expo Go | Pendiente |
-| 10 | En el APK, Google entra a Agenda y crea el perfil la primera vez | HU-06 | Manual Android con el APK | Pendiente |
+| 10 | En el APK, Google entra a Agenda y crea el perfil la primera vez | HU-06 | Manual Android con el APK, 15-dic | ✓ |
 | 11 | Cancelar la elección de cuenta no muestra error | HU-06 | Manual Android con el APK | Pendiente |
 
 Detalle de cada recorrido: [verificacion.md](../verificacion.md).

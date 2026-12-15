@@ -2,6 +2,17 @@
 
 Solo se anota lo que se ejecutó. Cada spec enlaza aquí desde su tabla criterio → verificación.
 
+## APK con Google · 15 de diciembre de 2026
+
+APK compilado con EAS Build (perfil `preview`) a partir del commit `8e4d780`. La huella SHA-1 de la llave de EAS está registrada en la app Android de Firebase.
+
+| Comprobado a mano | Resultado |
+| --- | --- |
+| Instalar el APK en un Android del equipo | Se instala y abre |
+| «Continuar con Google» en el APK (HU-06, spec 01 criterio 10) | Entra con la cuenta de Google ✓ |
+| Cancelar la elección de cuenta (criterio 11) | No probado |
+| Expo Go muestra «Solo en la app instalada» (criterio 9) | No probado |
+
 ## Proyecto final · 14 de diciembre de 2026
 
 ### Pruebas automáticas
@@ -179,7 +190,7 @@ Los cinco PNG originales no cambiaron. Ver [SHA-256](diseno/marca/ORIGINALES.md)
 
 - Teléfono físico e iOS.
 - Proyecto de Firebase real: no existía todavía (se creó para el proyecto final).
-- Ingreso con Google: pendiente.
+- Ingreso con Google: funciona en el APK (15 de diciembre); en Expo Go sigue deshabilitado.
 - «Reducir movimiento» dentro de la app.
 - Lector de pantalla.
 - Corte de red real en un teléfono.
