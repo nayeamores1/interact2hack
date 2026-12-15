@@ -1,8 +1,50 @@
-# Verificación · Avance 3
+# Verificación
 
-3 de diciembre de 2026. Solo se anota lo que se ejecutó. Las verificaciones del Avance 2 están en el historial de Git.
+Solo se anota lo que se ejecutó. Cada spec enlaza aquí desde su tabla criterio → verificación.
 
-## Pruebas automáticas
+## Proyecto final · 14 de diciembre de 2026
+
+### Pruebas automáticas
+
+| Prueba | Comando | Resultado |
+| --- | --- | --- |
+| Tipos | `npm run tipos` | Sin errores |
+| Lógica y contraste | `npm test` | 20 de 20 (nueva: «modo demostración: una clave equivocada no entra») |
+| Reglas en el proyecto real `interact2hack-usfq` | `npm run test:produccion` | 10 de 10. Crea una cuenta temporal y la borra al terminar |
+| Reglas en emuladores | `npm run test:reglas` | No se repitió: en esta máquina no hay Java. Resultado del Avance 3: 13 de 13. Las reglas no cambiaron desde entonces |
+
+### App web (navegador del escritorio, 375 × 812) contra Firebase real
+
+| Comprobado a mano | Captura |
+| --- | --- |
+| Crear cuenta, entrar a Agenda con datos de Firestore | [05c](capturas/05c-agenda-firebase.jpg) |
+| Guardar en Mi ruta; la selección sigue tras cerrar sesión y volver a entrar | — |
+| Retos, guardar perfil («✓ Cambios guardados.»), cerrar sesión | [14](capturas/14-perfil.jpg) |
+| Contraseña equivocada: «Correo o contraseña incorrectos.» | [03](capturas/03-ingresar-error.jpg) |
+| Red cortada en la pestaña: «Cargando…», a los 10 s «No pudimos cargar los aliados y mentores…» y «Reintentar» | [21](capturas/21-estado-cargando.jpg), [20](capturas/20-estado-error.jpg) |
+| Administrador: el contenido de muestra se escribió con `npm run cargar-muestras` usando la cuenta administradora y las reglas publicadas | — |
+
+### App web en modo demostración
+
+| Comprobado a mano | Captura |
+| --- | --- |
+| Splash con logo y Nooby, toque para entrar | [01](capturas/01-splash.jpg) |
+| Validaciones del registro, registro | [04](capturas/04-registro-errores.jpg) |
+| Agenda, vista previa «● Ahora» del 19 de febrero | [05](capturas/05-agenda.jpg), [05b](capturas/05b-agenda-ahora.jpg) |
+| Mi ruta, cruce y «Horario incompleto»; abrir el mapa desde Mi ruta | [06](capturas/06-mi-ruta.jpg), [07](capturas/07-mi-ruta-cruce.jpg) |
+| Mapa con la sede elegida, retos y detalle | [10](capturas/10-mapa.jpg), [08](capturas/08-retos.jpg), [09](capturas/09-reto-detalle.jpg) |
+| Más, anuncios (urgentes primero), aliados, perfil, privacidad | [11](capturas/11-mas.jpg)–[16](capturas/16-privacidad.jpg) |
+| Administrador: total de cuentas, crear anuncio urgente, editar actividad, borrar con confirmación | [17](capturas/17-admin.jpg), [18b](capturas/18b-admin-editar.jpg), [18](capturas/18-admin-borrar.jpg) |
+| Borrar todos los anuncios: estado vacío con Nooby; «Cargar contenido de muestra» los restaura | [19](capturas/19-estado-vacio.jpg) |
+
+### No comprobado en el proyecto final
+
+- Panel de administración en la interfaz contra Firebase real (sí en demostración y en emuladores, y las escrituras con `cargar-muestras`).
+- Expo Go en un teléfono físico con el proyecto real: queda para la demo del 15 de diciembre.
+
+## Avance 3 · 3 de diciembre de 2026
+
+### Pruebas automáticas
 
 | Prueba | Comando | Resultado |
 | --- | --- | --- |
@@ -10,7 +52,7 @@
 | Lógica y contraste | `npm test` | 19 de 19 |
 | Reglas de Firestore, en emuladores locales | `npm run test:reglas` | 13 de 13 |
 
-## App en Android
+### App en Android
 
 Emulador de Android (API 37) con Expo Go 58.0.6.
 
@@ -21,7 +63,7 @@ Emulador de Android (API 37) con Expo Go 58.0.6.
 | Emuladores de Firebase | Privacidad sin sesión, pedir recuperación de contraseña, detalle de reto, editar un anuncio, vaciar la sección y «Cargar contenido de muestra» |
 | Sin servidor | La agenda ya cargada avisa «Sin conexión». Una pantalla sin datos muestra error y «Reintentar» |
 
-## Mi ruta
+### Mi ruta
 
 Mismo emulador de Android.
 
@@ -41,7 +83,7 @@ La recuperación de contraseña llegó como solicitud al emulador. No se envió 
 
 La versión web solo se revisó en la pantalla de ingreso.
 
-## Brand board
+### Brand board
 
 Se copió **solo el HTML** a una carpeta fuera del repositorio y se abrió en Chrome.
 
@@ -56,17 +98,17 @@ Se copió **solo el HTML** a una carpeta fuera del repositorio y se abrió en Ch
 | Reducir movimiento, a 320 | Nooby quieto y completo, también al repetir |
 | Texto menor de 12 | Ninguno |
 
-## Revisión de las cinco condiciones del Avance 3
+### Revisión de las cinco condiciones del Avance 3
 
 | Condición | Dónde |
 | --- | --- |
-| MVP en tres niveles | [PRD, sección 6](../prd/interact2hack.md#6-alcance-del-mvp) |
-| Huecos con responsable | [Preguntas](../preguntas.md) |
+| MVP en tres niveles | [PRD, sección 6](prd/interact2hack.md#6-alcance-del-mvp) |
+| Huecos con responsable | [Preguntas](preguntas.md) |
 | Brand board en un solo archivo, probado fuera del repo | Tabla anterior |
-| PRD y DESIGN.md coinciden | [PRD, sección 4](../prd/interact2hack.md#4-secciones) y [DESIGN.md, sección 4](../../DESIGN.md#4-pantallas), revisadas a mano |
-| Preguntas priorizadas | [Preguntas](../preguntas.md) |
+| PRD y DESIGN.md coinciden | [PRD, sección 4](prd/interact2hack.md#4-secciones) y [DESIGN.md, sección 4](../DESIGN.md#4-pantallas), revisadas a mano |
+| Preguntas priorizadas | [Preguntas](preguntas.md) |
 
-## Revisión de código con Codex
+### Revisión de código con Codex
 
 Codex revisó la rama completa y señaló dos posibles fallos. Ninguno se confirmó.
 
@@ -81,14 +123,14 @@ Una segunda revisión, sobre Mi ruta, señaló un fallo:
 | --- | --- |
 | Al cambiar de cuenta, la lectura anterior podía seguir en memoria | Corregido: cada lectura queda ligada a su clave. La navegación ya desmontaba la pantalla al cerrar sesión. Después se repitió en el emulador el cambio entre dos cuentas: cada una vio solo su ruta |
 
-## Marca
+### Marca
 
-Los cinco PNG originales no cambiaron. Ver [SHA-256](marca/ORIGINALES.md).
+Los cinco PNG originales no cambiaron. Ver [SHA-256](diseno/marca/ORIGINALES.md).
 
-## No comprobado
+### No comprobado
 
 - Teléfono físico e iOS.
-- Proyecto de Firebase real: todavía no existe.
+- Proyecto de Firebase real: no existía todavía (se creó para el proyecto final).
 - Ingreso con Google: pendiente.
 - «Reducir movimiento» dentro de la app.
 - Lector de pantalla.

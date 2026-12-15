@@ -1,17 +1,17 @@
-# Interact2Hack · Avance 3
+# Interact2Hack · Proyecto final
 
-Guía móvil del evento: agenda, Mi ruta, retos, mapa, avisos y fichas. Hecha con Expo SDK 58.
+Guía móvil del hackatón Interact2Hack (USFQ, 19–21 de febrero de 2027): agenda, Mi ruta, retos, mapa, anuncios, aliados y mentores, perfil y privacidad. Expo SDK 58, Expo Router y Firebase (Authentication y Firestore).
 
-## Equipo
+## Integrantes
 
-| Integrante | Qué hizo en este avance |
+| Integrante | Aporte |
 | --- | --- |
 | Nayeli Amores | _Por completar por el equipo_ |
 | Nahim Escudero | _Por completar por el equipo_ |
 
-## Probarlo en el teléfono
+## Cómo correrla
 
-Necesitas Node 24 y la app **Expo Go** (compatible con SDK 58).
+Necesitas Node 24 y **Expo Go** (SDK 58) en el teléfono.
 
 ```powershell
 npm install
@@ -21,105 +21,101 @@ npm install
 npx expo start
 ```
 
-Escanea el código QR. El teléfono y la computadora deben estar en la misma red.
-Con un emulador de Android abierto, pulsa `a`.
+Escanea el QR con Expo Go; teléfono y computadora en la misma red. Con un emulador de Android abierto, pulsa `a`.
 
-**Sin Firebase configurado, la app arranca en modo demostración.** Los datos se guardan solo en el equipo. La pantalla de ingreso ofrece entrar como administrador de muestra.
+### Con Firebase
 
-Para usar Firebase, sigue la [guía](docs/firebase.md). Incluye cómo compartir el proyecto entre las dos personas del equipo.
+1. Copia `.env.example` como `.env` y completa los cuatro valores de la consola de Firebase (proyecto `interact2hack-usfq`). Guía: [docs/firebase.md](docs/firebase.md).
+2. `.env` está en `.gitignore`. **Nunca** se sube ni se pega en un chat.
+3. Reinicia con `npx expo start --clear`.
 
-## Estado
+### Sin Firebase
 
-| Sección | Estado |
-| --- | --- |
-| Splash con logo y Nooby | Lista |
-| Crear cuenta, ingresar y recuperar con correo | Lista |
-| Ingreso con Google | **Pendiente.** Expo Go no lo permite de forma nativa |
-| Agenda | Lista, con contenido de muestra |
-| Retos y detalle | Listos, con categorías provisionales |
-| Mapa | Esquema de sedes. Falta el plano oficial |
-| Anuncios, auspiciantes y mentores | Listos, con contenido de muestra |
-| Perfil | Listo |
-| Privacidad | Borrador. Falta aprobación de la universidad |
-| Administración y total de cuentas | Lista |
-| Reglas de seguridad | Probadas en emuladores |
-| Proyecto de Firebase real | **Falta crearlo** |
-| Mi ruta (propuesta del equipo) | Lista, dentro de Agenda. Falta registrar la confirmación del docente |
+Sin `.env`, la app arranca en **modo demostración**: los datos se guardan en el teléfono y la pantalla de ingreso ofrece entrar como administrador de muestra.
 
-El alcance por niveles está en el [PRD](docs/prd/interact2hack.md#6-alcance-del-mvp).
+## Qué está hecho
+
+| Sección | Cómo se llega | Estado |
+| --- | --- | --- |
+| Splash con logo y Nooby | Al abrir | Hecha |
+| Crear cuenta, ingresar, recuperar contraseña | Sin sesión | Hecha, con Firebase Authentication |
+| 1 · Agenda | Barra | Hecha, en vivo desde Firestore |
+| 2 · Mi ruta | Dentro de Agenda | Hecha (propuesta del equipo, E1–E6) |
+| 3 · Retos y detalle | Barra | Hecha |
+| 4 · Mapa | Barra | Hecha como esquema de sedes |
+| 5 · Anuncios | Más | Hecha |
+| 6 · Aliados y mentores | Más | Hecha |
+| 7 · Perfil | Más | Hecha |
+| 8 · Privacidad | Más y pantalla de ingreso | Hecha como borrador |
+| Administración y total de cuentas | Más (solo administrador) | Hecha |
+| Estados de carga, vacío (con Nooby) y error con «Reintentar» | Todas las pantallas con datos | Hechos ([19](docs/capturas/19-estado-vacio.jpg), [20](docs/capturas/20-estado-error.jpg), [21](docs/capturas/21-estado-cargando.jpg)) |
+| Reglas de seguridad | `firestore.rules` | Publicadas y probadas en el proyecto real |
+
+Todas las pantallas están en [docs/capturas/](docs/capturas/). Las pruebas y los recorridos están en [docs/verificacion.md](docs/verificacion.md).
+
+## Qué falta
+
+- **Ingreso con Google (D3):** Expo Go no lo admite; necesita una compilación propia (PRD A13). El botón aparece deshabilitado con «Pendiente».
+- **Plano oficial** y posición real de las sedes (A1, A9).
+- **Contenido oficial:** agenda, retos, auspiciantes, mentores y jueces (A4, A7, A8).
+- **Política de privacidad aprobada** por la universidad (A6).
+- **Confirmación del docente** sobre Mi ruta (A12).
+- Probar Expo Go en un teléfono físico contra el proyecto real.
+
+## Datos de prueba
+
+**Todo el contenido de la app es de muestra.** No son datos oficiales del evento.
+
+- Cada elemento tiene `muestra: true` y se ve con la etiqueta «Muestra» en pantalla.
+- Vienen de [`src/datos/muestra.ts`](src/datos/muestra.ts). Se cargan con «Cargar contenido de muestra» en el panel o con `npm run cargar-muestras`.
+- [`pruebas/cuentas-de-prueba.json`](pruebas/cuentas-de-prueba.json) tiene cuentas ficticias (`@demo.test`). La cuenta administradora real vive en `pruebas/cuentas-firebase.local.json`, que no se sube.
 
 ## Pruebas
 
-```powershell
-npm run tipos
+| Comando | Qué prueba |
+| --- | --- |
+| `npm run tipos` | TypeScript |
+| `npm test` | Lógica y contraste de colores (20) |
+| `npm run test:produccion` | Reglas en el proyecto real (10). Necesita `.env` |
+| `npm run test:reglas` | Reglas en emuladores (13). Necesita Java y Firebase CLI |
+
+## Cómo trabajamos (spec-driven)
+
+```text
+Decisión del PRD (D/E/S) → historia → spec → código → verificación
 ```
-
-```powershell
-npm test
-```
-
-```powershell
-npm run test:reglas
-```
-
-La última necesita Java y Firebase CLI. Resultados y límites en [VERIFICACION.md](docs/diseno/VERIFICACION.md).
-
-## Documentos
 
 | Documento | Contenido |
 | --- | --- |
 | [Respuestas del cliente](docs/cliente/respuestas.md) | La fuente |
-| [PRD](docs/prd/interact2hack.md) | Producto y MVP |
-| [Preguntas](docs/preguntas.md) | Abiertas, con prioridad y responsable |
-| [Specs](docs/specs/) | Criterios por función |
-| [DESIGN.md](DESIGN.md) | Sistema de diseño |
-| [Brief](docs/diseno/BRIEF.md) | Concepto y referencias |
-| [Brand board](docs/diseno/brand-board.html) | Vista del sistema |
-| [Firebase](docs/firebase.md) | Crear, compartir y probar |
+| [PRD](docs/prd/interact2hack.md) | Decisiones, MVP, supuestos, puntos abiertos y tabla de cambios |
+| [Historias](docs/historias/) | 6 épicas y 29 historias, cada una con su D, E o S |
+| [Specs](docs/specs/) | Una por épica, con tabla criterio → verificación |
+| [Verificación](docs/verificacion.md) | Lo que se ejecutó y lo que no |
+| [DESIGN.md](DESIGN.md) | Sistema de diseño; los valores están en [`src/tema/`](src/tema/) |
+| [Brief y brand board](docs/diseno/brief-y-brand-board.html) | Un solo HTML. Se regenera con `npm run brand-board` |
+| [Preguntas](docs/preguntas.md) | Preguntas abiertas, con prioridad y responsable |
+| [Firebase](docs/firebase.md) | Proyecto, reglas, administradores y emuladores |
+| [Uso de IA](docs/IA.md) | Prompts, qué generó el agente y qué corregimos |
 
-## Brand board
+### Harness del agente
 
-Es **un solo archivo** HTML con todo incrustado. Descárgalo y ábrelo con doble clic.
-
-```powershell
-Start-Process .\docs\diseno\brand-board.html
-```
-
-Se genera desde los mismos valores que usa la app:
-
-```powershell
-npm run brand-board
-```
+- [`AGENTS.md`](AGENTS.md): reglas para cualquier agente. [`CLAUDE.md`](CLAUDE.md) lo importa.
+- `.claude/skills/`: `nueva-historia` y `revisar-diseno`.
+- `.claude/hooks/`: `proteger-secretos` (bloquea `.env`) y `revisar-tokens` (bloquea colores y medidas fijos en pantallas).
 
 ## Carpetas
 
 ```text
-src/app/         Pantallas
-src/components/  Componentes
-src/tema/        Colores, fuentes y medidas
+src/app/         Pantallas (Expo Router)
+src/components/  Componentes de DESIGN.md
+src/tema/        Tokens
 src/datos/       Modo demostración y Firebase
+src/estado/      Sesión y lecturas
 src/logica/      Reglas sin interfaz
-pruebas/         Pruebas
+pruebas/         Pruebas automáticas y de reglas
+scripts/         Brand board y carga de muestras
 assets/          Fuentes, logo y Nooby
-docs/            Documentos
+docs/            Cliente, PRD, historias, specs, diseño, IA y capturas
+.claude/         Skills, hooks y launch.json
 ```
-
-## Cambios frente al Avance 2
-
-- Vuelven la paleta, las fuentes y las esquinas rectas de «Señal Neón». Se mantiene «Modo Crear».
-- El brand board pasa a ser un solo archivo.
-- PRD y README más cortos. MVP en tres niveles y preguntas priorizadas.
-- Aparece la app, incluida Mi ruta.
-
-## Uso de IA
-
-| Avance | Herramienta | Para qué |
-| --- | --- | --- |
-| 1 | Claude | Encontrar huecos y ordenar preguntas, según el PDF de esa entrega |
-| 2 | Codex | Contrastar materiales, redactar documentos, explorar la identidad y construir el HTML |
-| 3 | Claude Code | Proponer el plan, restaurar la paleta, reescribir documentos y specs, programar la app, Mi ruta y las reglas, generar el brand board y probar en el emulador |
-| 3 | Codex | Revisar el código |
-
-El equipo aprobó el plan del Avance 3 antes de ejecutarlo. Nooby y el logo no se generaron ni se editaron con IA.
-
-El contenido de muestra es inventado y está rotulado. No son datos oficiales del evento.
