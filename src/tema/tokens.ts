@@ -28,7 +28,7 @@ export const espacio = { xs: 4, s: 8, m: 12, l: 16, xl: 24, xxl: 32, xxxl: 48 } 
 
 export const radio = { recto: 0, circulo: 999 } as const;
 
-export const toque = { minimo: 48, boton: 52, barra: 68 } as const;
+export const toque = { minimo: 48, boton: 52, barra: 72 } as const;
 
 export const fuentes = {
   titulo: 'BigShouldersDisplay_900Black',
@@ -64,4 +64,4 @@ export const movimiento = {
   curva: [0.16, 1, 0.3, 1],
 } as const;
 
-export const medidas = { margen: 16, nooby: 240, noobyMinimo: 96, logoAncho: 200 } as const;
+export const medidas = { margen: 16, nooby: 240, noobyMinimo: 96, logoAncho: 200, icono: 24, iconoTrazo: 2, iniciales: 56, inicialesGrande: 96, mapaAlto: 440 } as const;
