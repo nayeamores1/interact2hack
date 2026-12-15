@@ -1,11 +1,12 @@
 import { useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet } from 'react-native';
 import { Aviso } from '../../components/Aviso';
 import { Etiqueta } from '../../components/Etiqueta';
 import { Lista } from '../../components/Lista';
+import { MapaCampus } from '../../components/MapaCampus';
 import { Pantalla } from '../../components/Pantalla';
-import { PuntoMapa } from '../../components/PuntoMapa';
+import { Seccion } from '../../components/Seccion';
 import { Texto } from '../../components/Texto';
 import { useColeccion } from '../../estado/useColeccion';
 import { colores, espacio, toque } from '../../tema';
@@ -14,29 +15,21 @@ export default function Mapa() {
   const { sede } = useLocalSearchParams<{ sede?: string }>();
   const sedes = useColeccion('sedes');
   const [elegida, setElegida] = useState<string | undefined>(sede);
+  const [moviendo, setMoviendo] = useState(false);
   useEffect(() => {
     if (sede) setElegida(sede);
   }, [sede]);
 
   return (
-    <Pantalla titulo="Mapa" sobretitulo="Campus Cumbayá · USFQ" enPestana>
-      <Aviso texto="Esquema ilustrativo: no es un plano oficial ni indica distancias." />
-      <Lista {...sedes} vacio="Todavía no hay sedes publicadas.">
-        {(lista) => {
-          const orden = [...lista].sort((a, b) => a.numero - b.numero);
-          return (
-            <>
-              <View style={estilos.plano}>
-                {orden.map((s) => (
-                  <View key={s.id} style={[estilos.bloque, elegida === s.id && estilos.bloqueActivo]}>
-                    <PuntoMapa numero={s.numero} nombre={s.nombre} seleccionado={elegida === s.id} alPresionar={() => setElegida(s.id)} />
-                    <Texto variante="nota" style={estilos.centrado}>
-                      {s.nombre}
-                    </Texto>
-                  </View>
-                ))}
-              </View>
-              {orden.map((s) => {
+    <Pantalla titulo="Mapa" sobretitulo="Campus Cumbayá · USFQ" enPestana desplazable={!moviendo}>
+      <MapaCampus alInteractuar={setMoviendo} />
+      <Aviso texto="Mapa del campus con datos de OpenStreetMap. No es un plano oficial del evento y no usa tu ubicación." />
+      <Seccion titulo="Sedes del evento">
+        <Lista {...sedes} vacio="Todavía no hay sedes publicadas.">
+          {(lista) =>
+            [...lista]
+              .sort((a, b) => a.numero - b.numero)
+              .map((s) => {
                 const activa = elegida === s.id;
                 return (
                   <Pressable
@@ -51,23 +44,21 @@ export default function Mapa() {
                       {activa ? ' · Elegida' : ''}
                     </Texto>
                     <Etiqueta texto={s.validada ? 'Validada' : 'Por confirmar'} tono={s.validada ? 'exito' : 'aviso'} />
+                    <Texto variante="nota" color="textoSuave">
+                      Ubicación en el mapa por marcar.
+                    </Texto>
                     {activa && <Texto variante="nota">{s.descripcion}</Texto>}
                   </Pressable>
                 );
-              })}
-            </>
-          );
-        }}
-      </Lista>
+              })
+          }
+        </Lista>
+      </Seccion>
     </Pantalla>
   );
 }
 
 const estilos = StyleSheet.create({
-  plano: { flexDirection: 'row', flexWrap: 'wrap', gap: espacio.m, padding: espacio.m, borderWidth: 1, borderColor: colores.bordeControl, borderStyle: 'dashed' },
-  bloque: { flexGrow: 1, flexBasis: '40%', minHeight: 112, alignItems: 'center', justifyContent: 'center', gap: espacio.s, padding: espacio.s, backgroundColor: colores.superficie },
-  bloqueActivo: { backgroundColor: colores.elevada, borderWidth: 2, borderColor: colores.lima },
-  centrado: { textAlign: 'center' },
   fila: { minHeight: toque.minimo, gap: espacio.s, padding: espacio.m, borderWidth: 1, borderColor: colores.borde, backgroundColor: colores.superficie },
   filaActiva: { borderColor: colores.lima },
 });

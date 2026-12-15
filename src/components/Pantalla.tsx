@@ -13,14 +13,16 @@ interface Props {
   volver?: boolean;
   /** Las pestañas ya reservan el borde inferior. */
   enPestana?: boolean;
+  /** Falso mientras se mueve un mapa, para que la pantalla no se desplace. */
+  desplazable?: boolean;
   children: ReactNode;
 }
 
-export function Pantalla({ titulo, sobretitulo, volver, enPestana, children }: Props) {
+export function Pantalla({ titulo, sobretitulo, volver, enPestana, desplazable = true, children }: Props) {
   return (
     <SafeAreaView style={estilos.fondo} edges={enPestana ? ['top', 'left', 'right'] : ['top', 'left', 'right', 'bottom']}>
       <KeyboardAvoidingView style={estilos.fondo} behavior={Platform.OS === 'web' ? undefined : 'padding'}>
-        <ScrollView contentContainerStyle={estilos.contenido} keyboardShouldPersistTaps="handled">
+        <ScrollView contentContainerStyle={estilos.contenido} keyboardShouldPersistTaps="handled" scrollEnabled={desplazable}>
           {volver && (
             <View style={estilos.volver}>
               <Boton texto="← Volver" variante="texto" alPresionar={() => (router.canGoBack() ? router.back() : router.replace('/'))} />
