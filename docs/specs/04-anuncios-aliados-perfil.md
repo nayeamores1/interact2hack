@@ -34,12 +34,12 @@ Leyenda: **Auto** = `npm test` · **Reglas** = `npm run test:reglas` (emuladores
 | 5 | Una ficha sin autorización no guarda ni muestra contacto | HU-17 | Auto y Reglas › «D10: …» | ✓ |
 | 6 | El perfil edita nombre y teléfono; el correo no se edita | HU-18 | Manual web 14-dic contra Firebase ([captura](../capturas/14-perfil.jpg)); Reglas › «D4: el perfil propio admite solo los datos pactados» | ✓ |
 | 7 | Una cuenta no puede leer el perfil de otra | HU-19 | Reglas › «D14: …»; Producción › «D14: no lista perfiles ajenos» | ✓ |
-| 8 | Mentores y jueces, y auspiciantes, se ven en pantallas separadas | HU-32, HU-33 | Manual web 14-dic contra Firebase ([mentores](../capturas/13-mentores.jpg), [auspiciantes](../capturas/13c-auspiciantes.jpg)) | ✓ |
+| 8 | Mentores y jueces, y auspiciantes, se ven por separado (desde el 14-dic, en la pestaña Aliados, criterio 12) | HU-32, HU-33 | Manual web 14-dic contra Firebase ([mentores](../capturas/13-mentores.jpg), [auspiciantes](../capturas/13c-auspiciantes.jpg)) | ✓ |
 | 9 | Tocar una ficha abre su detalle completo | HU-34 | Manual web 14-dic ([mentor](../capturas/13b-ficha-mentor.jpg), [auspiciante](../capturas/13d-ficha-auspiciante.jpg)) | ✓ |
 | 10 | Una ficha guarda organización y sitio web; el sitio debe ser https | HU-34 | Auto › «E8: el sitio web de una ficha debe ser https»; Reglas › «E8: …» (escrita; sin Java no se corrió); reglas publicadas y 13 fichas escritas con la cuenta administradora real (`npm run cargar-muestras`) | ✓ |
-| 12 | La pestaña Aliados separa Mentores, Jueces y Auspiciantes | HU-37 | Manual web | Pendiente |
-| 13 | Cada ficha muestra la foto o el logo antes de abrirla; sin imagen, las iniciales | HU-38 | Manual web; Auto › «E11: la foto de una ficha debe ser https» | Pendiente |
-| 14 | La foto solo se guarda por enlace https | HU-38 | Auto › «E11: …»; Reglas › «E11: una ficha guarda la foto https» (escrita; sin Java no se corre) | Pendiente |
+| 12 | La pestaña Aliados separa Mentores, Jueces y Auspiciantes | HU-37 | Manual web 14-dic contra Firebase: [mentores](../capturas/13-mentores.jpg), [jueces](../capturas/13e-jueces.jpg), [auspiciantes](../capturas/13c-auspiciantes.jpg); «Más» ya no los lista ([captura](../capturas/11-mas.jpg)) | ✓ |
+| 13 | Cada ficha muestra la foto o el logo antes de abrirla; sin imagen, las iniciales | HU-38 | Manual web 14-dic: foto en la lista y en el [detalle](../capturas/13f-ficha-juez.jpg). Sin imagen se usan las iniciales (`FotoAliado`) | ✓ |
+| 14 | La foto solo se guarda por enlace https | HU-38 | Auto › «E11: …»; Reglas › «E11: una ficha guarda la foto https» (escrita; sin Java no se corre). Reglas publicadas y 13 fichas con imagen escritas en el proyecto real; Producción 10 de 10 | ✓ |
 | 11 | Las fichas de muestra cumplen la misma validación que las del administrador | HU-32, HU-33 | Auto › «el contenido de muestra pasa la misma validación…» | ✓ |
 
 Detalle de cada recorrido: [verificacion.md](../verificacion.md).

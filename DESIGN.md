@@ -126,9 +126,10 @@ Viven en `src/components/`. Props en español. Solo usan tokens.
 | `Boton` | `texto`, `alPresionar`, `variante`, `deshabilitado`, `cargando` | Principal morado/tinta; secundario con borde; texto subrayado; peligro con borde `error` |
 | `CampoTexto` | `etiqueta`, `valor`, `alCambiar`, `error`, `ayuda` | Etiqueta visible; error con «✕» |
 | `Pantalla` | `titulo`, `sobretitulo`, `volver` | Área segura, margen 16, desplazamiento |
-| `BarraPestanas` | del navegador | Agenda, Retos, Mapa, Más, cada una con su ícono (`Icono`: trazo de 2, puntas rectas, 24 × 24). Activa: cuadro lima, ícono y texto lima |
-| `Icono` | nombre | Íconos propios en SVG: agenda (calendario con anillas y el día marcado), retos (pieza de juego), mapa (pin sobre plano), mas (cuatro cuadros). Color por token |
+| `BarraPestanas` | del navegador | Agenda, Retos, Mapa, Aliados, Más, cada una con su ícono (`Icono`: trazo de 2, puntas rectas, 24 × 24). Activa: cuadro lima, ícono y texto lima |
+| `Icono` | nombre | Íconos propios en SVG: agenda (calendario con anillas y el día marcado), retos (pieza de juego), mapa (pin sobre plano), aliados (dos personas), mas (cuatro cuadros). Color por token |
 | `FichaAliado` | aliado | Tarjeta con bloque de iniciales, tipo, nombre, especialidad u organización. Abre el detalle |
+| `FotoAliado` | aliado, grande | Foto (mentor, juez) o logo (auspiciante) en cuadro recto de 72 (160 en el detalle), borde lima en mentores y morado en los demás. Si no hay imagen o no carga, `Iniciales` |
 | `MapaCampus` | sedes | Mapa 3D del campus (MapLibre + OpenStreetMap) en WebView o iframe. Colores de los tokens. Controles «Centrar campus» y «Vista 2D/3D». Sedes como bloques numerados (lima la elegida). Con «Cómo llegar», tu punto lima y la ruta a pie en lima con borde de fondo |
 | `ClipAgenda` | `actividad`, `estado`, `alVerMapa`, `guardada`, `alAlternarRuta`, `cruces`, `horarioIncompleto` | Hora fuera del clip; «● Ahora», «Después», «Finalizada», «Sin hora de fin». Guardada: «✓ En mi ruta». Cruce: «! Cruce de horario» con banda `aviso` |
 | `MiRuta` | `guardadas`, `actividades`, `sedes`, `alQuitar`, `alVerMapa` | Clips por día y «Actividad retirada». La Agenda pone el aviso fijo y el estado vacío |
@@ -153,10 +154,9 @@ Viven en `src/components/`. Props en español. Solo usan tokens.
 | Retos (pestaña) | Piezas por categoría, aviso de categorías provisionales |
 | Detalle de reto | Categoría, título, resumen, detalle, novedades |
 | Mapa (pestaña) | Campus USFQ en 3D, controles «Centrar campus» y «Vista 2D/3D», lista de sedes («Ubicación en el mapa por marcar»). Aviso «no es un plano oficial del evento» |
-| Más (pestaña) | Anuncios, Mentores y jueces, Auspiciantes, Perfil, Privacidad, Administrar (solo admin), «Cerrar sesión» |
+| Aliados (pestaña) | Selector Mentores · Jueces · Auspiciantes, con su cantidad. Fichas con foto o logo de vista previa; cada una abre su detalle |
+| Más (pestaña) | Anuncios, Perfil, Privacidad, Administrar (solo admin), «Cerrar sesión» |
 | Anuncios | Lista, urgentes primero |
-| Mentores y jueces | Secciones: Mentores, Jueces. Cada ficha abre su detalle |
-| Auspiciantes | Lista de auspiciantes. Cada ficha abre su detalle |
 | Detalle de ficha | Iniciales, tipo, nombre, especialidad u organización, descripción, sitio web, contacto autorizado |
 | Perfil | Nombre y teléfono editables; correo de solo lectura |
 | Administrar | Total de cuentas; accesos a Agenda, Retos, Sedes, Anuncios y Fichas |
@@ -164,7 +164,7 @@ Viven en `src/components/`. Props en español. Solo usan tokens.
 
 «Mi ruta» es propuesta del equipo. No es una pestaña: vive dentro de Agenda.
 
-**Las 8 secciones y cómo se llega a cada una:** Agenda, Retos y Mapa están en la barra; Mi ruta, dentro de Agenda; Anuncios, Mentores y jueces, Auspiciantes, Perfil y Privacidad, en «Más». Administrar es extra y solo lo ve el administrador.
+**Las 8 secciones y cómo se llega a cada una:** Agenda, Retos, Mapa y Aliados (mentores, jueces y auspiciantes) están en la barra; Mi ruta, dentro de Agenda; Anuncios, Perfil y Privacidad, en «Más». Administrar es extra y solo lo ve el administrador.
 
 **Estados de cada pantalla con datos** (componentes `Lista` y `EstadoPantalla`): cargando con indicador y «Cargando…»; vacío con Nooby y el texto de la sección; error con el nombre de la sección y «Reintentar». Capturas en [`docs/capturas/`](docs/capturas/): 19, 20 y 21.
 

@@ -73,6 +73,18 @@ Fuente de las coordenadas: edificios con nombre en OpenStreetMap (Miguel de Sant
 
 Falta probarlo en el teléfono, caminando por el campus. La ruta la da el servicio de rutas a pie de OpenStreetMap: si los senderos internos no están cargados ahí, puede rodear por la calle.
 
+### Pestaña Aliados (14 de diciembre)
+
+| Comprobado | Resultado |
+| --- | --- |
+| `npm test` | 25 de 25 (nueva: «E11: la foto de una ficha debe ser https») |
+| Reglas publicadas, `cargar-muestras` y `test:produccion` | 13 fichas con imagen; 10 de 10 |
+| Selector Mentores · Jueces · Auspiciantes con fotos y logos | [13](capturas/13-mentores.jpg), [13e](capturas/13e-jueces.jpg), [13c](capturas/13c-auspiciantes.jpg) |
+| Detalle con la foto en grande | [13f](capturas/13f-ficha-juez.jpg) |
+| «Más» sin mentores ni auspiciantes | [11](capturas/11-mas.jpg) |
+
+Las imágenes de muestra son ilustraciones de DiceBear, no fotos de personas reales. Para las fichas oficiales hace falta la autorización de cada persona (A8).
+
 ### No comprobado en el proyecto final
 
 - Panel de administración en la interfaz contra Firebase real (sí en demostración y en emuladores, y las escrituras con `cargar-muestras`).
