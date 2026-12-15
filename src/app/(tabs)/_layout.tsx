@@ -8,6 +8,7 @@ export default function Pestanas() {
       <Tabs.Screen name="index" options={{ title: 'Agenda' }} />
       <Tabs.Screen name="retos" options={{ title: 'Retos' }} />
       <Tabs.Screen name="mapa" options={{ title: 'Mapa' }} />
+      <Tabs.Screen name="aliados" options={{ title: 'Aliados' }} />
       <Tabs.Screen name="mas" options={{ title: 'Más' }} />
     </Tabs>
   );

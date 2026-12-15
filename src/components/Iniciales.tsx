@@ -4,14 +4,14 @@ import { colores, medidas } from '../tema';
 import { Texto } from './Texto';
 
 /** Bloque recto con las iniciales: reemplaza la foto o el logo mientras no haya oficiales. */
-export function Iniciales({ nombre, tipo, grande }: { nombre: string; tipo: TipoAliado; grande?: boolean }) {
+export function Iniciales({ nombre, tipo, grande, lado: ladoPedido }: { nombre: string; tipo: TipoAliado; grande?: boolean; lado?: number }) {
   const letras = nombre
     .split(/\s+/)
     .filter(Boolean)
     .slice(0, 2)
     .map((p) => p[0]?.toUpperCase())
     .join('');
-  const lado = grande ? medidas.inicialesGrande : medidas.iniciales;
+  const lado = ladoPedido ?? (grande ? medidas.inicialesGrande : medidas.iniciales);
   return (
     <View
       accessibilityElementsHidden

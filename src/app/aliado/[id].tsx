@@ -1,16 +1,16 @@
 import { useLocalSearchParams } from 'expo-router';
-import { Image, Linking, StyleSheet, View } from 'react-native';
+import { Linking, StyleSheet, View } from 'react-native';
 import { Boton } from '../../components/Boton';
 import { Etiqueta } from '../../components/Etiqueta';
 import { EstadoPantalla } from '../../components/EstadoPantalla';
-import { Iniciales } from '../../components/Iniciales';
+import { FotoAliado } from '../../components/FotoAliado';
 import { Lista } from '../../components/Lista';
 import { Pantalla } from '../../components/Pantalla';
 import { Seccion } from '../../components/Seccion';
 import { Texto } from '../../components/Texto';
 import { useColeccion } from '../../estado/useColeccion';
 import { etiquetaTipo } from '../../logica/formularios';
-import { espacio, medidas } from '../../tema';
+import { espacio } from '../../tema';
 
 export default function DetalleAliado() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -26,11 +26,7 @@ export default function DetalleAliado() {
           ) : (
             <>
               <View style={estilos.cabecera}>
-                {aliado.logoUrl ? (
-                  <Image source={{ uri: aliado.logoUrl }} resizeMode="contain" accessibilityLabel={`Logo de ${aliado.nombre}`} style={estilos.logo} />
-                ) : (
-                  <Iniciales nombre={aliado.nombre} tipo={aliado.tipo} grande />
-                )}
+                <FotoAliado aliado={aliado} grande />
                 <View style={estilos.etiquetas}>
                   <Etiqueta texto={etiquetaTipo[aliado.tipo]} />
                   {aliado.muestra && <Etiqueta texto="Muestra" />}
@@ -71,6 +67,5 @@ export default function DetalleAliado() {
 
 const estilos = StyleSheet.create({
   cabecera: { flexDirection: 'row', alignItems: 'flex-end', gap: espacio.m },
-  logo: { width: medidas.inicialesGrande, height: medidas.inicialesGrande },
   etiquetas: { flexDirection: 'row', flexWrap: 'wrap', gap: espacio.s, flex: 1 },
 });

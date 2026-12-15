@@ -64,4 +64,4 @@ export const movimiento = {
   curva: [0.16, 1, 0.3, 1],
 } as const;
 
-export const medidas = { margen: 16, nooby: 240, noobyMinimo: 96, logoAncho: 200, icono: 24, iconoTrazo: 2, iniciales: 56, inicialesGrande: 96, mapaAlto: 440 } as const;
+export const medidas = { margen: 16, nooby: 240, noobyMinimo: 96, logoAncho: 200, icono: 24, iconoTrazo: 2, iniciales: 56, inicialesGrande: 96, foto: 72, fotoGrande: 160, mapaAlto: 440 } as const;

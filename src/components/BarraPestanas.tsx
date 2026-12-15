@@ -6,7 +6,7 @@ import { colores, espacio, radio, toque } from '../tema';
 import { Icono, type NombreIcono } from './Icono';
 import { Texto } from './Texto';
 
-const iconos: Record<string, NombreIcono> = { index: 'agenda', retos: 'retos', mapa: 'mapa', mas: 'mas' };
+const iconos: Record<string, NombreIcono> = { index: 'agenda', retos: 'retos', mapa: 'mapa', aliados: 'aliados', mas: 'mas' };
 
 type Props = Parameters<NonNullable<ComponentProps<typeof Tabs>['tabBar']>>[0];
 

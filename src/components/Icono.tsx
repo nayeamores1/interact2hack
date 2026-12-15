@@ -2,7 +2,7 @@ import { Platform } from 'react-native';
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
 import { colores, medidas } from '../tema';
 
-export type NombreIcono = 'agenda' | 'retos' | 'mapa' | 'mas';
+export type NombreIcono = 'agenda' | 'retos' | 'mapa' | 'aliados' | 'mas';
 
 interface Props {
   nombre: NombreIcono;
@@ -40,6 +40,15 @@ export function Icono({ nombre, color = 'texto', tamano = medidas.icono }: Props
           <Path d="M12 19L6 11.5A7 7 0 1 1 18 11.5Z" {...trazo} />
           <Circle cx="12" cy="8" r="2.5" {...trazo} />
           <Path d="M3 22H21" {...trazo} />
+        </>
+      )}
+      {nombre === 'aliados' && (
+        <>
+          {/* Dos personas: la de adelante y la de atrás. */}
+          <Circle cx="9" cy="8" r="3.5" {...trazo} />
+          <Path d="M2 21V18H16V21" {...trazo} />
+          <Path d="M15 4.5A3.5 3.5 0 0 1 15 11.5" {...trazo} />
+          <Path d="M19 15H22V21" {...trazo} />
         </>
       )}
       {nombre === 'mas' && (

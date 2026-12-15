@@ -64,8 +64,6 @@ function Navegacion() {
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="reto/[id]" />
         <Stack.Screen name="anuncios" />
-        <Stack.Screen name="mentores" />
-        <Stack.Screen name="auspiciantes" />
         <Stack.Screen name="aliado/[id]" />
         <Stack.Screen name="perfil" />
       </Stack.Protected>

@@ -4,7 +4,7 @@ import type { Aliado } from '../datos/tipos';
 import { etiquetaTipo } from '../logica/formularios';
 import { colores, espacio } from '../tema';
 import { Etiqueta } from './Etiqueta';
-import { Iniciales } from './Iniciales';
+import { FotoAliado } from './FotoAliado';
 import { Texto } from './Texto';
 
 /** Tarjeta de un mentor, juez o auspiciante. Abre su detalle (E8). */
@@ -16,7 +16,7 @@ export function FichaAliado({ aliado }: { aliado: Aliado }) {
       onPress={() => router.push({ pathname: '/aliado/[id]', params: { id: aliado.id } })}
       style={({ pressed }) => [estilos.base, pressed && estilos.presionada]}
     >
-      <Iniciales nombre={aliado.nombre} tipo={aliado.tipo} />
+      <FotoAliado aliado={aliado} />
       <View style={estilos.textos}>
         <View style={estilos.etiquetas}>
           <Etiqueta texto={etiquetaTipo[aliado.tipo]} />
